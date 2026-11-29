@@ -3,6 +3,7 @@ import { createContext, useContext } from "react";
 import {
   Check,
   ChevronDown,
+  Copy,
   ChevronLeft,
   ChevronRight,
   ChevronUp
@@ -12,7 +13,8 @@ const defaultIconSet = {
   "chevron-down": ChevronDown,
   "chevron-left": ChevronLeft,
   "chevron-right": ChevronRight,
-  "chevron-up": ChevronUp
+  "chevron-up": ChevronUp,
+  copy: Copy
 };
 const IconSetContext = createContext(defaultIconSet);
 function IconSetProvider({ icons, children }) {

@@ -85,12 +85,6 @@
   grid-column: 1 / -1;
 }
 
-@media (max-width: 48rem) {
-  [data-slot='template-canvas-content'][data-layout='grid'] {
-    grid-template-columns: 1fr;
-  }
-}
-
 [data-slot='template-canvas-content'][data-layout='columns'] {
   display: block;
   column-count: var(--pds-canvas-columns);
@@ -102,9 +96,4 @@
 
 [data-slot='template-canvas-content'][data-layout='columns'] > [data-span='all'] {
   column-span: all;
-}
-@media (max-width: 48rem) {
-  [data-slot='template-canvas-content'][data-layout='columns'] {
-    column-count: 1;
-  }
 }

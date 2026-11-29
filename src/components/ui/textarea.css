@@ -1,0 +1,31 @@
+.pds-code textarea {
+  font-family: var(--font-mono);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-lh);
+  overflow-x: hidden;
+  background-position: 0 var(--dim-sss);
+  background-clip: padding-box;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent var(--type-caption-lh),
+    color-mix(in oklab, var(--pds-surface-fg) 12%, transparent) var(--type-caption-lh),
+    color-mix(in oklab, var(--pds-surface-fg) 12%, transparent) calc(2 * var(--type-caption-lh))
+  );
+}
+.pds-code [data-pds-code-gutter] {
+  font-family: var(--font-mono);
+  color: var(--color-muted-foreground);
+  padding-inline: var(--dim-s);
+  overflow: hidden;
+  white-space: pre;
+  text-align: right;
+  box-sizing: border-box;
+  border-right: var(--dim-zero) solid var(--color-border);
+}
+
+.pds-code [data-slot='button'] {
+  position: absolute;
+  top: var(--dim-ss);
+  right: var(--dim-ss);
+}

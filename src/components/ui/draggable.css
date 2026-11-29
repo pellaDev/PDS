@@ -1,0 +1,38 @@
+.pds-draggable {
+  position: relative;
+  isolation: isolate;
+  cursor: grab;
+}
+
+.pds-draggable[data-disabled] {
+  cursor: default;
+}
+
+.pds-draggable[data-dragged] {
+  cursor: grabbing;
+  z-index: 10;
+}
+.pds-draggable[data-dragged]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-color: var(--elevate-2);
+}
+
+.pds-draggable img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.pds-draggable [data-slot='drag-ghost'] {
+  --pds-drag-ghost-opacity: var(--opacity-disabled);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: var(--pds-drag-ghost-opacity);
+  transform: translate3d(var(--pds-drag-x, 0px), var(--pds-drag-y, 0px), 0) translate(-50%, -50%);
+}

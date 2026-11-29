@@ -56,7 +56,7 @@ package**. This repository IS the published package (flat layout): `src/` is the
 
 ## Layout
 
-- `src/components/ui/` — 59 components: a shadcn/ui v4 registry subset plus PDS additions (color-picker, device, hero, icon, layout, menu, mobile-navigation-menu, tag, toast, toaster).
+- `src/components/ui/` — 61 components: a shadcn/ui v4 registry subset plus PDS additions (color-picker, device, draggable, hero, icon, layout, menu, mobile-navigation-menu, tag, toast, toaster).
 - `tokens.json` — token SSOT · `scripts/build-tokens.mjs` + `scripts/core-tokens.mjs` — generators
 - `src/config.tsx` — runtime configuration (brand colors, field style, font)
 - `dist/` — prebuilt ESM + CSS + .d.ts (build output)
@@ -78,6 +78,7 @@ Each row states the contract a consumer writes against: what you pass and what t
 | Tag | `tag` | Pill status markers, five states; the label carries the documented component weight exception, so never set a font weight on a pill yourself; text truncates with an ellipsis at the line the pill is given, so the host never adds a truncate class of its own |
 | Toggle | `toggle` | Pressable on/off control with icon or label |
 | ToggleGroup | `toggle` | Single- or multi-select set of toggles — same file as `Toggle` |
+| Draggable | `draggable` | Hold-to-drag state for any component: wrap it, or use `asChild` to put the affordance on the element itself (so a feed tile stays a direct child of its feed). Press-and-hold past the hold threshold marks it held with the SAME pressed wash the Button paints on `:active`, while a transparent `Button` mini ghost carrying the drag glyph follows the pointer and never carries a name of its own, so it can never grow a tooltip at any width; releasing before the threshold was never a drag, so it cancels silently. The component NEVER moves, restyles or re-renders the wrapped one: `onDragStart`/`onDragEnd` report the measured displacement `{x, y, direction}` and the host applies the UI change that displacement implies. A `disabled` host cannot start a drag (it reads `aria-disabled` with the default cursor). There is no keyboard handler at all, and a touch press keeps its native scroll behaviour, so the gesture is mouse and pen only; a press that lands on an interactive descendant (a button, link or field) stays with that control. `held` is the controlled form — the held state displayed without a gesture |
 
 ### Forms & inputs
 
@@ -129,7 +130,8 @@ Each row states the contract a consumer writes against: what you pass and what t
 | --- | --- | --- |
 | Avatar | `avatar` | Profile image with fallback; two scales only, `default` (profile) and `xs` (row) — a host names the scale, never a pixel; `shape` circle or rounded square; static, or interactive with the Button state set |
 | Badge | `badge` | Simple markers and numbered pills |
-| Card | `card` | Grouped content block (header/body/footer) |
+| Card | `card` | Grouped content block (header/body/footer); `fadeHeader` puts the head on a solid separator band with the head's ink the theme white in both field styles, `mediaTop` dissolves its illustrative zone downward into the card's own fill |
+| Masonry | `masonry` | Unequal-height tiles: the container splits itself into columns and the browser balances them, so the feed reads down one column and then the next — a tile keeps its natural height (never set one yourself) and never breaks across a column, and never gets the DOM reordered to even the columns out. `columns` is an intentional override that shadows the layer; without it the shared breakpoint collapses the feed to one column |
 | Hero | `hero` | The large card for one entity: swappable slots — head (title, tags, media) and foot (subheadline, cards, actions); the card composition as its box, an optional image as the element background layer under a fade; unfilled slots render nothing |
 | Table | `table` | Structured tabular data |
 | Accordion | `accordion` | Expandable sections |

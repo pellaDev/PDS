@@ -2,6 +2,7 @@ import { createContext, useContext, type ComponentType, type ReactNode } from 'r
 import {
   Check,
   ChevronDown,
+  Copy,
   ChevronLeft,
   ChevronRight,
   ChevronUp,
@@ -13,7 +14,8 @@ export type PdsIconName =
   | 'chevron-down'
   | 'chevron-left'
   | 'chevron-right'
-  | 'chevron-up';
+  | 'chevron-up'
+  | 'copy';
 
 export type PdsIconComponent = ComponentType<LucideProps>;
 
@@ -25,6 +27,7 @@ const defaultIconSet: Record<PdsIconName, PdsIconComponent> = {
   'chevron-left': ChevronLeft,
   'chevron-right': ChevronRight,
   'chevron-up': ChevronUp,
+  copy: Copy,
 };
 
 const IconSetContext = createContext<PdsIconSet>(defaultIconSet);

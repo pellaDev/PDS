@@ -59,6 +59,7 @@ function MenuTrigger({
   if (mode === 'dropdown') {
     return (
       <DropdownMenuPrimitive.Trigger
+        asChild={asChild}
         className={cn(fieldClasses, 'pds-menu-trigger', className)}
         {...toDropdown<React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Trigger>>(rest)}
       >
@@ -68,6 +69,7 @@ function MenuTrigger({
   }
   return (
     <ContextMenuPrimitive.Trigger
+      asChild={asChild}
       className={cn(fieldClasses, 'pds-menu-trigger', className)}
       {...toContext<React.ComponentPropsWithoutRef<typeof ContextMenuPrimitive.Trigger>>(rest)}
     >

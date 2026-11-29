@@ -1,0 +1,14 @@
+.pds-input-spin input[type='number'] {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.pds-input-spin button[type='button'] {
+  padding: var(--dim-zero);
+  background-color: transparent;
+  border: 0;
+  color: var(--color-muted-foreground);
+}
+.pds-input-spin button[type='button']:hover:not(:disabled) {
+  color: var(--pds-surface-fg);
+}

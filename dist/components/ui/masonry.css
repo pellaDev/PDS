@@ -1,0 +1,16 @@
+.pds-masonry {
+  column-count: var(--pds-masonry-columns, var(--canvas-columns, 2));
+  column-gap: var(--dim-s);
+
+  background-color: var(--pds-surface-bg);
+}
+
+.pds-masonry > [data-slot='masonry-item'] {
+  break-inside: avoid;
+  margin-bottom: var(--dim-s);
+}
+
+.pds-masonry > [data-span='all'] {
+  break-inside: initial;
+  column-span: all;
+}

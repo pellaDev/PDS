@@ -41,7 +41,7 @@
   justify-content: flex-start;
   box-sizing: border-box;
   width: var(--dim-llll);
-  height: var(--dim-mm);
+  height: var(--dim-mmmm);
   border-radius: var(--dim-llll);
   border: var(--dim-ssss) solid var(--color-muted-foreground);
   background-color: transparent;
@@ -130,9 +130,15 @@
 .pds-toggle:hover:not([data-disabled]) input[type='checkbox']:checked ~ .pds-toggle__switch {
   background-color: var(--_wash-lighter);
 }
-.pds-toggle input[type='checkbox']:focus-visible:checked:not(:disabled) ~ .pds-toggle__switch,
-.pds-toggle input[type='checkbox']:active:checked:not(:disabled) ~ .pds-toggle__switch {
+.pds-toggle input[type='checkbox']:focus-visible:checked:not(:disabled) ~ .pds-toggle__switch {
   background-color: var(--_wash-darker);
+}
+.pds-toggle
+  input[type='checkbox']:active:checked:not(:disabled)
+  ~ .pds-toggle__switch
+  > .pds-toggle__thumb {
+  background-color: var(--_wash-darker);
+  box-shadow: var(--shadow-trigger);
 }
 
 .pds-toggle[data-disabled] .pds-toggle__switch {

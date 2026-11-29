@@ -103,19 +103,12 @@ const TabsCardList = React.forwardRef(
   }, ref) => {
     const raw = children === void 0 || children === null ? [] : Array.isArray(children) ? children : [children];
     const kids = raw.filter((kid) => !(typeof kid === "string" && !kid.trim()));
-    console.warn("[pds-nav] render list", kids.length);
     const navProbe = React.useRef(null);
     React.useEffect(() => {
       const nav = navProbe.current ? navProbe.current.parentElement : null;
-      if (!nav) {
-        console.warn("[pds-nav] noProbe");
-        return;
-      }
+      if (!nav) return;
       const list = nav.querySelector("[data-pds-tabs-card-list]");
-      if (!list) {
-        console.warn("[pds-nav] noList");
-        return;
-      }
+      if (!list) return;
       const card = nav.closest('[data-slot="tabs-card"]');
       const apply = () => {
         const chips = Array.from(list.children).filter(
@@ -189,14 +182,9 @@ const TabsCardList = React.forwardRef(
         card.style.setProperty("--pds-card-bridge-w", String(chip.width) + "px");
         card.style.setProperty("--pds-card-bridge-h", String(bottom - top) + "px");
       };
-      let measureLog = 0;
       const measure = () => {
         apply();
         link();
-        if (measureLog < 3) {
-          measureLog++;
-          console.log("[pds-nav] box", list.clientWidth, list.scrollWidth, list.scrollLeft);
-        }
       };
       requestAnimationFrame(measure);
       const observer = new ResizeObserver(measure);
@@ -299,7 +287,6 @@ const advanceTab = (list, dir) => {
   target.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, key: "Enter" }));
 };
 const TabsCardScroll = React.forwardRef(({ className, side = "left", ...props }, ref) => {
-  console.warn("[pds-nav] render scroll", side);
   const advance = (target, dir) => {
     const nav = target ? target.closest("[data-pds-card-nav]") : null;
     const list = nav ? nav.querySelector("[data-pds-tabs-card-list]") : null;

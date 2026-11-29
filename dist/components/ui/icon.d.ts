@@ -1,6 +1,6 @@
 import { type ComponentType, type ReactNode } from 'react';
 import { type LucideProps } from 'lucide-react';
-export type PdsIconName = 'check' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up';
+export type PdsIconName = 'check' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'chevron-up' | 'copy';
 export type PdsIconComponent = ComponentType<LucideProps>;
 export type PdsIconSet = Partial<Record<PdsIconName, PdsIconComponent>>;
 declare const defaultIconSet: Record<PdsIconName, PdsIconComponent>;

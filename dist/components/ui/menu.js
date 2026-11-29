@@ -45,6 +45,7 @@ function MenuTrigger({
     return /* @__PURE__ */ jsx(
       DropdownMenuPrimitive.Trigger,
       {
+        asChild,
         className: cn(fieldClasses, "pds-menu-trigger", className),
         ...toDropdown(rest),
         children
@@ -54,6 +55,7 @@ function MenuTrigger({
   return /* @__PURE__ */ jsx(
     ContextMenuPrimitive.Trigger,
     {
+      asChild,
       className: cn(fieldClasses, "pds-menu-trigger", className),
       ...toContext(rest),
       children

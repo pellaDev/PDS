@@ -38,4 +38,8 @@
 
 .pds-hero [data-slot='hero-media'] .pds-avatar {
   --pds-avatar-scale: var(--pds-hero-avatar-scale);
+  width: 100%;
+  max-width: calc(var(--avatar-size) * var(--pds-hero-avatar-scale));
+  height: auto;
+  aspect-ratio: 1;
 }
