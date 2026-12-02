@@ -15,7 +15,7 @@ const TableFooter = React.forwardRef(({ className, ...props }, ref) => /* @__PUR
   {
     ref,
     "data-slot": "table-footer",
-    className: cn("pds-table-foot bg-muted font-medium", className),
+    className: cn("pds-table-foot font-medium", className),
     ...props
   }
 ));

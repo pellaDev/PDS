@@ -21,4 +21,13 @@ declare function CardMedia({ image, children, className }: CardMediaProps): Reac
 declare namespace CardMedia {
     var displayName: string;
 }
-export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent, CardMedia, cardVariants, };
+type CardMediaOverlayProps = {
+    corner: 'top-left' | 'top-right';
+    children?: React.ReactNode;
+    className?: string;
+};
+declare function CardMediaOverlay({ corner, children, className }: CardMediaOverlayProps): React.JSX.Element | null;
+declare namespace CardMediaOverlay {
+    var displayName: string;
+}
+export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent, CardMedia, CardMediaOverlay, cardVariants, };

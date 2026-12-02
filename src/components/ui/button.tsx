@@ -24,7 +24,7 @@ const buttonVariants = cva(
           '[height:var(--dim-lll)] [padding-inline:var(--dim-mm)] [&_svg]:size-[var(--dim-mmmm)]',
 
         special:
-          'flex-col size-[var(--dim-xxl)] min-h-[var(--dim-xxl)] min-w-[var(--dim-xxl)] gap-1.5 overflow-hidden p-3 [&_svg]:size-[var(--dim-mmm)]',
+          'flex-col size-[var(--dim-xxl)] min-h-[var(--dim-xxl)] gap-1.5 overflow-hidden p-3 [&_svg]:size-[var(--dim-mmm)]',
       },
 
       shape: {

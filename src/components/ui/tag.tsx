@@ -125,6 +125,7 @@ function TagInput({
   ...props
 }: TagInputProps) {
   const { fieldStyle } = usePdsConfig();
+
   const size = useIsMobile() ? 'lg' : 'sm';
   const [draft, setDraft] = React.useState('');
   const commit = () => {

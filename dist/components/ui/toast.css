@@ -1,4 +1,21 @@
+:root {
+  --pds-toast-inset: var(--dim-ss);
+}
+
+[data-slot='device-screen'] {
+  --pds-toast-inset: var(--dim-mmmm);
+}
+
+[data-pds-region] [data-slot='toast-viewport'],
+[data-slot='device-portal'] [data-slot='toast-viewport'] {
+  position: absolute;
+  inset-block-start: auto;
+  inset-block-end: var(--pds-toast-inset);
+  inset-inline-start: auto;
+  inset-inline-end: var(--pds-toast-inset);
+}
 [data-slot='toast'] {
+  background-color: var(--pds-toast-bg);
   border-color: var(--pds-container-border-color);
 }
 [data-slot='toast'].destructive {
@@ -9,4 +26,11 @@
 }
 [data-slot='toast'].destructive [data-slot='toast-action'] {
   border-color: var(--state-toast-border);
+}
+
+[data-slot='toast'][data-state='closed'] {
+  --tw-exit-translate-x: 0px;
+  --tw-exit-translate-y: 0px;
+  --tw-exit-opacity: 0;
+  --tw-animation-duration: var(--duration-fast);
 }

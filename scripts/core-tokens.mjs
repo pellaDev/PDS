@@ -59,6 +59,20 @@ function buildCoreTokens(tokens) {
     );
     L.push('  --type-' + name + '-lh: ' + v.lineHeight + ';');
   }
+  L.push(
+    '  /* Truncation of a label that does not fit its container: one typography leaf, read by every component that carries a label */',
+  );
+  for (const [name, node] of groupEntries(ty.truncation ?? {})) {
+    L.push(
+      '  --type-truncate-' +
+        name +
+        ': ' +
+        resolveValueLocal(node, tokens) +
+        '; /* ' +
+        (node.$description || '') +
+        ' */',
+    );
+  }
   for (const [name, node] of groupEntries(tokens.dimensions)) {
     L.push(
       '  --dim-' +

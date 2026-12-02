@@ -29,7 +29,7 @@ export function Hero({
   const heroStyle = image
     ? {
         ...style,
-        backgroundImage: `linear-gradient(to bottom, transparent, var(--color-surface-card) var(--pds-hero-fade-stop)), url(${image})`,
+        backgroundImage: `linear-gradient(to bottom, transparent, var(--pds-card-bg) var(--pds-hero-fade-stop)), url(${image})`,
       }
     : style;
 

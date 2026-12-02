@@ -18,6 +18,11 @@
   align-items: center;
 }
 
+.pds-menubar {
+  border: 1px solid var(--pds-container-border-color);
+  background-color: var(--pds-card-bg);
+}
+
 .pds-menu-content,
 .pds-menu-sub-content {
   background-color: var(--color-popover);

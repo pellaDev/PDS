@@ -16,9 +16,7 @@ export const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(function S
         <span className="pds-toggle__switch" aria-hidden>
           <span className="pds-toggle__thumb" />
         </span>
-        {label ? (
-          <span style={{ display: 'inline-flex', alignItems: 'center' }}>{label}</span>
-        ) : null}
+        {label ? <span className="pds-toggle__label">{label}</span> : null}
       </span>
     </label>
   );

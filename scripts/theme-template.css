@@ -64,6 +64,8 @@ __DS_FONT_FACES__
   --color-gray: hsl(var(--gray));
   --color-black-soft: hsl(var(--black-soft));
   --color-black: hsl(var(--black));
+  --color-gray-mist: hsl(var(--gray-mist));
+  --color-black-deep: hsl(var(--black-deep));
 
   --color-white-pure: hsl(var(--white-pure));
   --color-black-pure: hsl(var(--black-pure));
@@ -187,6 +189,7 @@ __DS_CORE_TOKENS__
   --chart-5: __DS_LIGHT_CHART5__;
   --white: __DS_LIGHT_WHITE__;
   --gray-soft: __DS_LIGHT_GRAYSOFT__;
+  --gray-mist: __DS_LIGHT_GRAYMIST__;
   --gray: __DS_LIGHT_GRAY__;
   --black-soft: __DS_LIGHT_BLACKSOFT__;
   --black: __DS_LIGHT_BLACK__;
@@ -271,6 +274,7 @@ __DS_CORE_TOKENS__
   --gray: __DS_DARK_GRAY__;
   --black-soft: __DS_DARK_BLACKSOFT__;
   --black: __DS_DARK_BLACK__;
+  --black-deep: __DS_DARK_BLACKDEEP__;
   --white-pure: __DS_DARK_WHITEPURE__;
   --black-pure: __DS_DARK_BLACKPURE__;
 
@@ -405,6 +409,9 @@ __DS_CORE_TOKENS__
 [data-pds-surface='base']      { --pds-card-bg: var(--color-secondary); }
 
 [data-pds-surface='alternative'] { --pds-card-bg: var(--color-background); }
+
+:root { --pds-toast-bg: var(--color-gray-mist); }
+.dark   { --pds-toast-bg: var(--color-black-deep); }
 
 :root { --pds-field-fill-bg: var(--color-secondary); --pds-field-outline-bg: var(--color-background); }
 [data-pds-surface='base']      { --pds-field-fill-bg: var(--color-secondary); --pds-field-outline-bg: var(--color-background); }

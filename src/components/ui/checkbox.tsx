@@ -25,7 +25,7 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
           />
         </svg>
       </span>
-      <span>{label}</span>
+      <span className="pds-checkbox__label">{label}</span>
     </label>
   ),
 );

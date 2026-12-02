@@ -21,7 +21,7 @@ const Checkbox = React.forwardRef(
             strokeLinejoin: "round"
           }
         ) }) }),
-        /* @__PURE__ */ jsx("span", { children: label })
+        /* @__PURE__ */ jsx("span", { className: "pds-checkbox__label", children: label })
       ]
     }
   )

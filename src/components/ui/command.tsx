@@ -7,10 +7,10 @@ import { Search } from 'lucide-react';
 
 import { cn } from '../../lib/utils';
 import { usePdsConfig } from '../../config';
-import { useIsMobile } from '../../hooks/use-mobile';
 
 import { fieldVariants } from './field';
 import './command.css';
+import './menu.css';
 import './menu-list.css';
 import './scrollbar.css';
 import { Dialog, DialogContent } from './dialog';
@@ -21,10 +21,8 @@ const Command = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <CommandPrimitive
     ref={ref}
-    className={cn(
-      'flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground',
-      className,
-    )}
+    data-slot="command"
+    className={cn('flex w-full flex-col overflow-hidden pds-menu-content', className)}
     {...props}
   />
 ));
@@ -34,25 +32,20 @@ const CommandDialog = ({ children, ...props }: DialogProps) => {
   return (
     <Dialog {...props}>
       <DialogContent className="overflow-hidden p-0">
-        <Command className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5">
-          {children}
-        </Command>
+        {}
+        <Command className="h-full">{children}</Command>
       </DialogContent>
     </Dialog>
   );
 };
 
-interface CommandInputProps extends React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input> {
-  fieldSize?: 'sm' | 'lg';
-}
-
 const CommandInput = React.forwardRef<
   React.ElementRef<typeof CommandPrimitive.Input>,
-  CommandInputProps
->(({ className, fieldSize, ...props }, ref) => {
+  Omit<React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input>, 'size'> & {
+    size?: 'sm' | 'lg';
+  }
+>(({ className, size = 'sm', ...props }, ref) => {
   const { fieldStyle } = usePdsConfig();
-
-  const size = fieldSize ?? (useIsMobile() ? 'lg' : 'sm');
 
   return (
     <div
@@ -111,7 +104,7 @@ const CommandSeparator = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <CommandPrimitive.Separator
     ref={ref}
-    className={cn('-mx-1 h-px bg-border', className)}
+    className={cn('pds-menu-separator -mx-1 my-1 h-px', className)}
     {...props}
   />
 ));
@@ -124,7 +117,7 @@ const CommandItem = React.forwardRef<
   <CommandPrimitive.Item
     ref={ref}
     className={cn(
-      'relative flex cursor-default gap-2 select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none data-[disabled=true]:pointer-events-none pds-list-item data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-[var(--dim-mmmm)] [&_svg]:shrink-0',
+      'pds-menu-item pds-list-item relative flex cursor-default select-none items-center gap-2 px-3 py-1.5 outline-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-[var(--dim-mmmm)] [&_svg]:shrink-0',
       className,
     )}
     {...props}

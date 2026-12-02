@@ -12,6 +12,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--dim-sss);
+
+  min-width: var(--dim-zero);
   cursor: pointer;
   user-select: none;
   font-family: var(--pds-font-sans);
@@ -25,6 +27,14 @@
   opacity: var(--opacity-disabled);
   cursor: not-allowed;
 }
+
+.pds-toggle__label {
+  min-width: var(--dim-zero);
+  overflow: hidden;
+  white-space: var(--type-truncate-wrap);
+  text-overflow: var(--type-truncate-overflow);
+}
+
 .pds-toggle input[type='checkbox'] {
   position: absolute;
   width: 1px;

@@ -1,5 +1,8 @@
 .pds-card {
   --pds-card-media-ratio: 16 / 9;
+  --pds-card-overlay-inset: var(--dim-s);
+
+  position: relative;
   overflow: hidden;
 }
 
@@ -43,4 +46,21 @@
     transparent var(--pds-card-media-fade-stop),
     var(--pds-card-bg) 100%
   );
+}
+
+.pds-card-media-overlay {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dim-sss);
+}
+
+.pds-card-media-overlay[data-corner='top-left'] {
+  top: var(--pds-card-overlay-inset);
+  left: var(--pds-card-overlay-inset);
+}
+
+.pds-card-media-overlay[data-corner='top-right'] {
+  top: var(--pds-card-overlay-inset);
+  right: var(--pds-card-overlay-inset);
 }

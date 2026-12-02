@@ -30,6 +30,7 @@ export declare const tokens: {
             readonly chart5: "#919191";
             readonly white: "#F9F9F9";
             readonly graySoft: "#E4E3E3";
+            readonly grayMist: "#EDECEC";
             readonly gray: "#919191";
             readonly blackSoft: "#383838";
             readonly black: "#1B1B1B";
@@ -77,6 +78,7 @@ export declare const tokens: {
             readonly gray: "#919191";
             readonly blackSoft: "#383838";
             readonly black: "#1B1B1B";
+            readonly blackDeep: "#121212";
             readonly whitePure: "#FFFFFF";
             readonly blackPure: "#000000";
             readonly sidebar: "#383838";

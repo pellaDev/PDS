@@ -93,6 +93,19 @@ function CardMedia({ image, children, className }) {
   );
 }
 CardMedia.displayName = "CardMedia";
+function CardMediaOverlay({ corner, children, className }) {
+  if (!children) return null;
+  return /* @__PURE__ */ jsx(
+    "div",
+    {
+      "data-slot": "card-media-overlay",
+      "data-corner": corner,
+      className: cn("pds-card-media-overlay", className),
+      children
+    }
+  );
+}
+CardMediaOverlay.displayName = "CardMediaOverlay";
 export {
   Card,
   CardContent,
@@ -100,6 +113,7 @@ export {
   CardFooter,
   CardHeader,
   CardMedia,
+  CardMediaOverlay,
   CardTitle,
   cardVariants
 };

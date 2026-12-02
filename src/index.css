@@ -120,6 +120,8 @@
   --color-gray: hsl(var(--gray));
   --color-black-soft: hsl(var(--black-soft));
   --color-black: hsl(var(--black));
+  --color-gray-mist: hsl(var(--gray-mist));
+  --color-black-deep: hsl(var(--black-deep));
 
   --color-white-pure: hsl(var(--white-pure));
   --color-black-pure: hsl(var(--black-pure));
@@ -200,6 +202,9 @@
   --type-button-lh: 1.5rem;
   --type-caption-size: 0.75rem; /* 12/16 -- captions and badge labels. */
   --type-caption-lh: 1rem;
+  /* Truncation of a label that does not fit its container: one typography leaf, read by every component that carries a label */
+  --type-truncate-overflow: ellipsis; /* How a label that is wider than the container that gives it its width says so: dots, never a second line and never a glyph outside the box. One leaf for the whole system, so every component's label reads the same truncation and a change here moves them all. */
+  --type-truncate-wrap: nowrap; /* The other half of the same behaviour: a label is one line by contract, because a wrapped label re-measures the container it stands in and moves everything around it. */
   --dim-negative: -0.25rem; /* -4px */
   --dim-negativeSsss: -0.1rem; /* -1.6px -- mirror of ssss, added for upward-projecting shadows (shadows.dropUp). The original scale has one negative leaf only. */
   --dim-zero: 0rem; /* 0px */
@@ -340,6 +345,7 @@
   --chart-5: 0 0% 56.9%;
   --white: 0 0% 97.6%;
   --gray-soft: 0 1.8% 89.2%;
+  --gray-mist: 0 2.7% 92.7%;
   --gray: 0 0% 56.9%;
   --black-soft: 0 0% 22%;
   --black: 0 0% 10.6%;
@@ -424,6 +430,7 @@
   --gray: 0 0% 56.9%;
   --black-soft: 0 0% 22%;
   --black: 0 0% 10.6%;
+  --black-deep: 0 0% 7.1%;
   --white-pure: 0 0% 100%;
   --black-pure: 0 0% 0%;
 
@@ -558,6 +565,9 @@
 [data-pds-surface='base']      { --pds-card-bg: var(--color-secondary); }
 
 [data-pds-surface='alternative'] { --pds-card-bg: var(--color-background); }
+
+:root { --pds-toast-bg: var(--color-gray-mist); }
+.dark   { --pds-toast-bg: var(--color-black-deep); }
 
 :root { --pds-field-fill-bg: var(--color-secondary); --pds-field-outline-bg: var(--color-background); }
 [data-pds-surface='base']      { --pds-field-fill-bg: var(--color-secondary); --pds-field-outline-bg: var(--color-background); }

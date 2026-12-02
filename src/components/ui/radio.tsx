@@ -10,7 +10,7 @@ const Radio = React.forwardRef<HTMLInputElement, RadioProps>(
   ({ className, label, disabled, ...props }, ref) => (
     <label className={cn('pds-radio', className)} {...(disabled ? { 'data-disabled': true } : {})}>
       <input type="radio" ref={ref} disabled={disabled} {...props} />
-      <span>{label}</span>
+      <span className="pds-radio__label">{label}</span>
     </label>
   ),
 );

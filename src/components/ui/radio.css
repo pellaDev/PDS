@@ -12,6 +12,13 @@
   color: var(--pds-surface-fg);
 }
 
+.pds-radio__label {
+  min-width: var(--dim-zero);
+  overflow: hidden;
+  white-space: var(--type-truncate-wrap);
+  text-overflow: var(--type-truncate-overflow);
+}
+
 .pds-radio[data-disabled] {
   opacity: var(--opacity-disabled);
   cursor: not-allowed;

@@ -109,6 +109,26 @@ function CardMedia({ image, children, className }: CardMediaProps) {
 }
 CardMedia.displayName = 'CardMedia';
 
+type CardMediaOverlayProps = {
+  corner: 'top-left' | 'top-right';
+  children?: React.ReactNode;
+  className?: string;
+};
+
+function CardMediaOverlay({ corner, children, className }: CardMediaOverlayProps) {
+  if (!children) return null;
+  return (
+    <div
+      data-slot="card-media-overlay"
+      data-corner={corner}
+      className={cn('pds-card-media-overlay', className)}
+    >
+      {children}
+    </div>
+  );
+}
+CardMediaOverlay.displayName = 'CardMediaOverlay';
+
 export {
   Card,
   CardHeader,
@@ -117,5 +137,6 @@ export {
   CardDescription,
   CardContent,
   CardMedia,
+  CardMediaOverlay,
   cardVariants,
 };

@@ -1,21 +1,45 @@
 import * as React from 'react';
 import './draggable.css';
 export type DraggableDirection = 'up' | 'down' | 'left' | 'right';
-export interface DraggableDisplacement {
+export interface DraggableMoveInfo {
+    x: number;
+    y: number;
+}
+export interface DraggableDropInfo extends DraggableMoveInfo {
+    direction: DraggableDirection;
+    dropped: boolean;
+    zone?: string;
+}
+export interface DraggableZoneInfo {
+    zone: string;
+}
+export interface DraggableDropInInfo {
+    item: string;
     x: number;
     y: number;
     direction: DraggableDirection;
 }
-declare const draggableVariants: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
-export interface DraggableProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onDragStart' | 'onDragEnd'> {
-    disabled?: boolean;
+declare const dropzoneVariants: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+export interface DropzoneProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onDrop'> {
+    id: string;
+    onDropIn?: (info: DraggableDropInInfo) => void;
+}
+declare function Dropzone({ className, onDropIn, children, ...props }: DropzoneProps): React.JSX.Element;
+declare namespace Dropzone {
+    var displayName: string;
+}
+export interface DraggableProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onDragStart' | 'onDragEnd' | 'onDragOver' | 'onDragLeave'> {
     asChild?: boolean;
     held?: boolean;
-    onDragStart?: () => void;
-    onDragEnd?: (displacement: DraggableDisplacement) => void;
+    disabled?: boolean;
+    onDragStart?: (info: DraggableMoveInfo) => void;
+    onDragOver?: (info: DraggableZoneInfo) => void;
+    onDragLeave?: (info: DraggableZoneInfo) => void;
+    onDragEnd?: (info: DraggableDropInfo) => void;
 }
-declare function Draggable({ className, disabled, asChild, held, onDragStart, onDragEnd, children, ...props }: DraggableProps): React.JSX.Element;
+declare const draggableVariants: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
+declare function Draggable({ asChild, held, disabled, onDragStart, onDragOver, onDragLeave, onDragEnd, className, children, ...props }: DraggableProps): React.JSX.Element;
 declare namespace Draggable {
     var displayName: string;
 }
-export { Draggable, draggableVariants };
+export { Draggable, Dropzone, draggableVariants, dropzoneVariants };

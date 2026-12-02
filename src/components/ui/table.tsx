@@ -36,7 +36,7 @@ const TableFooter = React.forwardRef<
   <tfoot
     ref={ref}
     data-slot="table-footer"
-    className={cn('pds-table-foot bg-muted font-medium', className)}
+    className={cn('pds-table-foot font-medium', className)}
     {...props}
   />
 ));

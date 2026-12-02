@@ -2,15 +2,19 @@
   position: relative;
   isolation: isolate;
   cursor: grab;
+  touch-action: none;
 }
 
 .pds-draggable[data-disabled] {
   cursor: default;
+  touch-action: auto;
 }
 
 .pds-draggable[data-dragged] {
   cursor: grabbing;
   z-index: 10;
+  will-change: transform;
+  transform: translate3d(var(--pds-drag-x, 0px), var(--pds-drag-y, 0px), 0);
 }
 .pds-draggable[data-dragged]::after {
   content: '';
@@ -34,5 +38,33 @@
   z-index: 50;
   pointer-events: none;
   opacity: var(--pds-drag-ghost-opacity);
-  transform: translate3d(var(--pds-drag-x, 0px), var(--pds-drag-y, 0px), 0) translate(-50%, -50%);
+  transform: translate3d(var(--pds-drag-px, 0px), var(--pds-drag-py, 0px), 0) translate(-50%, -50%);
+}
+
+.pds-draggable [data-slot='drag-ghost'] [data-slot='button'] {
+  background-color: transparent;
+  border: var(--dim-ssss) solid color-mix(in oklab, var(--pds-surface-fg) 45%, transparent);
+  color: var(--pds-surface-fg);
+}
+
+.pds-dropzone {
+  --pds-zone-edge: transparent;
+  position: relative;
+}
+.pds-dropzone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  border: var(--dim-ssss) dashed var(--pds-zone-edge);
+  background-color: transparent;
+  transition:
+    border-color var(--duration-base) ease,
+    background-color var(--duration-base) ease;
+}
+.pds-dropzone[data-over]::after {
+  --pds-zone-edge: color-mix(in oklab, var(--pds-surface-fg) 45%, transparent);
+  background-color: color-mix(in oklab, var(--pds-surface-fg) 6%, transparent);
 }

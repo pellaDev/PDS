@@ -16,7 +16,7 @@ const ToastViewport = React.forwardRef<
     ref={ref}
     data-slot="toast-viewport"
     className={cn(
-      'fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]',
+      'z-[100] flex max-h-full w-full flex-col-reverse p-[var(--pds-toast-inset)] md:max-w-[420px]',
       className,
     )}
     {...props}
@@ -29,7 +29,7 @@ const toastVariants = cva(
   {
     variants: {
       variant: {
-        default: 'border bg-background text-foreground',
+        default: 'text-foreground',
         destructive:
           'destructive group border-destructive bg-destructive text-destructive-foreground',
       },

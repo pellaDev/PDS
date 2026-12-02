@@ -14,6 +14,9 @@ function useFingerDrag() {
 
   const start = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!isMobile || event.button !== 0) return;
+
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('button, a, input, textarea, select, [contenteditable="true"]')) return;
     const viewport = viewportRef.current;
     if (!viewport) return;
     event.currentTarget.setPointerCapture(event.pointerId);

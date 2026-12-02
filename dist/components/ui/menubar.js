@@ -26,7 +26,7 @@ const Menubar = React.forwardRef(({ className, ...props }, ref) => /* @__PURE__ 
   {
     ref,
     className: cn(
-      "flex h-9 items-center space-x-1 rounded-md border bg-background p-1 shadow-sm",
+      "flex h-9 items-center space-x-1 rounded-md pds-menubar p-1 shadow-sm",
       className
     ),
     ...props

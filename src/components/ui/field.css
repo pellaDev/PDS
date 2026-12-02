@@ -45,9 +45,9 @@
   letter-spacing: 0.25px;
   pointer-events: none;
 
-  white-space: nowrap;
+  white-space: var(--type-truncate-wrap);
   overflow: hidden;
-  text-overflow: ellipsis;
+  text-overflow: var(--type-truncate-overflow);
   max-width: calc(
     100% - var(--dim-s) - var(--pds-field-icon-inset) - var(--pds-field-icon-slot) -
       var(--pds-field-label-gap)
@@ -274,7 +274,7 @@ textarea.pds-field::placeholder {
   height: auto;
   min-width: var(--pds-field-typing-min);
   overflow: hidden;
-  text-overflow: ellipsis;
+  text-overflow: var(--type-truncate-overflow);
   padding-block: var(--dim-zero);
   padding-inline: var(--dim-zero);
 }
