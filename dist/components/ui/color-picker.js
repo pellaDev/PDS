@@ -34,7 +34,7 @@ function ColorPicker({
     "div",
     {
       "data-slot": "color-picker",
-      className: "flex items-center gap-2 rounded-md border bg-background px-2.5 py-1.5 transition-colors hover:bg-secondary",
+      className: "flex items-center gap-2 rounded-md border bg-surface px-2.5 py-1.5 transition-colors hover:bg-secondary",
       children: [
         /* @__PURE__ */ jsxs(
           "span",

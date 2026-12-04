@@ -58,7 +58,6 @@ peer dependency** that you only need if you use that component:
 | `carousel` | `embla-carousel-react` | `pnpm add embla-carousel-react` |
 | `drawer` | `vaul` | `pnpm add vaul` |
 | `command` | `cmdk` | `pnpm add cmdk` |
-| `sonner` | `sonner` | `pnpm add sonner` |
 
 PDS installs without them; the peer is optional by design (declared in
 `peerDependenciesMeta`). `framer-motion` is no longer required by PDS at all —

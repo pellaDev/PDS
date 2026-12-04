@@ -36,6 +36,7 @@ export function Hero({
   return (
     <div data-slot="hero" className={cn('pds-hero', className)} style={heroStyle} {...props}>
       <Row gap="m" className="pds-hero-head">
+        {media ? <div data-slot="hero-media">{media}</div> : null}
         <Stack gap="s" className="pds-hero-column">
           {title ? <span data-slot="hero-title">{title}</span> : null}
           {tags ? (
@@ -44,7 +45,6 @@ export function Hero({
             </Row>
           ) : null}
         </Stack>
-        {media ? <div data-slot="hero-media">{media}</div> : null}
       </Row>
 
       <Stack gap="m" className="pds-hero-foot">

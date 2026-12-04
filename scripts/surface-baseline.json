@@ -2,7 +2,7 @@
   "$description": "Baseline snapshot for scripts/check-surface.mjs. A container background inside src/components/ui/ must read a surface ROLE (bg-surface, bg-surface-card, bg-surface-canvas, bg-surface-field, text-surface-fg), never a static palette step, because base and alternative are places, not colors. Every hit here is recorded so the gate fails on NEW static fills. token-faithful = the token export itself declares a fixed palette step for that component, so the line is correct. pending-role = the line should read a role and is recorded as debt: fixing it changes dark-mode rendering, so it is a design decision, not a mechanical rewrite. The baseline may only shrink.",
   "generatedBy": "scripts/check-surface.mjs baseline mode",
   "scannedAt": "2026-10-29",
-  "total": 25,
+  "total": 21,
   "files": {
     "alert-dialog.tsx": {
       "kind": "pending-role",
@@ -11,7 +11,7 @@
       "lines": [
         38
       ],
-      "marked": 0
+      "marked": 1
     },
     "chart.tsx": {
       "kind": "pending-role",
@@ -20,16 +20,7 @@
       "lines": [
         180
       ],
-      "marked": 0
-    },
-    "color-picker.tsx": {
-      "kind": "pending-role",
-      "note": "container on the host surface should read a role",
-      "count": 1,
-      "lines": [
-        61
-      ],
-      "marked": 0
+      "marked": 1
     },
     "dialog.tsx": {
       "kind": "pending-role",
@@ -38,7 +29,7 @@
       "lines": [
         40
       ],
-      "marked": 0
+      "marked": 1
     },
     "drawer.tsx": {
       "kind": "pending-role",
@@ -48,7 +39,7 @@
         45,
         50
       ],
-      "marked": 0
+      "marked": 2
     },
     "field.css": {
       "kind": "token-faithful",
@@ -56,15 +47,6 @@
       "count": 1,
       "lines": [
         161
-      ],
-      "marked": 0
-    },
-    "item.tsx": {
-      "kind": "pending-role",
-      "note": "muted variant container",
-      "count": 1,
-      "lines": [
-        40
       ],
       "marked": 0
     },
@@ -82,9 +64,9 @@
       "note": "listbox is a popover container, hardcoded step",
       "count": 1,
       "lines": [
-        50
+        53
       ],
-      "marked": 0
+      "marked": 1
     },
     "mobile-navigation-menu.tsx": {
       "kind": "pending-role",
@@ -93,16 +75,7 @@
       "lines": [
         103
       ],
-      "marked": 0
-    },
-    "navigation-menu.tsx": {
-      "kind": "pending-role",
-      "note": "row fill reads the base step",
-      "count": 1,
-      "lines": [
-        46
-      ],
-      "marked": 0
+      "marked": 1
     },
     "pagination.css": {
       "kind": "token-faithful",
@@ -124,7 +97,7 @@
       "note": "theme-extreme selected dot, documented as the card step",
       "count": 1,
       "lines": [
-        51
+        60
       ],
       "marked": 0
     },
@@ -135,24 +108,15 @@
       "lines": [
         44
       ],
-      "marked": 0
-    },
-    "sidebar.tsx": {
-      "kind": "pending-role",
-      "note": "chrome containers read the base step",
-      "count": 1,
-      "lines": [
-        546
-      ],
-      "marked": 0
+      "marked": 1
     },
     "switch.css": {
       "kind": "token-faithful",
       "note": "theme-extreme knob, documented as the card step",
       "count": 2,
       "lines": [
-        80,
-        93
+        94,
+        107
       ],
       "marked": 0
     },

@@ -33,6 +33,7 @@ const DrawerContent = React.forwardRef(({ className, children, ...props }, ref) 
       ...props,
       children: [
         /* @__PURE__ */ jsx("div", { className: "mx-auto mt-4 h-2 w-[100px] rounded-full bg-muted" }),
+        " ",
         children
       ]
     }

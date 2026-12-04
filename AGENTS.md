@@ -56,7 +56,7 @@ package**. This repository IS the published package (flat layout): `src/` is the
 
 ## Layout
 
-- `src/components/ui/` — 61 components: a shadcn/ui v4 registry subset plus PDS additions (color-picker, device, draggable, hero, icon, layout, menu, mobile-navigation-menu, tag, toast, toaster).
+- `src/components/ui/` — 60 components: a shadcn/ui v4 registry subset plus PDS additions (color-picker, device, draggable, hero, icon, layout, menu, mobile-navigation-menu, tag, toast, toaster).
 - `tokens.json` — token SSOT · `scripts/build-tokens.mjs` + `scripts/core-tokens.mjs` — generators
 - `src/config.tsx` — runtime configuration (brand colors, field style, font)
 - `dist/` — prebuilt ESM + CSS + .d.ts (build output)
@@ -133,7 +133,7 @@ Each row states the contract a consumer writes against: what you pass and what t
 | Badge | `badge` | Simple markers and numbered pills |
 | Card | `card` | Grouped content block (header/body/footer); `fadeHeader` puts the head on a solid separator band with the head's ink the theme white in both field styles, `mediaTop` dissolves its illustrative zone downward into the card's own fill |
 | Masonry | `masonry` | Unequal-height tiles: the container splits itself into columns and the browser balances them, so the feed reads down one column and then the next — a tile keeps its natural height (never set one yourself) and never breaks across a column, and never gets the DOM reordered to even the columns out. `columns` is an intentional override that shadows the layer; without it the shared breakpoint collapses the feed to one column |
-| Hero | `hero` | The large card for one entity: swappable slots — head (title, tags, media) and foot (subheadline, cards, actions); the card composition as its box, an optional image as the element background layer under a fade; unfilled slots render nothing |
+| Hero | `hero` | The large card for one entity: swappable slots — head (media, title, tags) and foot (subheadline, cards, actions); the card composition as its box, an optional image as the element background layer under a fade; unfilled slots render nothing; the head row splits on a fixed media share — the media column takes `--pds-hero-media-share` (33% desktop, one block on the phone) and never grows into the text column |
 | Table | `table` | Structured tabular data |
 | Accordion | `accordion` | Expandable sections |
 | Collapsible | `collapsible` | Single expandable region |
@@ -153,7 +153,6 @@ Each row states the contract a consumer writes against: what you pass and what t
 | Spinner | `spinner` | Indeterminate loading indicator |
 | Toast | `toast` | Provider-backed transient notifications |
 | Toaster | `toaster` | Host component for the toast system |
-| Sonner | `sonner` | Stacked status notifications (peer: sonner) |
 
 ### Structure
 
@@ -179,7 +178,7 @@ Each row states the contract a consumer writes against: what you pass and what t
 | --- | --- | --- |
 | Icon / IconSetProvider | `icon` | Named `Icon` component + provider to swap glyphs; for arbitrary icons use `lucide-react` directly |
 
-Peer dependencies — install only the ones you actually use: `chart`→recharts · `carousel`→embla-carousel-react · `drawer`→vaul · `command`→cmdk · `sonner`→sonner.
+Peer dependencies — install only the ones you actually use: `chart`→recharts · `carousel`→embla-carousel-react · `drawer`→vaul · `command`→cmdk.
 
 ## Canonical compositions
 
@@ -485,7 +484,7 @@ export function Example() {
 - **Command** — keyboard-first palette: `Command` + `CommandInput`, `CommandList`, `CommandGroup`, `CommandItem`, `CommandEmpty`, `CommandShortcut`, `CommandSeparator`; `CommandDialog` for the dialog form. Peer: cmdk.
 - **Chart** — `ChartContainer` takes a `config` object mapping series keys to `{ label?, icon?, color | theme }` and wraps recharts elements; `ChartTooltip`/`ChartTooltipContent`, `ChartLegend`/`ChartLegendContent`, `ChartStyle`. Peer: recharts.
 - **Drawer** — bottom overlay panel on vaul (peer: vaul): `Drawer > DrawerTrigger + DrawerContent(DrawerHeader(DrawerTitle, DrawerDescription), …, DrawerFooter)`; `DrawerClose` closes from anywhere inside.
-- **Avatar** — two scales only: `default` (profile, `--dim-lll` = 40px) and `xs` (row scale, `--dim-mmm` = 20px) for a table row, a dropdown row, or a sidebar menu item. The component owns its own `--avatar-size` variable, so a host that needs the row scale names the scale, never the pixel. `shape` is `circle` (default) or `roundedSquare` (`--radius-md`); `interactive` avatars get the Button state set (hover, pressed, disabled, dragged) and carry `role="button"`, static ones are plain figures — see `tokens/components/avatar.json`.
+- **Avatar** — two scales only: `default` (profile, `--dim-lll` = 40px) and `xs` (row scale, `--dim-mmm` = 20px) for a table row, a dropdown row, or a sidebar menu item. The component owns its own `--avatar-size` variable, so a host that needs the row scale names the scale, never the pixel. `shape` is `circle` (default) or `roundedSquare` (`--radius-md`); `interactive` avatars get the Button state set (hover, pressed, disabled, dragged) and carry `role="button"`, static ones are plain figures — see `tokens/components/avatar.json`. An Avatar that carries an image owns no container fill: it takes the tone of whatever stands behind it, and the canvas tone belongs to the monogram and the empty fallback only, so transparent or letterboxed artwork never mixes with a panel tone. `bg-surface-canvas` stays the SidebarInset idiom — never paint it on an Avatar yourself.
 - **Item** — list row: `Item > ItemMedia + ItemContent(ItemHeader(ItemTitle, ItemDescription), ItemActions) + ItemFooter?`; group rows in `ItemGroup`, divide with `ItemSeparator`.
 - **Tag** — pill status markers, five states on one cva. The label is the documented weight exception:
   `pds.sys.fontWeights.roboto-1` (400), emitted as `--font-weight-regular` and read by the base classes —
@@ -499,7 +498,7 @@ export function Example() {
   (`min-width: 0` is what lets a pill shrink below its own text) and the typed text past its own slot width, so
   nothing crosses the edge of the box on either surface; inside a Device the box reads the Field large density
   through the layer, never from a size prop.
-- **Toast / Toaster** — mount `<Toaster />` once at the app root; fire notifications with `toast({ title, description, action? })` from `/hooks/use-toast` (also exported as `useToast`). The raw primitives (`ToastProvider`, `ToastViewport`, `Toast`, …) are available for custom setups.
+- **Toast / Toaster** — mount `<Toaster />` once at the app root; fire notifications with `toast({ title, description, action? })` from `/hooks/use-toast` (also exported as `useToast`). The raw primitives (`ToastProvider`, `ToastViewport`, `Toast`, …) are available for custom setups. The container tone is the overlay role `--pds-toast-bg`, one role for both surfaces; the `destructive` variant is a deliberate exception — it fills `--color-destructive` and carries the ink paired with that fill, both authored in `toast.css`. The component sheet is unlayered and outranks utilities, so re-toning a destructive toast from the outside with `bg-*`/`text-*` cannot work; a contrast change there is a token decision. Inside a Device the stack is anchored on BOTH inline edges by `--pds-toast-inset` and takes no width cap, so the phone never inherits the desktop window's `max-w`.
 
 ## Mobile behavior
 
@@ -541,6 +540,7 @@ the role is not a value: it is a reference resolved at the element.
 
 1. Container fills use a role utility. Never `bg-background`, `bg-secondary`, `bg-card`, `bg-muted`, or
    `background-color: var(--color-<step>)`.
+   (A component sheet keeps the same rule by reading the role variable itself — `--pds-surface-bg`, `--pds-card-bg`, `--pds-surface-fg`, `--pds-field-fill-bg`, `--pds-surface-canvas-bg` — because a utility is only a wrapper around that variable, and a `var(--color-<step>)` read inside a component sheet resolves at `:root`, the base tone, no matter which column paints it.)
 2. An exception is legitimate only where the token export declares a fixed palette step for that
    component (pagination cells, the theme-extreme switch/radio knob, the kbd state layer). Those are
    recorded as `token-faithful` in `scripts/surface-baseline.json`; anything else needs an `intentional:`
@@ -615,5 +615,5 @@ import { configurePds, setPdsConfig } from "@workspace/pds/config"; // optional 
 
 - Optional peer dependencies — install only if you use the component:
   `chart`→recharts, `carousel`→embla-carousel-react, `drawer`→vaul,
-  `command`→cmdk, `sonner`→sonner. Full table in `README.md`.
+  `command`→cmdk. Full table in `README.md`.
 - ESM tree-shaking: import only what you use. The component index, canonical compositions, and the settings pattern are in the sections above this one.

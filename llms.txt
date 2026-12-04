@@ -26,11 +26,11 @@ import { configurePds, setPdsConfig } from "@workspace/pds/config";  // optional
 configurePds({ lightBrand: "#0B5FFF", darkBrand: "#7AB8FF", font: "inter" }); // install flags (once at bootstrap)
 setPdsConfig({ fieldStyle: "outline" });          // live update, persisted in localStorage
 
-## Components (59)
+## Components (61)
 
-accordion · alert · alert-dialog · aspect-ratio · avatar · badge · breadcrumb · button · calendar · card · carousel · chart · checkbox · collapsible · color-picker · command · device · dialog · drawer · empty · field · form · hero · hover-card · icon · input · input-otp · item · kbd · label · layout · menu · menubar · mobile-navigation-menu · navigation-menu · pagination · popover · progress · radio · resizable · scroll-area · separator · sheet · sidebar · skeleton · slider · sonner · spinner · sticky-action-bar · switch · table · tabs · tag · template · textarea · toast · toaster · toggle · tooltip
+accordion · alert · alert-dialog · aspect-ratio · avatar · badge · breadcrumb · button · calendar · card · carousel · chart · checkbox · collapsible · color-picker · command · device · dialog · draggable · drawer · empty · field · form · hero · hover-card · icon · input · input-otp · item · kbd · label · layout · masonry · menu · menubar · mobile-navigation-menu · navigation-menu · pagination · popover · progress · radio · resizable · scroll-area · separator · sheet · sidebar · skeleton · slider · spinner · sticky-action-bar · switch · table · tabs · tag · template · textarea · toast · toaster · toggle · tooltip
 
-PDS additions beyond the shadcn/ui registry: color-picker, device, hero, icon, layout, menu, mobile-navigation-menu, tag, toast, toaster (radio follows the shadcn RadioGroup API). ToggleGroup lives in the `toggle` module. Not included: select, dropdown-menu, context-menu, button-group, input-group, native-select.
+PDS additions beyond the shadcn/ui registry: color-picker, device, draggable, hero, icon, layout, menu, mobile-navigation-menu, masonry, tag, toast, toaster (radio follows the shadcn RadioGroup API). ToggleGroup lives in the `toggle` module. Not included: select, dropdown-menu, context-menu, button-group, input-group, native-select.
 
 ## Exports
 
@@ -41,7 +41,7 @@ PDS additions beyond the shadcn/ui registry: color-picker, device, hero, icon, l
 
 ## Optional dependencies
 
-Install only if you use the component: chart→recharts · carousel→embla-carousel-react · drawer→vaul · command→cmdk · sonner→sonner. framer-motion is not required by PDS (removed in v1.5.0).
+Install only if you use the component: chart→recharts · carousel→embla-carousel-react · drawer→vaul · command→cmdk. framer-motion is not required by PDS (removed in v1.5.0).
 
 ## Resources
 

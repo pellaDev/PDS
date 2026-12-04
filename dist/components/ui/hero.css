@@ -13,6 +13,10 @@
   color: var(--pds-surface-fg);
 }
 
+[data-pds-fieldstyle='fill'] .pds-hero {
+  border-width: 0;
+}
+
 .pds-hero [data-slot='hero-title'] {
   font-size: var(--type-h3-size);
   line-height: var(--type-h3-lh);
@@ -33,7 +37,7 @@
   align-items: center;
   justify-content: var(--pds-hero-media-align);
   gap: var(--dim-s);
-  flex: 1 1 var(--pds-hero-media-share);
+  flex: 0 1 var(--pds-hero-media-share);
   min-width: 0;
 }
 

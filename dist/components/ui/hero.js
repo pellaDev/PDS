@@ -20,11 +20,11 @@ function Hero({
   } : style;
   return /* @__PURE__ */ jsxs("div", { "data-slot": "hero", className: cn("pds-hero", className), style: heroStyle, ...props, children: [
     /* @__PURE__ */ jsxs(Row, { gap: "m", className: "pds-hero-head", children: [
+      media ? /* @__PURE__ */ jsx("div", { "data-slot": "hero-media", children: media }) : null,
       /* @__PURE__ */ jsxs(Stack, { gap: "s", className: "pds-hero-column", children: [
         title ? /* @__PURE__ */ jsx("span", { "data-slot": "hero-title", children: title }) : null,
         tags ? /* @__PURE__ */ jsx(Row, { gap: "s", className: "pds-hero-tags", children: tags }) : null
-      ] }),
-      media ? /* @__PURE__ */ jsx("div", { "data-slot": "hero-media", children: media }) : null
+      ] })
     ] }),
     /* @__PURE__ */ jsxs(Stack, { gap: "m", className: "pds-hero-foot", children: [
       subheadline ? /* @__PURE__ */ jsx("span", { "data-slot": "hero-subheadline", children: subheadline }) : null,

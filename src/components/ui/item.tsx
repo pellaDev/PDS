@@ -34,7 +34,7 @@ const itemVariants = cva(
       variant: {
         default: 'bg-transparent',
         outline: 'border-border',
-        muted: 'bg-muted',
+        muted: 'bg-surface-card',
       },
       size: {
         default: 'gap-4 p-4 ',

@@ -31,6 +31,9 @@
   }
 }
 
+.pds-avatar:has([data-slot='avatar-image']) {
+  background-color: transparent;
+}
 .pds-avatar {
   isolation: isolate;
 }

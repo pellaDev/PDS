@@ -14,12 +14,30 @@
   inset-inline-start: auto;
   inset-inline-end: var(--pds-toast-inset);
 }
+
+[data-slot='device-portal'] [data-slot='toast-viewport'] {
+  inset-inline-start: var(--pds-toast-inset);
+
+  width: auto;
+  max-width: none;
+}
+
+[data-pds-region]:has([data-slot='toast-viewport']) {
+  overflow: clip;
+}
+
 [data-slot='toast'] {
   background-color: var(--pds-toast-bg);
   border-color: var(--pds-container-border-color);
 }
+
 [data-slot='toast'].destructive {
+  background-color: var(--color-destructive);
   border-color: var(--color-destructive);
+  color: var(--color-black-pure);
+}
+.dark [data-slot='toast'].destructive {
+  color: var(--color-destructive-foreground);
 }
 [data-slot='toast-action'] {
   border-color: var(--pds-container-border-color);
