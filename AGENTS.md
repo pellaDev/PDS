@@ -3,6 +3,8 @@
 Operating rules for AI coding agents working in this repository, plus the usage reference
 for agents building on an installed copy of PDS. Read before editing or building.
 
+**Which AGENTS.md this is.** This project carries three AGENTS.md files and two documents. This one is the repository document: in the dev tree it lives at `Dev/Design-System-Complete/release-assets/AGENTS.md`, and `scripts/release/release.sh` copies it verbatim to the published root as `AGENTS.md` at every release, so the published copy is byte-identical to this file. The package copy at `artifacts/pds/docs/AGENTS.md` is the other document — it describes the `@workspace/pds` package, not these rules, and carries a different title. Cite this file as `Dev/Design-System-Complete/release-assets/AGENTS.md` (dev) or as the root `AGENTS.md` (published); the bare `release-assets/AGENTS.md` does not resolve from the package and is how the two get mixed up.
+
 ## What this is
 
 PDS (Pella Design System) — a React design system made for AI agentic development, built on the shadcn/ui
@@ -616,4 +618,13 @@ import { configurePds, setPdsConfig } from "@workspace/pds/config"; // optional 
 - Optional peer dependencies — install only if you use the component:
   `chart`→recharts, `carousel`→embla-carousel-react, `drawer`→vaul,
   `command`→cmdk. Full table in `README.md`.
+- Native scroll containers: any box you make scroll yourself (`overflow-y-auto` panel, list, code block) takes
+  the class `pds-scrollbar` and gets the designed bar — same look as `ScrollArea`, same tokens.
+  `pds-scrollbar-hide` removes the bar AND the lane it would reserve (a transparent bar still eats width).
+  Two optional hooks, published by the host on that box: `--pds-scrollbar-thumb` (the bar) and
+  `--pds-scrollbar-track-bg` (the rail band behind it); the default bar is the live border role and the
+  default band is transparent, so a host chooses presence and look, never a private palette. Past the shared
+  breakpoint, and inside a `data-slot="device-content"` frame, the bar is transparent until the container
+  is used. Never write your own `::-webkit-scrollbar` rules or hardcode a bar colour, and remember a native
+  scrollbar cannot be an overlay, so it cannot fade on idle the way `ScrollArea` does.
 - ESM tree-shaking: import only what you use. The component index, canonical compositions, and the settings pattern are in the sections above this one.

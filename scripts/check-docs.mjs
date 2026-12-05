@@ -64,6 +64,48 @@ if (agents) {
       );
 }
 
+function llmsPath() {
+  const candidates = [
+    path.join(monoRoot, 'release-assets', 'llms.txt'),
+    path.join(pkgRoot, 'llms.txt'),
+  ];
+  for (const candidate of candidates) if (fs.existsSync(candidate)) return candidate;
+  return null;
+}
+let llmsHeader = null;
+let llmsNames = 0;
+const llms = llmsPath();
+if (llms) {
+  const text = fs.readFileSync(llms, 'utf8');
+  const head = text.match(/^## Components \((\d+)\)/m);
+  if (!head) failures.push('llms.txt has no "## Components (N)" heading');
+  else if (Number(head[1]) !== componentFiles.length) {
+    failures.push(
+      'llms.txt states ' + head[1] + ' components, src/components/ui has ' + componentFiles.length,
+    );
+  } else {
+    llmsHeader = Number(head[1]);
+    const names = new Set();
+    for (const line of text
+      .slice(text.indexOf(head[0]) + head[0].length)
+      .split('\n')
+      .slice(1)) {
+      if (!line.trim()) continue;
+      if (!line.includes('·')) break;
+      for (const part of line.split('·')) {
+        const name = part.trim();
+        if (name) names.add(name);
+      }
+    }
+    llmsNames = names.size;
+    for (const name of componentFiles)
+      if (!names.has(name)) failures.push('llms.txt does not list ' + name);
+    for (const name of names)
+      if (!componentFiles.includes(name))
+        failures.push('llms.txt lists ' + name + ' with no src/components/ui/' + name + '.tsx');
+  }
+}
+
 const caps = { components: 60, usage: 40 };
 const baselinePath = path.join(pkgRoot, 'scripts', 'docs-baseline.json');
 const baseline = fs.existsSync(baselinePath)
@@ -88,6 +130,8 @@ const measured = {
   listedFiles: listed.size,
   componentFiles: componentFiles.length,
   statedCount,
+  llmsHeader,
+  llmsNames,
   usageDocsAboveCap: aboveCap,
 };
 if (countersOnly) {

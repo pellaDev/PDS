@@ -13,6 +13,14 @@ steps and cannot do that — in dark mode background (#383838) and card (#1B1B1B
 Use a static step only when the token export declares one for that component; scripts/check-surface.mjs
 fails the build on any new one and lists the recorded exceptions in scripts/surface-baseline.json.
 
+## Scroll containers
+
+A box you scroll yourself (overflow-y-auto panel, list, code block) takes the class pds-scrollbar for the
+ designed bar, built from the same tokens ScrollArea uses; pds-scrollbar-hide removes the bar AND the lane it
+ would reserve. The host may publish --pds-scrollbar-thumb (the bar) and --pds-scrollbar-track-bg (the rail
+ band behind it) — defaults are the live border role and transparent, so a host chooses presence and look,
+ never a private palette; never write your own ::-webkit-scrollbar rules.
+
 ## Install
 
 pnpm add "https://github.com/pellaDev/PDS#main"    # or pin a release: #v1.10.1
@@ -26,7 +34,7 @@ import { configurePds, setPdsConfig } from "@workspace/pds/config";  // optional
 configurePds({ lightBrand: "#0B5FFF", darkBrand: "#7AB8FF", font: "inter" }); // install flags (once at bootstrap)
 setPdsConfig({ fieldStyle: "outline" });          // live update, persisted in localStorage
 
-## Components (61)
+## Components (60)
 
 accordion · alert · alert-dialog · aspect-ratio · avatar · badge · breadcrumb · button · calendar · card · carousel · chart · checkbox · collapsible · color-picker · command · device · dialog · draggable · drawer · empty · field · form · hero · hover-card · icon · input · input-otp · item · kbd · label · layout · masonry · menu · menubar · mobile-navigation-menu · navigation-menu · pagination · popover · progress · radio · resizable · scroll-area · separator · sheet · sidebar · skeleton · slider · spinner · sticky-action-bar · switch · table · tabs · tag · template · textarea · toast · toaster · toggle · tooltip
 
