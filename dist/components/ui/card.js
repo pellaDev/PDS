@@ -80,12 +80,13 @@ const CardFooter = React.forwardRef(
   )
 );
 CardFooter.displayName = "CardFooter";
-function CardMedia({ image, children, className }) {
+function CardMedia({ image, cover = "rectangular", children, className }) {
   if (!image && !children) return null;
   return /* @__PURE__ */ jsx(
     "div",
     {
       "data-slot": "card-media",
+      "data-cover": cover,
       className: cn("[border-radius:inherit]", className),
       style: image ? { backgroundImage: "url(" + image + ")" } : void 0,
       children

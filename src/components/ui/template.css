@@ -72,8 +72,12 @@
 }
 
 [data-slot='template-canvas-content'][data-layout='full'] {
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   place-items: stretch;
-  align-content: stretch;
+}
+[data-slot='template-canvas-content'][data-layout='full'] > * {
+  grid-area: 1 / 1;
 }
 
 [data-slot='template-canvas-content'][data-layout='grid'] {

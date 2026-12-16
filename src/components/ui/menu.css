@@ -46,7 +46,12 @@
 .pds-menu-item[data-selected='true'],
 .pds-sub[data-state='open'] {
   box-shadow: inset 2px 0 0 var(--color-primary);
-  background-color: color-mix(in srgb, currentColor 10%, transparent);
+  background-color: var(--elevate-2);
+}
+
+.pds-menubar-content .pds-menu-item[data-selected='true'],
+.pds-menubar-content .pds-sub[data-state='open'] {
+  box-shadow: none;
 }
 .pds-menu-item[data-disabled] {
   opacity: var(--opacity-disabled);

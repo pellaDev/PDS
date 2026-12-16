@@ -7,6 +7,7 @@ import { ChevronDownIcon, PanelLeftIcon } from 'lucide-react';
 
 import { useIsMobile } from '../../hooks/use-mobile';
 import { cn } from '../../lib/utils';
+import tokens from '../../generated/tokens';
 import { Button } from './button';
 import { Input } from './input';
 import { Separator } from './separator';
@@ -124,7 +125,7 @@ function SidebarProvider({
 }
 
 function Sidebar({
-  side = 'left',
+  side = tokens.layout.sidebarSide as 'left' | 'right',
   variant = 'sidebar',
   collapsible = 'offcanvas',
   className,
@@ -156,7 +157,10 @@ function Sidebar({
             <SheetTitle>Sidebar</SheetTitle>
             <SheetDescription>Displays the mobile sidebar.</SheetDescription>
           </SheetHeader>
-          <div className="flex h-full w-full flex-col">{children}</div>
+          {}
+          <div className="group flex h-full w-full flex-col" data-side={side}>
+            {children}
+          </div>
         </SheetContent>
       </Sheet>
     );
@@ -166,8 +170,9 @@ function Sidebar({
     return (
       <div
         data-slot="sidebar"
+        data-side={side}
         className={cn(
-          '[background-color:var(--pds-surface-bg)] text-sidebar-foreground flex h-full w-[var(--sidebar-width)] flex-col',
+          'group [background-color:var(--pds-surface-bg)] text-sidebar-foreground flex h-full w-[var(--sidebar-width)] flex-col',
           className,
         )}
         {...props}

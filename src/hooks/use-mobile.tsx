@@ -22,15 +22,18 @@ export function useDevicePortal(): Element | undefined {
 
 export function useIsMobile() {
   const depth = React.useContext(DeviceDepthContext);
-  const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined);
+
+  const [isMobile, setIsMobile] = React.useState<boolean>(
+    typeof window !== 'undefined' ? window.innerWidth <= MOBILE_BREAKPOINT_PX : false,
+  );
 
   React.useEffect(() => {
-    const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT_PX - 1}px)`);
+    const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT_PX}px)`);
     const onChange = () => {
-      setIsMobile(window.innerWidth < MOBILE_BREAKPOINT_PX);
+      setIsMobile(window.innerWidth <= MOBILE_BREAKPOINT_PX);
     };
     mql.addEventListener('change', onChange);
-    setIsMobile(window.innerWidth < MOBILE_BREAKPOINT_PX);
+    setIsMobile(window.innerWidth <= MOBILE_BREAKPOINT_PX);
     return () => mql.removeEventListener('change', onChange);
   }, []);
 

@@ -58,7 +58,7 @@ package**. This repository IS the published package (flat layout): `src/` is the
 
 ## Layout
 
-- `src/components/ui/` — 60 components: a shadcn/ui v4 registry subset plus PDS additions (color-picker, device, draggable, hero, icon, layout, menu, mobile-navigation-menu, tag, toast, toaster).
+- `src/components/ui/` — 61 components: a shadcn/ui v4 registry subset plus PDS additions (color-picker, device, draggable, hero, icon, layout, menu, mobile-navigation-menu, tag, template-sidebar, toast, toaster).
 - `tokens.json` — token SSOT · `scripts/build-tokens.mjs` + `scripts/core-tokens.mjs` — generators
 - `src/config.tsx` — runtime configuration (brand colors, field style, font)
 - `dist/` — prebuilt ESM + CSS + .d.ts (build output)
@@ -106,7 +106,7 @@ Each row states the contract a consumer writes against: what you pass and what t
 | --- | --- | --- |
 | Dialog | `dialog` | Modal dialog with header, footer, actions |
 | AlertDialog | `alert-dialog` | Blocking confirmation for consequential actions |
-| Sheet | `sheet` | Edge-aligned slide-in panel, `default` 75% or `large` 50% of the screen |
+| Sheet | `sheet` | Edge-aligned slide-in panel, `default` 75% or `large` 50% of the screen; `inset` floats a side panel between app-published edges (`--sheet-inset-top` / `--sheet-inset-bottom`) and `coverage` sets the width share per instance |
 | Drawer | `drawer` | Bottom overlay panel (touch-friendly) |
 | Popover | `popover` | Anchored interactive content |
 | HoverCard | `hover-card` | Rich context revealed on hover |
@@ -124,8 +124,8 @@ Each row states the contract a consumer writes against: what you pass and what t
 | Pagination | `pagination` | Numbered pagination cells |
 | Tabs | `tabs` | Switch between related content views |
 | TabsCard | `tabs` | Same file, second card-style design: one rounded card, inline strip with hairline dividers, active label on a chip; when many tabs the strip scrolls (never wraps, a chip at an edge dissolves over the last --dim-s via a per-side measured mask fade) and chevron affordances pin at its edges, PICKING the next/previous tab (measured bring-into-view + provider selection; arrows follow the selection; finger swipe AND mouse/pen drag pan the row (pointer-drag wired by the pass, native touch pan never doubled); the panel keeps uniform --dim-s padding on all four sides; one surface tone from the place it stands on — the card paints chip + panel with --pds-surface-canvas-bg, so in the light Base column it reads recessed gray while the Alternative column stays page-white and dark keeps its own mapping, and the textarea inside publishes its own field-family tones via tabs.css (2026-11-20 settled contract, style-by-style: the FILL field takes the tone OPPOSITE the panel the card paints — 249/227 light, 56/27 dark; the OUTLINE field sits flush on the card's own painted panel tone + hairline border, the label chip cuts it again — transparent was errata 2026-11-19, it left the border crossing the label) — promoted 2026-11-20 as a PDS design of its own: the whole original token set lives at Dev/tokens/components/tabsCard.json (pds.comp.tabsCard, compositions of pure aliases over existing surface/role/scale tokens — zero new raw values)) |
-| Sidebar | `sidebar` | Desktop side panel (groups can collapse) |
-| MobileNavigationMenu | `mobile-navigation-menu` | Mobile off-canvas sheet with expandable tree groups |
+| Sidebar | `sidebar` | Desktop side panel (groups can collapse); `side` mirrors the whole structure, never only the edge the panel hangs from |
+| MobileNavigationMenu | `mobile-navigation-menu` | Mobile off-canvas sheet with expandable tree groups; the panel mirrors on the same `side` axis |
 
 ### Data display
 
@@ -164,7 +164,8 @@ Each row states the contract a consumer writes against: what you pass and what t
 | ScrollArea | `scroll-area` | Bounded scrolling region with styled scrollbar |
 | StickyActionBar | `sticky-action-bar` | Row of actions pinned to the edge of its region (`data-pds-region`): the window root, the Template canvas or the Device screen, at full width; `tone` fill or outline, `side` bottom or top |
 | Template | `template` | Application frame — header, sub-header, sidebars, canvas, footer; a chrome slot is either its content prop or its slot component as a child, never both, and props render before children in header → subHeader order |
-| Resizable | `resizable` | Resizable panel group (used by `TemplateBody`) |
+| TemplateSidebarLeft / TemplateSidebarRight | `template-sidebar` | One sidebar half of the Template body on its own, usable in any composition that can host a panel group: pass `defaultSize`/`minSize` (percent of the group, the same unit the frame's sidebar sizes use) and `children` — it guarantees a resizable panel above the breakpoint and a `display:contents` off-canvas mount below it, as a direct child of a `ResizablePanelGroup`; the page owns the `ResizableHandle` and the content panel, never fixes a panel width in pixels, and never writes the mobile mount's slot itself (the panel carries no `data-slot`, the off-canvas mount carries `template-offcanvas`) |
+| Resizable | `resizable` | Resizable panel group (used by `TemplateBody` and `template-sidebar`) |
 | Layout | `layout` | Composition primitives — `Stack`, `Row`, `Grid`, `Panel`; gap and radius are token-driven |
 | Device | `device` | Tokenized phone frame — `Device`, `DeviceContent`, `DeviceStatusBar` |
 
@@ -392,6 +393,12 @@ export function MobileNav() {
 - Do not add your own padding to `SidebarContent`, `SidebarGroup`, or menu rows: inner padding is provided by the chain itself.
 - Active state is `isActive` on `SidebarMenuButton`; keep selection in React state and wire `onClick` yourself.
 - Mobile sheet items are usually real links via `asChild`; `MobileNavigationMenuTree` groups expand accordion-style.
+- `side="left" | "right"` is the panel's single position axis, and it mirrors the WHOLE structure: the group
+  divider, the label lined up with it, the chevron end of a toggle row, the active-row brand bar, the
+  action/badge pins and a subtree's hairline all move to the far edge, on the desktop panel and the mobile
+  sheet alike. What does not move: the scrollbar and its thumb — a scroller follows the reading direction,
+  not the panel's screen side. Pass `side` on the panel yourself; never hand-build a second mirrored sidebar
+  and never restyle the mirror with utility classes (the rules key on the `data-side` the panel publishes).
 
 ### Template
 
@@ -440,6 +447,37 @@ export function AppFrame() {
 - With `layout="grid"` or `"columns"`, direct children of `TemplateCanvas` become grid cells; `"center"` centers a single column; `"full"` runs edge to edge.
 - An item that must span every column (prose that belongs to the page, not to one column) carries `data-span="all"`: `grid-column: 1 / -1` in the grid, `column-span: all` in the flow — Chromium-only, Firefox keeps it inside its column.
 - The gaps between panels are resizable drag handles; initial widths come from the size props above.
+
+### Standalone sidebars (template-sidebar)
+
+The two sidebar halves of `TemplateBody` work outside the application frame: write one as a direct child
+of your own `ResizablePanelGroup`, pass the content as children, and the page owns the handles and the
+content panel.
+
+```tsx
+import { TemplateSidebarLeft, TemplateSidebarRight } from "@workspace/pds/components/ui/template-sidebar"
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@workspace/pds/components/ui/resizable"
+
+export function ExplorerLayout() {
+  return (
+    <ResizablePanelGroup direction="horizontal">
+      <TemplateSidebarLeft defaultSize={28} minSize={20}>
+        <LeftNav />
+      </TemplateSidebarLeft>
+      <ResizableHandle />
+      <ResizablePanel minSize={40}>{/* your content */}</ResizablePanel>
+      <ResizableHandle />
+      <TemplateSidebarRight defaultSize={24} minSize={20}>
+        <RightInspector />
+      </TemplateSidebarRight>
+    </ResizablePanelGroup>
+  )
+}
+```
+
+- `defaultSize` / `minSize` are percentages of the group — the same unit the frame's sidebar sizes use; never fix a width in pixels, and the component never draws a handle.
+- Same shared breakpoint: above it each half is a resizable panel, below it a `display:contents` off-canvas mount carrying `template-offcanvas` — no breakpoint code is written.
+- `TemplateBody` delegates to these same components, so a standalone column and a frame sidebar always agree.
 
 ### TabsCard (the card design — same module as Tabs, never replacing it)
 
@@ -518,6 +556,12 @@ The flags flip in three scopes: `:root`, the media query, and `[data-slot="devic
 composition inside a `Device` reads the mobile form even on a desktop page. Desktop values are the
 neutral ones, so the layer only adds. A `size` override is legitimate only where the design defines a
 density per surface (Field `lg` inside a Device / `sm` outside, Item `default` inside / `sm` outside).
+
+The layer declares twelve properties: the eleven `--pds-*` role flags (the four in the table above flip per
+component in the common case) plus `--canvas-columns`, declared unprefixed as a layout var rather than a
+`--pds-` role, which collapses a Template canvas and a Masonry feed together. The package's `docs/MOBILE_LAYER.md`
+tables all twelve; the shipped manifest `dist/components/mobile.json` carries the eleven `--pds-*` flags, since
+`--canvas-columns` is not a `--pds-` role.
 
 ## Surface roles (base vs alternative)
 
@@ -619,11 +663,13 @@ import { configurePds, setPdsConfig } from "@workspace/pds/config"; // optional 
   `chart`→recharts, `carousel`→embla-carousel-react, `drawer`→vaul,
   `command`→cmdk. Full table in `README.md`.
 - Native scroll containers: any box you make scroll yourself (`overflow-y-auto` panel, list, code block) takes
-  the class `pds-scrollbar` and gets the designed bar — same look as `ScrollArea`, same tokens.
+  the class `pds-scrollbar` and gets the designed bar — same look as `ScrollArea`, same token, no arrow
+  buttons at either end.
   `pds-scrollbar-hide` removes the bar AND the lane it would reserve (a transparent bar still eats width).
   Two optional hooks, published by the host on that box: `--pds-scrollbar-thumb` (the bar) and
-  `--pds-scrollbar-track-bg` (the rail band behind it); the default bar is the live border role and the
-  default band is transparent, so a host chooses presence and look, never a private palette. Past the shared
+  `--pds-scrollbar-track-bg` (the rail band behind it); the default bar is the brand carrying its 32%
+  state wash — mixed toward white in the light theme, toward black in the dark one — and the default band
+  is transparent, so a host chooses presence and look, never a private palette. Past the shared
   breakpoint, and inside a `data-slot="device-content"` frame, the bar is transparent until the container
   is used. Never write your own `::-webkit-scrollbar` rules or hardcode a bar colour, and remember a native
   scrollbar cannot be an overlay, so it cannot fade on idle the way `ScrollArea` does.

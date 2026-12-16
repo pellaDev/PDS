@@ -18,8 +18,15 @@ fails the build on any new one and lists the recorded exceptions in scripts/surf
 A box you scroll yourself (overflow-y-auto panel, list, code block) takes the class pds-scrollbar for the
  designed bar, built from the same tokens ScrollArea uses; pds-scrollbar-hide removes the bar AND the lane it
  would reserve. The host may publish --pds-scrollbar-thumb (the bar) and --pds-scrollbar-track-bg (the rail
- band behind it) — defaults are the live border role and transparent, so a host chooses presence and look,
- never a private palette; never write your own ::-webkit-scrollbar rules.
+ band behind it) — defaults are the brand carrying its 32% state wash and a transparent band, so a host
+ chooses presence and look, never a private palette; never write your own ::-webkit-scrollbar rules.
+
+A panel's position axis is one prop: `side="left" | "right"` on `Sidebar` and on the mobile sheet mirrors
+the WHOLE structure — group divider, its label, the chevron end of a toggle row, the active-row brand bar,
+the action and badge pins, a subtree's hairline and the action-bar fade all ride the far edge, and both
+panels publish `data-side` on their roots, so pass `side`; never hand-build a second mirrored panel, never
+restyle the mirror with utility classes. What does not move: the scrollbar and its thumb — a scroller follows
+the reading direction, not the panel's screen side. Full contract: AGENTS.md (Sidebar & mobile navigation).
 
 ## Install
 
@@ -34,11 +41,11 @@ import { configurePds, setPdsConfig } from "@workspace/pds/config";  // optional
 configurePds({ lightBrand: "#0B5FFF", darkBrand: "#7AB8FF", font: "inter" }); // install flags (once at bootstrap)
 setPdsConfig({ fieldStyle: "outline" });          // live update, persisted in localStorage
 
-## Components (60)
+## Components (61)
 
-accordion · alert · alert-dialog · aspect-ratio · avatar · badge · breadcrumb · button · calendar · card · carousel · chart · checkbox · collapsible · color-picker · command · device · dialog · draggable · drawer · empty · field · form · hero · hover-card · icon · input · input-otp · item · kbd · label · layout · masonry · menu · menubar · mobile-navigation-menu · navigation-menu · pagination · popover · progress · radio · resizable · scroll-area · separator · sheet · sidebar · skeleton · slider · spinner · sticky-action-bar · switch · table · tabs · tag · template · textarea · toast · toaster · toggle · tooltip
+accordion · alert · alert-dialog · aspect-ratio · avatar · badge · breadcrumb · button · calendar · card · carousel · chart · checkbox · collapsible · color-picker · command · device · dialog · draggable · drawer · empty · field · form · hero · hover-card · icon · input · input-otp · item · kbd · label · layout · masonry · menu · menubar · mobile-navigation-menu · navigation-menu · pagination · popover · progress · radio · resizable · scroll-area · separator · sheet · sidebar · skeleton · slider · spinner · sticky-action-bar · switch · table · tabs · tag · template · template-sidebar · textarea · toast · toaster · toggle · tooltip
 
-PDS additions beyond the shadcn/ui registry: color-picker, device, draggable, hero, icon, layout, menu, mobile-navigation-menu, masonry, tag, toast, toaster (radio follows the shadcn RadioGroup API). ToggleGroup lives in the `toggle` module. Not included: select, dropdown-menu, context-menu, button-group, input-group, native-select.
+PDS additions beyond the shadcn/ui registry: color-picker, device, draggable, hero, icon, layout, menu, mobile-navigation-menu, masonry, tag, template-sidebar, toast, toaster (radio follows the shadcn RadioGroup API). ToggleGroup lives in the `toggle` module. Not included: select, dropdown-menu, context-menu, button-group, input-group, native-select.
 
 ## Exports
 

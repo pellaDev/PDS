@@ -44,7 +44,6 @@
 .pds-draggable [data-slot='drag-ghost'] [data-slot='button'] {
   background-color: transparent;
   border: var(--dim-ssss) solid color-mix(in oklab, var(--pds-surface-fg) 45%, transparent);
-  color: var(--pds-surface-fg);
 }
 
 .pds-dropzone {

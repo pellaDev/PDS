@@ -10,8 +10,10 @@ declare const SheetOverlay: React.ForwardRefExoticComponent<Omit<SheetPrimitive.
 declare const sheetVariants: (props?: ({
     size?: "default" | "large" | null | undefined;
     side?: "left" | "bottom" | "right" | "top" | null | undefined;
+    inset?: boolean | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 interface SheetContentProps extends React.ComponentPropsWithoutRef<typeof SheetPrimitive.Content>, VariantProps<typeof sheetVariants> {
+    coverage?: number;
 }
 declare const SheetContent: React.ForwardRefExoticComponent<SheetContentProps & React.RefAttributes<HTMLDivElement>>;
 declare const SheetHeader: {

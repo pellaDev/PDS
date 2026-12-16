@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { Slot, Slottable } from '@radix-ui/react-slot';
 import { cva } from 'class-variance-authority';
-import { Move } from 'lucide-react';
 
 import { cn } from '../../lib/utils';
 import { Button } from './button';
@@ -523,9 +522,7 @@ function Draggable({
   const ghost = (
     <span data-slot="drag-ghost" aria-hidden>
       {}
-      <Button size="mini" type="button" tabIndex={-1}>
-        <Move />
-      </Button>
+      <Button size="mini" type="button" tabIndex={-1} />
     </span>
   );
 

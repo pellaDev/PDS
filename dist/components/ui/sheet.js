@@ -34,24 +34,45 @@ const sheetVariants = cva(
       side: {
         top: "inset-x-0 top-0 border-b data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top",
         bottom: "inset-x-0 bottom-0 border-t data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom",
-        left: "inset-y-0 left-0 h-full [width:var(--sheet-panel-width)] [max-width:var(--sheet-panel-cap)] border-r data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left",
-        right: "inset-y-0 right-0 h-full [width:var(--sheet-panel-width)] [max-width:var(--sheet-panel-cap)] border-l data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right"
-      }
+        left: "left-0 [width:var(--sheet-panel-width)] [max-width:var(--sheet-panel-cap)] border-r data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left",
+        right: "right-0 [width:var(--sheet-panel-width)] [max-width:var(--sheet-panel-cap)] border-l data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right"
+      },
+      inset: { true: "", false: "" }
     },
     defaultVariants: {
       side: "right",
-      size: "default"
-    }
+      size: "default",
+      inset: false
+    },
+    compoundVariants: [
+      { side: "left", inset: false, class: "inset-y-0 h-full" },
+      { side: "right", inset: false, class: "inset-y-0 h-full" },
+      {
+        side: "left",
+        inset: true,
+        class: "h-auto [top:var(--sheet-inset-top,0)] [bottom:var(--sheet-inset-bottom,0)] rounded-e-lg"
+      },
+      {
+        side: "right",
+        inset: true,
+        class: "h-auto [top:var(--sheet-inset-top,0)] [bottom:var(--sheet-inset-bottom,0)] rounded-s-lg"
+      }
+    ]
   }
 );
-const SheetContent = React.forwardRef(({ side = "right", size, className, children, ...props }, ref) => /* @__PURE__ */ jsxs(SheetPortal, { container: useDevicePortal(), children: [
+const SheetContent = React.forwardRef(({ side = "right", size, inset, coverage, style, className, children, ...props }, ref) => /* @__PURE__ */ jsxs(SheetPortal, { container: useDevicePortal(), children: [
   /* @__PURE__ */ jsx(SheetOverlay, {}),
   /* @__PURE__ */ jsxs(
     SheetPrimitive.Content,
     {
       ref,
       "data-size": size,
-      className: cn(sheetVariants({ side, size }), className),
+      className: cn(sheetVariants({ side, size, inset: inset === true }), className),
+      style: coverage == null ? style : {
+        ...style,
+        "--sheet-width": `${coverage}%`,
+        "--sheet-panel-cap": "none"
+      },
       ...props,
       children: [
         /* @__PURE__ */ jsxs(SheetPrimitive.Close, { className: "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary", children: [

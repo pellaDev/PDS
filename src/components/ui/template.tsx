@@ -5,6 +5,7 @@ import * as React from 'react';
 import { cn } from '../../lib/utils';
 import { useIsMobile } from '../../hooks/use-mobile';
 import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from './resizable';
+import { TemplateSidebarLeft, TemplateSidebarRight } from './template-sidebar';
 import './template.css';
 import './scrollbar.css';
 
@@ -130,19 +131,11 @@ const TemplateBody = React.forwardRef<HTMLDivElement, TemplateBodyProps>(
           data-mobile="true"
           className={cn('flex min-h-0 flex-1 flex-col', className)}
         >
-          {hasLeft ? (
-            <div data-slot="template-offcanvas" className="contents">
-              {sidebar}
-            </div>
-          ) : null}
+          {hasLeft ? <TemplateSidebarLeft>{sidebar}</TemplateSidebarLeft> : null}
           <div data-slot="template-content" className="min-h-0 flex-1">
             {children}
           </div>
-          {hasRight ? (
-            <div data-slot="template-offcanvas" className="contents">
-              {rightSidebar}
-            </div>
-          ) : null}
+          {hasRight ? <TemplateSidebarRight>{rightSidebar}</TemplateSidebarRight> : null}
         </div>
       );
     }
@@ -161,9 +154,9 @@ const TemplateBody = React.forwardRef<HTMLDivElement, TemplateBodyProps>(
         >
           {hasLeft && (
             <>
-              <ResizablePanel defaultSize={defaultSidebarSize} minSize={minSidebarSize}>
+              <TemplateSidebarLeft defaultSize={defaultSidebarSize} minSize={minSidebarSize}>
                 {sidebar}
-              </ResizablePanel>
+              </TemplateSidebarLeft>
               <ResizableHandle />
             </>
           )}
@@ -173,9 +166,12 @@ const TemplateBody = React.forwardRef<HTMLDivElement, TemplateBodyProps>(
           {hasRight && (
             <>
               <ResizableHandle />
-              <ResizablePanel defaultSize={defaultRightSidebarSize} minSize={minRightSidebarSize}>
+              <TemplateSidebarRight
+                defaultSize={defaultRightSidebarSize}
+                minSize={minRightSidebarSize}
+              >
                 {rightSidebar}
-              </ResizablePanel>
+              </TemplateSidebarRight>
             </>
           )}
         </ResizablePanelGroup>

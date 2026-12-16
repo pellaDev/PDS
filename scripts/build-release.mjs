@@ -191,6 +191,16 @@ if (existsSync(stylesPath)) {
   writeFileSync(stylesPath, cssOut);
 }
 
+try {
+  const manifestOut = execSync('node scripts/write-mobile-manifest.mjs', {
+    cwd: root,
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  console.log('   dist/components/mobile.json: ' + manifestOut.toString().trim());
+} catch (e) {
+  throw new Error('mobile manifest step failed: ' + (e.stderr ? e.stderr.toString() : 'unknown'));
+}
+
 const exportMap = {
   '.': './generated/tokens.js',
   './tokens': './generated/tokens.js',

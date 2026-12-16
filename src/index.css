@@ -301,6 +301,8 @@
 
   --state-kbd-on-tooltip: color-mix(in oklab, var(--color-background) 20%, transparent);
 
+  --state-scrollbar-thumb: color-mix(in srgb, var(--color-primary) 68%, var(--color-white-pure));
+
   --opaque-button-border-intensity: -8;
 
   --elevate-1: var(--overlay-lighter);
@@ -383,6 +385,8 @@
   --badge-outline: color-mix(in srgb, var(--color-white-pure) 5%, transparent);
 
   --state-kbd-on-tooltip: color-mix(in oklab, var(--color-background) 10%, transparent);
+
+  --state-scrollbar-thumb: color-mix(in srgb, var(--color-primary) 68%, var(--color-black-pure));
 
   --opaque-button-border-intensity: 9;
 

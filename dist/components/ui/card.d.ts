@@ -14,10 +14,11 @@ declare const CardContent: React.ForwardRefExoticComponent<React.HTMLAttributes<
 declare const CardFooter: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLDivElement> & React.RefAttributes<HTMLDivElement>>;
 type CardMediaProps = {
     image?: string;
+    cover?: 'rectangular' | 'square';
     children?: React.ReactNode;
     className?: string;
 };
-declare function CardMedia({ image, children, className }: CardMediaProps): React.JSX.Element | null;
+declare function CardMedia({ image, cover, children, className }: CardMediaProps): React.JSX.Element | null;
 declare namespace CardMedia {
     var displayName: string;
 }

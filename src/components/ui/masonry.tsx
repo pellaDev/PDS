@@ -5,13 +5,16 @@ import './masonry.css';
 
 type MasonryProps = React.HTMLAttributes<HTMLDivElement> & {
   columns?: number;
+
+  flow?: 'column' | 'row';
 };
 
 const Masonry = React.forwardRef<HTMLDivElement, MasonryProps>(
-  ({ columns, className, children, ...props }, ref) => (
+  ({ columns, flow = 'column', className, children, ...props }, ref) => (
     <div
       ref={ref}
       data-slot="masonry"
+      data-flow={flow}
       style={
         columns === undefined
           ? undefined

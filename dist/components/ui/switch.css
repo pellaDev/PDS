@@ -50,6 +50,7 @@
   align-items: center;
   justify-content: flex-start;
   box-sizing: border-box;
+  flex: none;
   width: var(--dim-llll);
   height: var(--dim-mmmm);
   border-radius: var(--dim-llll);

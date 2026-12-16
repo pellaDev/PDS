@@ -6,6 +6,7 @@ import { cva } from "class-variance-authority";
 import { ChevronDownIcon, PanelLeftIcon } from "lucide-react";
 import { useIsMobile } from "../../hooks/use-mobile";
 import { cn } from "../../lib/utils";
+import tokens from "../../generated/tokens";
 import { Button } from "./button";
 import { Input } from "./input";
 import { Separator } from "./separator";
@@ -91,7 +92,7 @@ function SidebarProvider({
   ) });
 }
 function Sidebar({
-  side = "left",
+  side = tokens.layout.sidebarSide,
   variant = "sidebar",
   collapsible = "offcanvas",
   className,
@@ -116,7 +117,7 @@ function Sidebar({
             /* @__PURE__ */ jsx(SheetTitle, { children: "Sidebar" }),
             /* @__PURE__ */ jsx(SheetDescription, { children: "Displays the mobile sidebar." })
           ] }),
-          /* @__PURE__ */ jsx("div", { className: "flex h-full w-full flex-col", children })
+          /* @__PURE__ */ jsx("div", { className: "group flex h-full w-full flex-col", "data-side": side, children })
         ]
       }
     ) });
@@ -126,8 +127,9 @@ function Sidebar({
       "div",
       {
         "data-slot": "sidebar",
+        "data-side": side,
         className: cn(
-          "[background-color:var(--pds-surface-bg)] text-sidebar-foreground flex h-full w-[var(--sidebar-width)] flex-col",
+          "group [background-color:var(--pds-surface-bg)] text-sidebar-foreground flex h-full w-[var(--sidebar-width)] flex-col",
           className
         ),
         ...props,

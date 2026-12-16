@@ -2,19 +2,27 @@
 import { jsx, jsxs } from "react/jsx-runtime";
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
-import * as MobileNavigationMenuPrimitive from "@radix-ui/react-dialog";
 import { cva } from "class-variance-authority";
 import { ChevronDownIcon, MenuIcon, XIcon } from "lucide-react";
 import { cn } from "../../lib/utils";
 import { usePdsConfig } from "../../config";
 import tokens from "../../generated/tokens";
-import { useDevicePortal } from "../../hooks/use-mobile";
 import { Button } from "./button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./collapsible";
 import { Separator } from "./separator";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetOverlay,
+  SheetTitle,
+  SheetTrigger
+} from "./sheet";
 import "./scrollbar.css";
-const MobileNavigationMenu = MobileNavigationMenuPrimitive.Root;
-const MobileNavigationMenuTrigger = React.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ jsx(MobileNavigationMenuPrimitive.Trigger, { asChild: true, children: /* @__PURE__ */ jsx(
+import "./mobile-navigation-menu.css";
+const MobileNavigationMenu = Sheet;
+const MobileNavigationMenuTrigger = React.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ jsx(SheetTrigger, { asChild: true, children: /* @__PURE__ */ jsx(
   Button,
   {
     ref,
@@ -27,8 +35,8 @@ const MobileNavigationMenuTrigger = React.forwardRef(({ className, children, ...
     children: children ?? /* @__PURE__ */ jsx(MenuIcon, { "aria-hidden": true })
   }
 ) }));
-MobileNavigationMenuTrigger.displayName = MobileNavigationMenuPrimitive.Trigger.displayName;
-const MobileNavigationMenuClose = React.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ jsx(MobileNavigationMenuPrimitive.Close, { asChild: true, children: /* @__PURE__ */ jsx(
+MobileNavigationMenuTrigger.displayName = SheetTrigger.displayName;
+const MobileNavigationMenuClose = React.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ jsx(SheetClose, { asChild: true, children: /* @__PURE__ */ jsx(
   Button,
   {
     ref,
@@ -41,52 +49,28 @@ const MobileNavigationMenuClose = React.forwardRef(({ className, children, ...pr
     children: children ?? /* @__PURE__ */ jsx(XIcon, { "aria-hidden": true })
   }
 ) }));
-MobileNavigationMenuClose.displayName = MobileNavigationMenuPrimitive.Close.displayName;
-const MobileNavigationMenuOverlay = React.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx(
-  MobileNavigationMenuPrimitive.Overlay,
-  {
-    ref,
-    "data-slot": "mobile-navigation-menu-overlay",
-    className: cn(
-      "fixed inset-0 z-50 bg-scrim data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
-      className
-    ),
-    ...props
-  }
-));
-MobileNavigationMenuOverlay.displayName = MobileNavigationMenuPrimitive.Overlay.displayName;
-const mobileNavigationMenuPanelVariants = cva(
-  "fixed inset-y-0 z-50 flex w-[var(--sidebar-width-mobile)] max-w-[85vw] flex-col bg-background text-foreground transition ease-in-out [border-color:var(--pds-container-border-color)] data-[state=closed]:duration-300 data-[state=open]:duration-500 data-[state=closed]:animate-out data-[state=open]:animate-in",
-  {
-    variants: {
-      side: {
-        left: "left-0 border-r shadow-[var(--shadow-menuRight)] data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left",
-        right: "right-0 border-l shadow-[var(--shadow-menuLeft)] data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right"
-      }
-    },
-    defaultVariants: {
-      side: tokens.layout.sidebarSide
-    }
-  }
-);
-const MobileNavigationMenuPanel = React.forwardRef(({ side = tokens.layout.sidebarSide, className, children, ...props }, ref) => {
-  const { fieldStyle } = usePdsConfig();
-  return /* @__PURE__ */ jsxs(MobileNavigationMenuPrimitive.Portal, { container: useDevicePortal(), children: [
-    /* @__PURE__ */ jsx(MobileNavigationMenuOverlay, {}),
-    /* @__PURE__ */ jsx(
-      MobileNavigationMenuPrimitive.Content,
+MobileNavigationMenuClose.displayName = SheetClose.displayName;
+const MobileNavigationMenuOverlay = SheetOverlay;
+const MobileNavigationMenuPanel = React.forwardRef(
+  ({ side = tokens.layout.sidebarSide, className, children, ...props }, ref) => {
+    const { fieldStyle } = usePdsConfig();
+    return /* @__PURE__ */ jsx(
+      SheetContent,
       {
         ref,
         "data-slot": "mobile-navigation-menu-panel",
         "data-pds-fieldstyle": fieldStyle,
-        className: cn(mobileNavigationMenuPanelVariants({ side }), className),
+        "data-side": side,
+        side,
+        className: cn("bg-sidebar text-sidebar-foreground p-0 [&>button]:hidden", className),
+        style: { "--sheet-panel-width": "var(--sidebar-width-mobile)" },
         ...props,
         children
       }
-    )
-  ] });
-});
-MobileNavigationMenuPanel.displayName = MobileNavigationMenuPrimitive.Content.displayName;
+    );
+  }
+);
+MobileNavigationMenuPanel.displayName = SheetContent.displayName;
 function MobileNavigationMenuHeader({ className, ...props }) {
   return /* @__PURE__ */ jsx(
     "div",
@@ -102,31 +86,31 @@ function MobileNavigationMenuHeader({ className, ...props }) {
 }
 MobileNavigationMenuHeader.displayName = "MobileNavigationMenuHeader";
 const MobileNavigationMenuTitle = React.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx(
-  MobileNavigationMenuPrimitive.Title,
+  SheetTitle,
   {
     ref,
     "data-slot": "mobile-navigation-menu-title",
     className: cn(
-      "min-w-0 truncate [font-size:var(--type-body1-size)] [line-height:var(--type-body1-lh)] font-light text-foreground",
+      "text-[length:var(--type-body1-size)] leading-[var(--type-body1-lh)] font-light text-foreground",
       className
     ),
     ...props
   }
 ));
-MobileNavigationMenuTitle.displayName = MobileNavigationMenuPrimitive.Title.displayName;
+MobileNavigationMenuTitle.displayName = SheetTitle.displayName;
 const MobileNavigationMenuDescription = React.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx(
-  MobileNavigationMenuPrimitive.Description,
+  SheetDescription,
   {
     ref,
     "data-slot": "mobile-navigation-menu-description",
     className: cn(
-      "[font-size:var(--type-caption-size)] [line-height:var(--type-caption-lh)] font-light text-muted-foreground",
+      "text-[length:var(--type-caption-size)] leading-[var(--type-caption-lh)] font-light text-muted-foreground",
       className
     ),
     ...props
   }
 ));
-MobileNavigationMenuDescription.displayName = MobileNavigationMenuPrimitive.Description.displayName;
+MobileNavigationMenuDescription.displayName = SheetDescription.displayName;
 function MobileNavigationMenuContent({ className, ...props }) {
   return /* @__PURE__ */ jsx(
     "nav",

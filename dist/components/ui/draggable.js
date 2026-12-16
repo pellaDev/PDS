@@ -2,7 +2,6 @@ import { jsx, jsxs } from "react/jsx-runtime";
 import * as React from "react";
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import { cva } from "class-variance-authority";
-import { Move } from "lucide-react";
 import { cn } from "../../lib/utils";
 import { Button } from "./button";
 import "./draggable.css";
@@ -384,7 +383,7 @@ function Draggable({
     autoId += 1;
     fallbackIdRef.current = `pds-draggable-\${autoId}`;
   }
-  const ghost = /* @__PURE__ */ jsx("span", { "data-slot": "drag-ghost", "aria-hidden": true, children: /* @__PURE__ */ jsx(Button, { size: "mini", type: "button", tabIndex: -1, children: /* @__PURE__ */ jsx(Move, {}) }) });
+  const ghost = /* @__PURE__ */ jsx("span", { "data-slot": "drag-ghost", "aria-hidden": true, children: /* @__PURE__ */ jsx(Button, { size: "mini", type: "button", tabIndex: -1 }) });
   const hostProps = {
     ref: (el) => {
       hostRef.current = el;

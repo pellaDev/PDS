@@ -91,15 +91,18 @@ CardFooter.displayName = 'CardFooter';
 
 type CardMediaProps = {
   image?: string;
+
+  cover?: 'rectangular' | 'square';
   children?: React.ReactNode;
   className?: string;
 };
 
-function CardMedia({ image, children, className }: CardMediaProps) {
+function CardMedia({ image, cover = 'rectangular', children, className }: CardMediaProps) {
   if (!image && !children) return null;
   return (
     <div
       data-slot="card-media"
+      data-cover={cover}
       className={cn('[border-radius:inherit]', className)}
       style={image ? { backgroundImage: 'url(' + image + ')' } : undefined}
     >

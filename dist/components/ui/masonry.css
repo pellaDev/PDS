@@ -1,16 +1,26 @@
 .pds-masonry {
-  column-count: var(--pds-masonry-columns, var(--canvas-columns, 2));
-  column-gap: var(--dim-s);
+  display: grid;
+  grid-template-columns: repeat(var(--pds-masonry-columns, var(--canvas-columns, 2)), 1fr);
+  gap: var(--dim-s);
 
   background-color: var(--pds-surface-bg);
 }
 
-.pds-masonry > [data-slot='masonry-item'] {
+.pds-masonry[data-flow='column'] {
+  display: block;
+  column-count: var(--pds-masonry-columns, var(--canvas-columns, 2));
+  column-gap: var(--dim-s);
+}
+
+.pds-masonry[data-flow='column'] > [data-slot='masonry-item'] {
   break-inside: avoid;
   margin-bottom: var(--dim-s);
 }
 
 .pds-masonry > [data-span='all'] {
+  grid-column: 1 / -1;
+}
+.pds-masonry[data-flow='column'] > [data-span='all'] {
   break-inside: initial;
   column-span: all;
 }

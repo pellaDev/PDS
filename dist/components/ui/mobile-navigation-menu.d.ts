@@ -1,25 +1,23 @@
 import * as React from 'react';
-import * as MobileNavigationMenuPrimitive from '@radix-ui/react-dialog';
-import { type VariantProps } from 'class-variance-authority';
 import { Collapsible } from './collapsible';
 import { Separator } from './separator';
+import { SheetContent } from './sheet';
 import './scrollbar.css';
-declare const MobileNavigationMenu: React.FC<MobileNavigationMenuPrimitive.DialogProps>;
-declare const MobileNavigationMenuTrigger: React.ForwardRefExoticComponent<Omit<MobileNavigationMenuPrimitive.DialogTriggerProps & React.RefAttributes<HTMLButtonElement>, "ref"> & React.RefAttributes<HTMLButtonElement>>;
-declare const MobileNavigationMenuClose: React.ForwardRefExoticComponent<Omit<MobileNavigationMenuPrimitive.DialogCloseProps & React.RefAttributes<HTMLButtonElement>, "ref"> & React.RefAttributes<HTMLButtonElement>>;
-declare const MobileNavigationMenuOverlay: React.ForwardRefExoticComponent<Omit<MobileNavigationMenuPrimitive.DialogOverlayProps & React.RefAttributes<HTMLDivElement>, "ref"> & React.RefAttributes<HTMLDivElement>>;
-declare const mobileNavigationMenuPanelVariants: (props?: ({
-    side?: "left" | "right" | null | undefined;
-} & import("class-variance-authority/types").ClassProp) | undefined) => string;
-interface MobileNavigationMenuPanelProps extends React.ComponentPropsWithoutRef<typeof MobileNavigationMenuPrimitive.Content>, VariantProps<typeof mobileNavigationMenuPanelVariants> {
+import './mobile-navigation-menu.css';
+declare const MobileNavigationMenu: React.FC<import("@radix-ui/react-dialog").DialogProps>;
+declare const MobileNavigationMenuTrigger: React.ForwardRefExoticComponent<Omit<import("@radix-ui/react-dialog").DialogTriggerProps & React.RefAttributes<HTMLButtonElement>, "ref"> & React.RefAttributes<HTMLButtonElement>>;
+declare const MobileNavigationMenuClose: React.ForwardRefExoticComponent<Omit<import("@radix-ui/react-dialog").DialogCloseProps & React.RefAttributes<HTMLButtonElement>, "ref"> & React.RefAttributes<HTMLButtonElement>>;
+declare const MobileNavigationMenuOverlay: React.ForwardRefExoticComponent<Omit<import("@radix-ui/react-dialog").DialogOverlayProps & React.RefAttributes<HTMLDivElement>, "ref"> & React.RefAttributes<HTMLDivElement>>;
+interface MobileNavigationMenuPanelProps extends Omit<React.ComponentPropsWithoutRef<typeof SheetContent>, 'side' | 'size' | 'inset' | 'coverage'> {
+    side?: 'left' | 'right' | null;
 }
 declare const MobileNavigationMenuPanel: React.ForwardRefExoticComponent<MobileNavigationMenuPanelProps & React.RefAttributes<HTMLDivElement>>;
 declare function MobileNavigationMenuHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>): React.JSX.Element;
 declare namespace MobileNavigationMenuHeader {
     var displayName: string;
 }
-declare const MobileNavigationMenuTitle: React.ForwardRefExoticComponent<Omit<MobileNavigationMenuPrimitive.DialogTitleProps & React.RefAttributes<HTMLHeadingElement>, "ref"> & React.RefAttributes<HTMLHeadingElement>>;
-declare const MobileNavigationMenuDescription: React.ForwardRefExoticComponent<Omit<MobileNavigationMenuPrimitive.DialogDescriptionProps & React.RefAttributes<HTMLParagraphElement>, "ref"> & React.RefAttributes<HTMLParagraphElement>>;
+declare const MobileNavigationMenuTitle: React.ForwardRefExoticComponent<Omit<Omit<import("@radix-ui/react-dialog").DialogTitleProps & React.RefAttributes<HTMLHeadingElement>, "ref"> & React.RefAttributes<HTMLHeadingElement>, "ref"> & React.RefAttributes<HTMLHeadingElement>>;
+declare const MobileNavigationMenuDescription: React.ForwardRefExoticComponent<Omit<Omit<import("@radix-ui/react-dialog").DialogDescriptionProps & React.RefAttributes<HTMLParagraphElement>, "ref"> & React.RefAttributes<HTMLParagraphElement>, "ref"> & React.RefAttributes<HTMLParagraphElement>>;
 declare function MobileNavigationMenuContent({ className, ...props }: React.ComponentProps<'nav'>): React.JSX.Element;
 declare namespace MobileNavigationMenuContent {
     var displayName: string;

@@ -1,3 +1,7 @@
+[data-slot='scroll-area-thumb'] {
+  background-color: var(--pds-scrollbar-thumb, var(--state-scrollbar-thumb));
+}
+
 [data-slot='scroll-area-scrollbar'] {
   transition: opacity var(--duration-fast) ease;
 }
