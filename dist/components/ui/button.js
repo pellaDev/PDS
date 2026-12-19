@@ -67,7 +67,8 @@ function Button({
       children: size === "special" && !asChild ? truncateLabel(children) : children
     }
   );
-  if (!asChild && name && (effectiveSize === "small" || iconOnly && !isMobile)) {
+  const passiveOnMobile = variant === "passive" && isMobile;
+  if (!asChild && name && !passiveOnMobile && (effectiveSize === "small" || iconOnly && !isMobile)) {
     return /* @__PURE__ */ jsx(Tooltip, { content: String(name), children: buttonEl });
   }
   return buttonEl;

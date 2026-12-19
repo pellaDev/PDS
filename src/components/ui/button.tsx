@@ -98,7 +98,13 @@ function Button({
     </Comp>
   );
 
-  if (!asChild && name && (effectiveSize === 'small' || (iconOnly && !isMobile))) {
+  const passiveOnMobile = variant === 'passive' && isMobile;
+  if (
+    !asChild &&
+    name &&
+    !passiveOnMobile &&
+    (effectiveSize === 'small' || (iconOnly && !isMobile))
+  ) {
     return <Tooltip content={String(name)}>{buttonEl}</Tooltip>;
   }
 

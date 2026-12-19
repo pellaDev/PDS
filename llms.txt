@@ -62,5 +62,6 @@ Install only if you use the component: chart→recharts · carousel→embla-caro
 
 - Live showcase (component browser, demos, token inspector): https://pds.pellawebmaster.com
 - Repository: https://github.com/pellaDev/PDS
-- Public docs: README.md in this repo
-- Agent operating rules: AGENTS.md in this repo
+- Public docs: https://raw.githubusercontent.com/pellaDev/PDS/main/README.md
+- Agent operating rules: https://raw.githubusercontent.com/pellaDev/PDS/main/AGENTS.md
+- Fetch note for agents: read these documents from the raw.githubusercontent.com URLs above (or the GitHub API with Accept: application/vnd.github.raw). The github.com blob pages are a JavaScript shell and return no text to a plain fetcher, and the file names are case-sensitive: agents.md and llm.txt are 404, AGENTS.md and llms.txt are the live names.

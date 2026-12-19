@@ -121,7 +121,7 @@
   color: var(--color-muted-foreground);
 }
 .pds-checkbox--glyph input[type='checkbox']:checked ~ .pds-checkbox__icon {
-  color: var(--color-card);
+  color: var(--color-white-pure);
 }
 .pds-checkbox--glyph input[type='checkbox']:not(:checked):disabled ~ .pds-checkbox__icon {
   color: var(--pds-surface-fg);

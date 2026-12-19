@@ -188,7 +188,8 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: inherit;
+
+  color: var(--color-gray);
   text-align: left;
   cursor: pointer;
 }
@@ -223,7 +224,7 @@
   line-height: var(--type-caption-lh);
   font-weight: var(--font-weight-base);
   letter-spacing: var(--letter-spacing-base);
-  color: var(--color-muted-foreground);
+  color: var(--color-gray);
 }
 
 .pds-chat-process-chevron {
@@ -320,16 +321,16 @@
 
 @media (max-width: 48rem) {
   .pds-chat-footer {
-    width: 100%;
-    margin-inline: 0;
-    justify-content: space-between;
-    gap: var(--dim-s);
+    width: auto;
+    margin-inline: calc(2 * var(--dim-s));
+    flex-wrap: wrap;
+    justify-content: center;
   }
 }
 
 [data-slot='device-content'] .pds-chat-footer {
-  width: 100%;
-  margin-inline: 0;
-  justify-content: space-between;
-  gap: var(--dim-s);
+  width: auto;
+  margin-inline: calc(2 * var(--dim-s));
+  flex-wrap: wrap;
+  justify-content: center;
 }

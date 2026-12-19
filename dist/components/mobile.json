@@ -1,7 +1,7 @@
 {
   "$schema": "pds mobile layer manifest v1",
   "generatedBy": "scripts/write-mobile-manifest.mjs",
-  "version": "2.7.0",
+  "version": "2.7.1",
   "breakpoint": "48rem",
   "note": "The mobile form flips in three scopes: :root, the breakpoint media query, and [data-slot=\"device-content\"]; a Device screen reads the mobile form even on a desktop page. The flags are the --pds-* slice of the twelve-property mobile layer: the twelfth property, --canvas-columns, is declared unprefixed as a layout var rather than a --pds- role, so it is not listed in flags; docs/MOBILE_LAYER.md tables all twelve.",
   "flags": [

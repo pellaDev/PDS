@@ -11,12 +11,17 @@
 }
 
 .pds-chat-input[data-topbar] .pds-chat-input-topbar {
-  margin-inline: 0;
+  margin-inline: calc(2 * var(--dim-s));
+  margin-block-end: calc(-1 * var(--dim-sss));
+
   border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  position: relative;
+  z-index: 0;
 }
 
-.pds-chat-input[data-topbar] .pds-chat-input-field {
-  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+.pds-chat-input[data-topbar] .pds-chat-input-box {
+  position: relative;
+  z-index: 1;
 }
 
 .pds-chat-input-box {
@@ -60,7 +65,17 @@
 }
 
 .pds-chat-input-field-input::placeholder {
-  color: inherit;
+  color: var(--color-gray);
+}
+
+.pds-chat-input-field.pds-field--fill:hover:not([data-disabled]),
+.pds-chat-input-field.pds-field--fill:focus-within:not([data-disabled]) {
+  border-color: transparent;
+}
+
+.pds-chat-input-field.pds-field--outline:hover:not([data-disabled]),
+.pds-chat-input-field.pds-field--outline:focus-within:not([data-disabled]) {
+  border-color: var(--color-primary);
 }
 
 .pds-chat-input-field-actions {
@@ -72,16 +87,6 @@
 
 .pds-chat-input-field:has(textarea:disabled) {
   opacity: var(--opacity-disabled);
-}
-
-[data-pds-surface='base'] .pds-chat-input-box {
-  --pds-field-fill-bg: var(--color-background);
-  --pds-field-outline-bg: var(--color-secondary);
-}
-
-[data-pds-surface='alternative'] .pds-chat-input-box {
-  --pds-field-fill-bg: var(--color-secondary);
-  --pds-field-outline-bg: var(--color-background);
 }
 
 .pds-chat-input-topbar {

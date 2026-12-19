@@ -5,7 +5,6 @@ import { cn } from '../../lib/utils';
 import { usePdsConfig } from '../../config';
 import { Button } from './button';
 import { growToContent } from './field';
-import { Separator } from './separator';
 import './chat-input.css';
 
 function ChatInputTopbar({
@@ -66,6 +65,7 @@ function ChatInputTopbar({
             size="mini"
             shape="icon"
             variant="passive"
+            tooltip=""
             aria-expanded={isOpen}
             aria-controls={panelId}
             aria-label={triggerLabel}
@@ -240,8 +240,6 @@ function ChatInput({
       {...props}
     >
       {topbar}
-      {}
-      {topbar ? <Separator data-slot="chat-input-separator" /> : null}
       <div data-slot="chat-input-box" className="pds-chat-input-box">
         {children}
       </div>
