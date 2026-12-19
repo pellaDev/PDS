@@ -23,12 +23,14 @@ const Field = React.forwardRef(function Field2({
   control = "single",
   autoGrow = true,
   label,
+  hint,
   trailingIcon,
   disabled,
   rows,
   value,
   defaultValue,
   onInput,
+  placeholder,
   ...props
 }, ref) {
   const { fieldStyle } = usePdsConfig();
@@ -41,19 +43,26 @@ const Field = React.forwardRef(function Field2({
   React.useEffect(() => {
     if (control === "multiline" && autoGrow && innerRef.current) growToContent(innerRef.current);
   }, [control, autoGrow, value, defaultValue, rows]);
-  return /* @__PURE__ */ jsxs(
+  const hasUserPlaceholder = typeof placeholder === "string" && placeholder.length > 0;
+  const hintId = React.useId();
+  const describedBy = hint ? [hintId, props["aria-describedby"]].filter(Boolean).join(" ") : props["aria-describedby"];
+  const box = /* @__PURE__ */ jsxs(
     "label",
     {
       ...disabled ? { "data-disabled": true } : {},
       ...trailingIcon ? { "data-has-icon": true } : {},
       ...control === "multiline" ? { "data-auto-grow": autoGrow } : {},
-      className: cn(fieldVariants({ size, tone: tone ?? fieldStyle, state, control }), className),
+      ...hasUserPlaceholder ? { "data-placeholder": true } : {},
+      className: cn(
+        fieldVariants({ size, tone: tone ?? fieldStyle, state, control }),
+        hint ? void 0 : className
+      ),
       children: [
         control === "multiline" ? /* @__PURE__ */ jsx(
           "textarea",
           {
             ref: setRef,
-            placeholder: " ",
+            placeholder: placeholder ?? " ",
             rows,
             disabled,
             value,
@@ -63,19 +72,21 @@ const Field = React.forwardRef(function Field2({
               onInput?.(event);
             },
             ...props,
-            className: "pds-field__input"
+            className: "pds-field__input",
+            ...describedBy ? { "aria-describedby": describedBy } : {}
           }
         ) : /* @__PURE__ */ jsx(
           "input",
           {
             ref: setRef,
-            placeholder: " ",
+            placeholder: placeholder ?? " ",
             disabled,
             value,
             defaultValue,
             onInput,
             ...props,
-            className: "pds-field__input"
+            className: "pds-field__input",
+            ...describedBy ? { "aria-describedby": describedBy } : {}
           }
         ),
         trailingIcon ? /* @__PURE__ */ jsx("span", { className: "pds-field__icon", "aria-hidden": true, children: trailingIcon }) : null,
@@ -83,6 +94,11 @@ const Field = React.forwardRef(function Field2({
       ]
     }
   );
+  if (!hint) return box;
+  return /* @__PURE__ */ jsxs("div", { className: cn("pds-field-stack", className), children: [
+    box,
+    /* @__PURE__ */ jsx("span", { className: "pds-field__hint", id: hintId, children: hint })
+  ] });
 });
 function growToContent(el) {
   el.style.height = "auto";

@@ -28,7 +28,7 @@ export function Row({ gap, className, children, ...props }: LayoutProps) {
 }
 
 export function Grid({
-  columns = 3,
+  columns,
   gap,
   className,
   children,
@@ -38,7 +38,9 @@ export function Grid({
     <div
       data-slot="grid"
       data-gap={gap}
-      style={{ '--pds-grid-columns': columns } as React.CSSProperties}
+      style={
+        columns === undefined ? undefined : ({ '--grid-columns': columns } as React.CSSProperties)
+      }
       className={cn(className)}
       {...props}
     >

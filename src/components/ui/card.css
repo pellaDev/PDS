@@ -1,6 +1,14 @@
 .pds-card {
   --pds-card-media-ratio: 16 / 9;
   --pds-card-overlay-inset: var(--dim-s);
+  --pds-card-media-fade-stop: 60%;
+  --pds-card-placeholder: var(--pds-surface-bg);
+  --pds-card-media-fade: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent var(--pds-card-media-fade-stop),
+    var(--pds-card-bg) 100%
+  );
 
   position: relative;
   overflow: hidden;
@@ -34,8 +42,11 @@
   --pds-card-media-ratio: 1 / 1;
 }
 
+.pds-card [data-slot='card-media'][data-empty='true'] {
+  background-color: var(--pds-card-placeholder);
+}
+
 .pds-card[data-variant='mediaTop'] [data-slot='card-media'] {
-  --pds-card-media-fade-stop: 60%;
   position: relative;
   isolation: isolate;
 }
@@ -44,12 +55,25 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    transparent var(--pds-card-media-fade-stop),
-    var(--pds-card-bg) 100%
-  );
+  background-image: var(--pds-card-media-fade);
+}
+
+.pds-card[data-media='fill'] {
+  isolation: isolate;
+}
+
+.pds-card[data-media='fill'] [data-slot='card-media'] {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  aspect-ratio: auto;
+  background-position: center;
+  background-size: cover;
+  border-radius: inherit;
+}
+
+.pds-card[data-media-fade='off'] {
+  --pds-card-media-fade: none;
 }
 
 .pds-card-media-overlay {
@@ -67,4 +91,28 @@
 .pds-card-media-overlay[data-corner='top-right'] {
   top: var(--pds-card-overlay-inset, var(--dim-s));
   right: var(--pds-card-overlay-inset, var(--dim-s));
+}
+
+.pds-card-media-overlay[data-corner='bottom-left'] {
+  bottom: var(--pds-card-overlay-inset, var(--dim-s));
+  left: var(--pds-card-overlay-inset, var(--dim-s));
+}
+
+.pds-card-media-overlay[data-corner='bottom-right'] {
+  bottom: var(--pds-card-overlay-inset, var(--dim-s));
+  right: var(--pds-card-overlay-inset, var(--dim-s));
+}
+
+.pds-card-media-caption {
+  --pds-card-caption-shadow: none;
+  position: absolute;
+  inset-inline: var(--pds-card-overlay-inset, var(--dim-s));
+  bottom: var(--pds-card-overlay-inset, var(--dim-s));
+  display: flex;
+  flex-direction: column;
+  gap: var(--dim-ssss);
+  padding: var(--dim-ss) var(--dim-s);
+  border-radius: var(--radius-md);
+  background-color: color-mix(in oklab, var(--pds-card-bg) 78%, transparent);
+  text-shadow: var(--pds-card-caption-shadow);
 }

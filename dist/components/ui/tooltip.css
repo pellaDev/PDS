@@ -1,5 +1,5 @@
 .pds-tooltip {
-  display: inline-flex;
+  display: contents;
 }
 .pds-tooltip__bubble {
   --_fill: var(--color-primary);

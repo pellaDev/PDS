@@ -284,6 +284,7 @@ export const tokens = {
     "sheetWidth": "75%",
     "sheetWidthLarge": "50%",
     "sheetWidthMax": "24rem",
+    "sheetSwipeCloseRatio": 0.25,
     "deviceWidth": "24.375rem",
     "deviceHeight": "46.5rem",
     "deviceRadius": "2.5rem",

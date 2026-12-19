@@ -6,6 +6,7 @@ import { cva } from "class-variance-authority";
 import { X } from "lucide-react";
 import { cn } from "../../lib/utils";
 import { useDevicePortal } from "../../hooks/use-mobile";
+import { useSwipeDismiss } from "../../hooks/use-swipe-dismiss";
 import "./scrollbar.css";
 const Sheet = SheetPrimitive.Root;
 const SheetTrigger = SheetPrimitive.Trigger;
@@ -60,30 +61,45 @@ const sheetVariants = cva(
     ]
   }
 );
-const SheetContent = React.forwardRef(({ side = "right", size, inset, coverage, style, className, children, ...props }, ref) => /* @__PURE__ */ jsxs(SheetPortal, { container: useDevicePortal(), children: [
-  /* @__PURE__ */ jsx(SheetOverlay, {}),
-  /* @__PURE__ */ jsxs(
-    SheetPrimitive.Content,
-    {
-      ref,
-      "data-size": size,
-      className: cn(sheetVariants({ side, size, inset: inset === true }), className),
-      style: coverage == null ? style : {
-        ...style,
-        "--sheet-width": `${coverage}%`,
-        "--sheet-panel-cap": "none"
-      },
-      ...props,
-      children: [
-        /* @__PURE__ */ jsxs(SheetPrimitive.Close, { className: "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary", children: [
-          /* @__PURE__ */ jsx(X, { className: "size-[var(--dim-mmmm)]" }),
-          /* @__PURE__ */ jsx("span", { className: "sr-only", children: "Close" })
-        ] }),
-        children
-      ]
-    }
-  )
-] }));
+const SheetContent = React.forwardRef(({ side = "right", size, inset, coverage, style, className, children, ...props }, ref) => {
+  const closeRef = React.useRef(null);
+  const onPanelPointerDown = useSwipeDismiss({
+    side: side ?? "right",
+    onDismiss: () => closeRef.current?.click()
+  });
+  return /* @__PURE__ */ jsxs(SheetPortal, { container: useDevicePortal(), children: [
+    /* @__PURE__ */ jsx(SheetOverlay, {}),
+    /* @__PURE__ */ jsxs(
+      SheetPrimitive.Content,
+      {
+        ref,
+        "data-size": size,
+        className: cn(sheetVariants({ side, size, inset: inset === true }), className),
+        style: coverage == null ? style : {
+          ...style,
+          "--sheet-width": `${coverage}%`,
+          "--sheet-panel-cap": "none"
+        },
+        onPointerDown: onPanelPointerDown,
+        ...props,
+        children: [
+          /* @__PURE__ */ jsxs(
+            SheetPrimitive.Close,
+            {
+              ref: closeRef,
+              className: "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary",
+              children: [
+                /* @__PURE__ */ jsx(X, { className: "size-[var(--dim-mmmm)]" }),
+                /* @__PURE__ */ jsx("span", { className: "sr-only", children: "Close" })
+              ]
+            }
+          ),
+          children
+        ]
+      }
+    )
+  ] });
+});
 SheetContent.displayName = SheetPrimitive.Content.displayName;
 const SheetHeader = ({ className, ...props }) => /* @__PURE__ */ jsx("div", { className: cn("flex flex-col space-y-2 text-center sm:text-left", className), ...props });
 SheetHeader.displayName = "SheetHeader";

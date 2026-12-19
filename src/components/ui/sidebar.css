@@ -116,6 +116,27 @@
   right: auto;
   left: var(--spacing);
 }
+
+[data-side='right']
+  [data-slot='sidebar-menu-item']:has([data-slot='sidebar-menu-badge'])
+  [data-slot='sidebar-menu-button'] {
+  padding-right: 0;
+  padding-left: calc(var(--spacing) * 8);
+}
+[data-side='right']
+  [data-slot='sidebar-menu-item']:has([data-slot='sidebar-menu-action']):has(
+    [data-slot='sidebar-menu-badge']
+  )
+  [data-slot='sidebar-menu-button'] {
+  padding-right: 0;
+  padding-left: calc(var(--spacing) * 16);
+}
+[data-side='right']
+  [data-slot='sidebar-menu-item']:has([data-slot='sidebar-menu-action'])
+  [data-slot='sidebar-menu-badge'] {
+  right: auto;
+  left: calc(var(--spacing) * 9);
+}
 [data-side='right'] [data-slot='sidebar-group-action'] {
   right: auto;
   left: calc(var(--spacing) * 3);

@@ -175,6 +175,8 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
+  --radius-nested: calc(var(--pds-nest-source, var(--radius-lg)) - var(--pds-nest-inset, 0px));
+
   --breakpoint-mobile: 48rem;
 }
 
@@ -258,6 +260,7 @@
   --sheet-width: 75%; /* Default Sheet panel width as a share of the viewport -- tokenizes the fraction the component already used (w-3/4). */
   --sheet-width-large: 50%; /* Large Sheet panel width as a share of the viewport. The large form is the same sheet on a wider share: fill, hairline, radius and motion are the sheet canon already in overlays.json. */
   --sheet-width-max: 24rem; /* Cap of the default Sheet panel width (384px) -- tokenizes the max-w-sm the component already used, so a wide screen never turns the default sheet into a 75% panel. The large form has no cap: its share of the viewport is its width. Addition to the original export (the export states no sheet cap), derived from the implementation. */
+  --sheet-swipe-close-ratio: 0.25; /* Share of the panel a swipe must travel toward the panel's pinned edge before the release dismisses it -- the sheet's reading of the Drawer's drag-to-dismiss (vaul's closeThreshold default is the same 0.25 of the drawer's own size), measured along the dismiss axis: a side rail against its width, a top or bottom sheet against its height. Emitted as --sheet-swipe-close-ratio and read per instance at press time, so one panel can carry a different share without a component prop. The activation distance the same gesture needs is not a new leaf: it reads dimensions.ss (--dim-ss, 8px), the distance draggable.tsx already activates on. */
   --device-width: 24.375rem; /* Device (phone) screen width (390px) -- the demonstration viewport the Device frame renders inside. */
   --device-height: 46.5rem; /* Device (phone) screen height (744px) -- Device frame height; content scrolls inside the screen. */
   --device-radius: 2.5rem; /* Device frame corner radius (40px) -- equals coreDimensions.lll. */
@@ -386,7 +389,7 @@
 
   --state-kbd-on-tooltip: color-mix(in oklab, var(--color-background) 10%, transparent);
 
-  --state-scrollbar-thumb: color-mix(in srgb, var(--color-primary) 68%, var(--color-black-pure));
+  --state-scrollbar-thumb: color-mix(in srgb, var(--pds-brand-light) 68%, var(--color-black-pure));
 
   --opaque-button-border-intensity: 9;
 
@@ -507,10 +510,10 @@
     inset: -1px;
   }
 
-  .hover-elevate:not(.no-default-hover-elevate),
-  .active-elevate:not(.no-default-active-elevate),
-  .hover-elevate-2:not(.no-default-hover-elevate),
-  .active-elevate-2:not(.no-default-active-elevate) {
+  :where(.hover-elevate:not(.no-default-hover-elevate)),
+  :where(.active-elevate:not(.no-default-active-elevate)),
+  :where(.hover-elevate-2:not(.no-default-hover-elevate)),
+  :where(.active-elevate-2:not(.no-default-active-elevate)) {
     position: relative;
     z-index: 0;
   }
@@ -623,6 +626,7 @@
     --pds-hero-media-align: flex-start;
     --pds-overlay-inset: var(--device-padding);
     --canvas-columns: 1;
+    --grid-columns: 1;
   }
 }
 [data-slot="device-content"] {
@@ -638,5 +642,30 @@
   --pds-hero-media-align: flex-start;
   --pds-overlay-inset: var(--device-padding);
   --canvas-columns: 1;
+  --grid-columns: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+    --duration-sheet-closed: 0.01ms;
+    --duration-sheet-open: 0.01ms;
+  }
+  .duration-100,
+  .duration-200,
+  .duration-300,
+  .duration-500,
+  .duration-1000 {
+    transition-duration: 0.01ms;
+  }
+  .pds-progress[data-loading] [data-slot="progress-indicator"] {
+    animation: none !important;
+    transform: scaleX(var(--pds-progress-segment)) !important;
+  }
+  .pds-avatar[data-slot="avatar"][data-state="loading"]::after {
+    animation: none !important;
+  }
 }
 

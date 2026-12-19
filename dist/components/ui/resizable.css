@@ -19,7 +19,7 @@
 [data-pds-fieldstyle='fill'] .pds-resizable-handle:hover::before,
 [data-pds-fieldstyle='fill'] .pds-resizable-handle:focus-visible::before,
 [data-pds-fieldstyle='fill'] .pds-resizable-handle:active::before {
-  background-image: var(--pds-separator-image-h);
+  background-image: var(--pds-separator-image-v);
 }
 
 [data-pds-fieldstyle='outline'] .pds-resizable-handle {
@@ -59,7 +59,7 @@
   .pds-resizable-handle[data-panel-group-direction='vertical']:focus-visible::before,
 [data-pds-fieldstyle='fill']
   .pds-resizable-handle[data-panel-group-direction='vertical']:active::before {
-  background-image: var(--pds-separator-image-v);
+  background-image: var(--pds-separator-image-h);
 }
 [data-pds-fieldstyle='outline']
   .pds-resizable-handle[data-panel-group-direction='vertical']:hover::before,

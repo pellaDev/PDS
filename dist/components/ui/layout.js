@@ -8,7 +8,7 @@ function Row({ gap, className, children, ...props }) {
   return /* @__PURE__ */ jsx("div", { "data-slot": "row", "data-gap": gap, className: cn(className), ...props, children });
 }
 function Grid({
-  columns = 3,
+  columns,
   gap,
   className,
   children,
@@ -19,7 +19,7 @@ function Grid({
     {
       "data-slot": "grid",
       "data-gap": gap,
-      style: { "--pds-grid-columns": columns },
+      style: columns === void 0 ? void 0 : { "--grid-columns": columns },
       className: cn(className),
       ...props,
       children

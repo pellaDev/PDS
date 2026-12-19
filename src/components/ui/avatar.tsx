@@ -7,6 +7,10 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../../lib/utils';
 import './avatar.css';
 
+const AvatarStackShapeContext = React.createContext<'circle' | 'roundedSquare' | undefined>(
+  undefined,
+);
+
 const avatarVariants = cva('pds-avatar relative flex shrink-0 overflow-hidden bg-surface-canvas', {
   variants: {
     size: {
@@ -39,19 +43,23 @@ const avatarVariants = cva('pds-avatar relative flex shrink-0 overflow-hidden bg
 const Avatar = React.forwardRef<
   React.ElementRef<typeof AvatarPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Root> & VariantProps<typeof avatarVariants>
->(({ className, size, shape, interactive, state, ...props }, ref) => (
-  <AvatarPrimitive.Root
-    ref={ref}
-    data-slot="avatar"
-    data-size={size}
-    data-shape={shape}
-    data-interactive={interactive === 'interactive' ? true : undefined}
-    data-state={state}
-    {...(interactive === 'interactive' ? { role: 'button', tabIndex: 0 } : {})}
-    className={cn(avatarVariants({ size, shape, interactive, state, className }))}
-    {...props}
-  />
-));
+>(({ className, size, shape, interactive, state, ...props }, ref) => {
+  const stackShape = React.useContext(AvatarStackShapeContext);
+  const resolvedShape = shape ?? stackShape;
+  return (
+    <AvatarPrimitive.Root
+      ref={ref}
+      data-slot="avatar"
+      data-size={size}
+      data-shape={resolvedShape}
+      data-interactive={interactive === 'interactive' ? true : undefined}
+      data-state={state}
+      {...(interactive === 'interactive' ? { role: 'button', tabIndex: 0 } : {})}
+      className={cn(avatarVariants({ size, shape: resolvedShape, interactive, state, className }))}
+      {...props}
+    />
+  );
+});
 Avatar.displayName = AvatarPrimitive.Root.displayName;
 
 const AvatarImage = React.forwardRef<
@@ -82,4 +90,25 @@ const AvatarFallback = React.forwardRef<
 ));
 AvatarFallback.displayName = AvatarPrimitive.Fallback.displayName;
 
-export { Avatar, AvatarImage, AvatarFallback };
+const AvatarStack = React.forwardRef<
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement> & {
+    shape?: 'circle' | 'roundedSquare';
+
+    count?: number;
+  }
+>(({ className, shape = 'circle', count, children, ...props }, ref) => (
+  <div ref={ref} data-slot="avatar-stack" className={cn('pds-avatar-stack', className)} {...props}>
+    <AvatarStackShapeContext.Provider value={shape}>
+      {children}
+      {count ? (
+        <Avatar shape={shape} aria-label={`+${count} more`}>
+          <AvatarFallback>{`+${count}`}</AvatarFallback>
+        </Avatar>
+      ) : null}
+    </AvatarStackShapeContext.Provider>
+  </div>
+));
+AvatarStack.displayName = 'AvatarStack';
+
+export { Avatar, AvatarImage, AvatarFallback, AvatarStack };

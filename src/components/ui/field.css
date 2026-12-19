@@ -84,7 +84,8 @@
 }
 .pds-field--fill
   :is(.pds-field__input:focus, .pds-field__input:not(:placeholder-shown))
-  ~ .pds-field__label {
+  ~ .pds-field__label,
+.pds-field--fill[data-placeholder] .pds-field__label {
   top: var(--pds-field-label-top, var(--dim-ssss));
   transform: none;
   font-size: calc(var(--type-body2-size) * 0.66);
@@ -119,7 +120,8 @@
 
 .pds-field--outline
   :is(.pds-field__input:focus, .pds-field__input:not(:placeholder-shown))
-  ~ .pds-field__label {
+  ~ .pds-field__label,
+.pds-field--outline[data-placeholder] .pds-field__label {
   top: calc(-1 * var(--_bw) / 2);
   transform: translateY(-50%);
   background: var(--pds-field-outline-bg);
@@ -252,6 +254,20 @@ textarea.pds-field::placeholder {
 .pds-field--multiline .pds-field__label {
   top: var(--pds-field-label-top, var(--dim-ssss));
   transform: none;
+}
+
+.pds-field--multiline[data-placeholder] .pds-field__input {
+  padding-block-start: var(--pds-field-text-offset);
+}
+
+.pds-field__hint {
+  display: block;
+  margin-block-start: var(--dim-sss);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-base);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-lh);
+  color: var(--color-muted-foreground);
 }
 
 .pds-field[data-composition='tag-input'] {

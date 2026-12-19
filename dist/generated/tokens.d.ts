@@ -256,6 +256,7 @@ export declare const tokens: {
         readonly sheetWidth: "75%";
         readonly sheetWidthLarge: "50%";
         readonly sheetWidthMax: "24rem";
+        readonly sheetSwipeCloseRatio: 0.25;
         readonly deviceWidth: "24.375rem";
         readonly deviceHeight: "46.5rem";
         readonly deviceRadius: "2.5rem";

@@ -21,3 +21,8 @@
     opacity: 1;
   }
 }
+
+[data-slot='scroll-area'][data-overflowing='false'] [data-slot='scroll-area-scrollbar'] {
+  opacity: 0;
+  pointer-events: none;
+}

@@ -20,18 +20,26 @@ const cardVariants = cva(
   },
 );
 
-const Card = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof cardVariants>
->(({ className, variant, ...props }, ref) => (
-  <div
-    ref={ref}
-    data-slot="card"
-    data-variant={variant}
-    className={cn(cardVariants({ variant, className }))}
-    {...props}
-  />
-));
+type CardProps = React.HTMLAttributes<HTMLDivElement> &
+  VariantProps<typeof cardVariants> & {
+    media?: 'strip' | 'fill';
+
+    mediaFade?: 'off';
+  };
+
+const Card = React.forwardRef<HTMLDivElement, CardProps>(
+  ({ className, variant, media, mediaFade, ...props }, ref) => (
+    <div
+      ref={ref}
+      data-slot="card"
+      data-variant={variant}
+      data-media={media === 'fill' ? 'fill' : undefined}
+      data-media-fade={mediaFade === 'off' ? 'off' : undefined}
+      className={cn(cardVariants({ variant, className }))}
+      {...props}
+    />
+  ),
+);
 Card.displayName = 'Card';
 
 const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
@@ -98,11 +106,12 @@ type CardMediaProps = {
 };
 
 function CardMedia({ image, cover = 'rectangular', children, className }: CardMediaProps) {
-  if (!image && !children) return null;
+  const empty = !image;
   return (
     <div
       data-slot="card-media"
       data-cover={cover}
+      data-empty={empty ? 'true' : undefined}
       className={cn('[border-radius:inherit]', className)}
       style={image ? { backgroundImage: 'url(' + image + ')' } : undefined}
     >
@@ -113,7 +122,7 @@ function CardMedia({ image, cover = 'rectangular', children, className }: CardMe
 CardMedia.displayName = 'CardMedia';
 
 type CardMediaOverlayProps = {
-  corner: 'top-left' | 'top-right';
+  corner: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
   children?: React.ReactNode;
   className?: string;
 };
@@ -132,6 +141,38 @@ function CardMediaOverlay({ corner, children, className }: CardMediaOverlayProps
 }
 CardMediaOverlay.displayName = 'CardMediaOverlay';
 
+type CardMediaCaptionProps = React.HTMLAttributes<HTMLDivElement> & {
+  title?: string;
+
+  description?: string;
+};
+
+function CardMediaCaption({ title, description, className, ...props }: CardMediaCaptionProps) {
+  if (!title && !description) return null;
+  return (
+    <div
+      data-slot="card-media-caption"
+      className={cn('pds-card-media-caption', className)}
+      {...props}
+    >
+      {title ? (
+        <div
+          data-slot="card-media-caption-title"
+          className="font-semibold leading-none tracking-tight"
+        >
+          {title}
+        </div>
+      ) : null}
+      {description ? (
+        <div data-slot="card-media-caption-description" className="text-sm text-muted-foreground">
+          {description}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+CardMediaCaption.displayName = 'CardMediaCaption';
+
 export {
   Card,
   CardHeader,
@@ -141,5 +182,6 @@ export {
   CardContent,
   CardMedia,
   CardMediaOverlay,
+  CardMediaCaption,
   cardVariants,
 };

@@ -7,6 +7,7 @@ import { X } from 'lucide-react';
 
 import { cn } from '../../lib/utils';
 import { useDevicePortal } from '../../hooks/use-mobile';
+import { useSwipeDismiss } from '../../hooks/use-swipe-dismiss';
 
 import './scrollbar.css';
 
@@ -91,32 +92,44 @@ interface SheetContentProps
 const SheetContent = React.forwardRef<
   React.ElementRef<typeof SheetPrimitive.Content>,
   SheetContentProps
->(({ side = 'right', size, inset, coverage, style, className, children, ...props }, ref) => (
-  <SheetPortal container={useDevicePortal()}>
-    <SheetOverlay />
-    <SheetPrimitive.Content
-      ref={ref}
-      data-size={size}
-      className={cn(sheetVariants({ side, size, inset: inset === true }), className)}
-      style={
-        coverage == null
-          ? style
-          : ({
-              ...style,
-              '--sheet-width': `${coverage}%`,
-              '--sheet-panel-cap': 'none',
-            } as React.CSSProperties)
-      }
-      {...props}
-    >
-      <SheetPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary">
-        <X className="size-[var(--dim-mmmm)]" />
-        <span className="sr-only">Close</span>
-      </SheetPrimitive.Close>
-      {children}
-    </SheetPrimitive.Content>
-  </SheetPortal>
-));
+>(({ side = 'right', size, inset, coverage, style, className, children, ...props }, ref) => {
+  const closeRef = React.useRef<HTMLButtonElement>(null);
+  const onPanelPointerDown = useSwipeDismiss({
+    side: side ?? 'right',
+
+    onDismiss: () => closeRef.current?.click(),
+  });
+  return (
+    <SheetPortal container={useDevicePortal()}>
+      <SheetOverlay />
+      <SheetPrimitive.Content
+        ref={ref}
+        data-size={size}
+        className={cn(sheetVariants({ side, size, inset: inset === true }), className)}
+        style={
+          coverage == null
+            ? style
+            : ({
+                ...style,
+                '--sheet-width': `${coverage}%`,
+                '--sheet-panel-cap': 'none',
+              } as React.CSSProperties)
+        }
+        onPointerDown={onPanelPointerDown}
+        {...props}
+      >
+        <SheetPrimitive.Close
+          ref={closeRef}
+          className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary"
+        >
+          <X className="size-[var(--dim-mmmm)]" />
+          <span className="sr-only">Close</span>
+        </SheetPrimitive.Close>
+        {children}
+      </SheetPrimitive.Content>
+    </SheetPortal>
+  );
+});
 SheetContent.displayName = SheetPrimitive.Content.displayName;
 
 const SheetHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (

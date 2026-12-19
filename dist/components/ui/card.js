@@ -1,4 +1,4 @@
-import { jsx } from "react/jsx-runtime";
+import { jsx, jsxs } from "react/jsx-runtime";
 import * as React from "react";
 import { cva } from "class-variance-authority";
 import { cn } from "../../lib/utils";
@@ -17,16 +17,20 @@ const cardVariants = cva(
     defaultVariants: { variant: "plain" }
   }
 );
-const Card = React.forwardRef(({ className, variant, ...props }, ref) => /* @__PURE__ */ jsx(
-  "div",
-  {
-    ref,
-    "data-slot": "card",
-    "data-variant": variant,
-    className: cn(cardVariants({ variant, className })),
-    ...props
-  }
-));
+const Card = React.forwardRef(
+  ({ className, variant, media, mediaFade, ...props }, ref) => /* @__PURE__ */ jsx(
+    "div",
+    {
+      ref,
+      "data-slot": "card",
+      "data-variant": variant,
+      "data-media": media === "fill" ? "fill" : void 0,
+      "data-media-fade": mediaFade === "off" ? "off" : void 0,
+      className: cn(cardVariants({ variant, className })),
+      ...props
+    }
+  )
+);
 Card.displayName = "Card";
 const CardHeader = React.forwardRef(
   ({ className, ...props }, ref) => /* @__PURE__ */ jsx(
@@ -81,12 +85,13 @@ const CardFooter = React.forwardRef(
 );
 CardFooter.displayName = "CardFooter";
 function CardMedia({ image, cover = "rectangular", children, className }) {
-  if (!image && !children) return null;
+  const empty = !image;
   return /* @__PURE__ */ jsx(
     "div",
     {
       "data-slot": "card-media",
       "data-cover": cover,
+      "data-empty": empty ? "true" : void 0,
       className: cn("[border-radius:inherit]", className),
       style: image ? { backgroundImage: "url(" + image + ")" } : void 0,
       children
@@ -107,6 +112,29 @@ function CardMediaOverlay({ corner, children, className }) {
   );
 }
 CardMediaOverlay.displayName = "CardMediaOverlay";
+function CardMediaCaption({ title, description, className, ...props }) {
+  if (!title && !description) return null;
+  return /* @__PURE__ */ jsxs(
+    "div",
+    {
+      "data-slot": "card-media-caption",
+      className: cn("pds-card-media-caption", className),
+      ...props,
+      children: [
+        title ? /* @__PURE__ */ jsx(
+          "div",
+          {
+            "data-slot": "card-media-caption-title",
+            className: "font-semibold leading-none tracking-tight",
+            children: title
+          }
+        ) : null,
+        description ? /* @__PURE__ */ jsx("div", { "data-slot": "card-media-caption-description", className: "text-sm text-muted-foreground", children: description }) : null
+      ]
+    }
+  );
+}
+CardMediaCaption.displayName = "CardMediaCaption";
 export {
   Card,
   CardContent,
@@ -114,6 +142,7 @@ export {
   CardFooter,
   CardHeader,
   CardMedia,
+  CardMediaCaption,
   CardMediaOverlay,
   CardTitle,
   cardVariants

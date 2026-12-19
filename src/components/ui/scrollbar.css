@@ -30,6 +30,18 @@
   height: 0;
 }
 
+.pds-scrollbar[data-overflowing='false'] {
+  scrollbar-width: none;
+}
+.pds-scrollbar[data-overflowing='false']::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.pds-scrollbar[data-overflowing='false']::-webkit-scrollbar-thumb {
+  background-color: transparent;
+}
+
 [data-slot='device-content'] .pds-scrollbar {
   scrollbar-color: transparent transparent;
 }

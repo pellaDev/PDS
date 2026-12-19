@@ -58,7 +58,7 @@ package**. This repository IS the published package (flat layout): `src/` is the
 
 ## Layout
 
-- `src/components/ui/` — 61 components: a shadcn/ui v4 registry subset plus PDS additions (color-picker, device, draggable, hero, icon, layout, menu, mobile-navigation-menu, tag, template-sidebar, toast, toaster).
+- `src/components/ui/` — 63 components: a shadcn/ui v4 registry subset plus PDS additions (chat, chat-input, color-picker, device, draggable, hero, icon, layout, menu, mobile-navigation-menu, tag, template-sidebar, toast, toaster).
 - `tokens.json` — token SSOT · `scripts/build-tokens.mjs` + `scripts/core-tokens.mjs` — generators
 - `src/config.tsx` — runtime configuration (brand colors, field style, font)
 - `dist/` — prebuilt ESM + CSS + .d.ts (build output)
@@ -76,12 +76,19 @@ Each row states the contract a consumer writes against: what you pass and what t
 
 | Component | File | What it does |
 | --- | --- | --- |
-| Button | `button` | Primary action control — sizes, destructive/link states, tooltips on compact sizes |
+| Button | `button` | Primary action control — sizes, destructive/link/passive states, tooltips on compact sizes; passive is the transcript copy-button read (transparent box, brand ink, no elevation, underline on hover) as a state at every size; its token set lives in `Dev/tokens/components/buttons.json` under `passive` |
 | Tag | `tag` | Pill status markers, five states; the label carries the documented component weight exception, so never set a font weight on a pill yourself; text truncates with an ellipsis at the line the pill is given, so the host never adds a truncate class of its own |
 | Toggle | `toggle` | Pressable on/off control with icon or label |
 | ToggleGroup | `toggle` | Single- or multi-select set of toggles — same file as `Toggle` |
 | Draggable | `draggable` | Distance-to-drag state for any component: wrap it, or use `asChild` to put the affordance on the element itself (so a feed tile stays a direct child of its feed). A press becomes a drag only once the pointer has travelled the activation distance (`--dim-ss`, read from the computed style at press time) — a press that never travels is a click and fires nothing. While carried, the tile ITSELF rides the pointer: displacement written per move into element-level custom properties and applied as a `translate3d` transform, so zero React renders per move (the one render of a gesture happens at activation), while a transparent `Button` mini ghost carrying the drag glyph follows the pointer through its own custom properties and never carries a name of its own, so it can never grow a tooltip at any width. The tile lands on a `Dropzone`: `onDragStart({x, y})` fires at activation, `onDragOver({zone})`/`onDragLeave({zone})` on zone entry/exit, and `onDragEnd({x, y, direction, dropped, zone})` when the gesture ends — `dropped: false` means it was cancelled (Escape or pointercancel) and the tile went back to its slot. The keyboard path is in: Tab to the host (`role="button"`, `tabIndex 0`), Enter picks up, arrow keys step the tile by `--dim-s`, Enter drops, Escape returns it, and every transition is announced through one polite live region. Touch is a first-class pointer type (the host declares `touch-action: none`); a press that lands on an interactive descendant (a button, link or field) stays with that control. A `disabled` host cannot start a drag (default cursor). `held` is the controlled form — the carried state displayed without a gesture |
 | Dropzone | `draggable` | The target a Draggable tile can be dropped into: `id` is required (it becomes the DOM id and the key a page uses to decide what a drop means), `aria-label` is the spoken name, and `onDropIn({item, x, y, direction})` fires when a tile is released over it — `item` is the dragged host's DOM id. A zone gets `[data-over]` while a tile covers it; its affordance is an always-present transparent hairline (`--dim-ssss` dashed) that paints on over, so the box never changes and cached rects stay measurable. Largest rect overlap wins collision |
+
+### Chat
+
+| Component | File | What it does |
+| --- | --- | --- |
+| Chat | `chat` | The conversation transcript: `ChatMessage` is one row - the assistant text on the column's left edge with its avatar in the left gutter, the user text in the field-fill bubble - and below the shared breakpoint the assistant avatar reads inline left while the user avatar reads inline right, mirroring the desktop sides - each row carries a meta line - the copy control, the time and, only when the message stands on a different day than today, the date in month/day form - the copy control reading before the time on assistant rows and after it on user rows, time and date reading the disabled label step (--color-gray), revealed on hover or focus on the desktop side and always on below the breakpoint; `ChatProcess` is the think/code/tool row that opens in place, the code kind nesting tool rows indented by one step behind a PDS vertical separator - sub-elements of a block always show with the separator; `ChatStatus` is the generating line; `ChatFooter`/`ChatFooterItem` are the stats row - one plain spread line on both layers, no container fill of its own. The host passes the avatar and the speaker name as slots; the row geometry and both forms come from the mobile layer, so the host writes no breakpoint code and no static tone; the original token set lives at `Dev/tokens/components/chat.json` |
+| ChatInput | `chat-input` | The composer: `ChatInput` is the box (input zone + actions row) and takes the attached band as the `topbar` prop - `ChatInputTopbar` holds the host content and the right-end `actions` cluster, ATTACHED to the box on both layers - flush, same width, one container with the corners split between band and box - the band is optional: without it the composer stands alone as the field, full radius and no separator; with it, optionally collapsible: a disclosure chevron opens a vertical accordion panel whose open state is a variable (`open`/`defaultOpen`/`onOpenChange`), the queued-bar geometry (user spec 2026-12-19), and a PDS Separator closes the band's edge against the box at the junction - the seam is a Separator node like every chat sub-element seam, horizontal and on the auto variant the field style picks; `ChatInputActions` is the left/right control clusters - the slots take any PDS component, every element host-swappable except the send/stop action; `ChatInputAction` is one control - a circle (icon) or a labelled control (leading mark + label) - composing Button, so sizes, radius and the touch floor are the Button canon, and below the breakpoint the labelled control collapses to a circle keeping its leading mark; the composer's input is `ChatInputField`, the dedicated multiline field composition that replaces the Textarea inside the composer - one rounded container that IS the field, the typing zone above and the `actions` row at its bottom edge, so the user types directly into the box the controls ride in; it recycles the field canon (tone classes with hover/focus/disabled states, doubled-size resting minimum, measured growth, field spacing and type) and reads the OPPOSITE column's field tone - the two field variables publish on the box, the same ancestor idiom tabs.css uses for its card - so the field never sits flush with its surface in either column or theme; the original token set lives at `Dev/tokens/components/chatInput.json` |
 
 ### Forms & inputs
 
@@ -90,12 +97,12 @@ Each row states the contract a consumer writes against: what you pass and what t
 | Input | `input` | Text entry with validation states |
 | InputOTP | `input-otp` | Segmented one-time code entry |
 | Textarea | `textarea` | Multiline text entry; `autoGrow` with no upper limit, plus the corner resize handle |
-| Checkbox | `checkbox` | Checkbox with brand fill states |
+| Checkbox | `checkbox` | Checkbox with brand fill states; the glyph variant (the icon tile migrated from the switch family, user spec 2026-12-19) grows the box to the tile side and carries a host glyph - `glyph`, or a `glyphOn`/`glyphOff` pair swapped on check - keeping every state, its token set lives in `Dev/tokens/components/checkboxes.json` under `glyphTile` |
 | Radio | `radio` | Single-choice radio control |
 | Slider | `slider` | Single-value and range slider |
-| Switch | `switch` | On/off switch, optional inline label |
+| Switch | `switch` | On/off switch, optional inline label; `className` lands on the visible root (the native input is hidden, so a class there never reaches what the user reads) and `labelClassName` on the text span; the touch floor reads `--pds-touch-min` from the root, so a dense bar row retunes it per instance; `SwitchIcon` (same file) is the sliding two-glyph form - a transparent track carries the pair in two cells and a rounded-square knob travels left/right with the state while the glyphs ride above the knob (user spec 2026-12-19, restructured the same day); its token set lives in `Dev/tokens/components/toggles.json` under `switchIcon` |
 | Calendar | `calendar` | Single-date calendar picker |
-| Field | `field` | Floating-label input (fill/outline × small/large); an explicit `tone` wins over the installed field style; a label that cannot fit its row truncates with an ellipsis and never displaces the trailing-icon slot, which keeps priority |
+| Field | `field` | Floating-label input (fill/outline × small/large); an explicit `tone` wins over the installed field style; a label that cannot fit its row truncates with an ellipsis and never displaces the trailing-icon slot, which keeps priority; `hint` renders a caption line under the box — the sanctioned supplementary channel — and a caller placeholder keeps the centre band: the label yields to it instead of colliding |
 | Form | `form` | Validated form composition — labels, messages, field wiring |
 | Label | `label` | Accessible label for form controls |
 | ColorPicker | `color-picker` | Flat swatch + native color input; optional WCAG contrast check (V indicator) against a list of backgrounds |
@@ -106,8 +113,8 @@ Each row states the contract a consumer writes against: what you pass and what t
 | --- | --- | --- |
 | Dialog | `dialog` | Modal dialog with header, footer, actions |
 | AlertDialog | `alert-dialog` | Blocking confirmation for consequential actions |
-| Sheet | `sheet` | Edge-aligned slide-in panel, `default` 75% or `large` 50% of the screen; `inset` floats a side panel between app-published edges (`--sheet-inset-top` / `--sheet-inset-bottom`) and `coverage` sets the width share per instance |
-| Drawer | `drawer` | Bottom overlay panel (touch-friendly) |
+| Sheet | `sheet` | Edge-aligned slide-in panel, `default` 75% or `large` 50% of the screen; `inset` floats a side panel between app-published edges (`--sheet-inset-top` / `--sheet-inset-bottom`) and `coverage` sets the width share per instance; a panel is also dismissed by a swipe toward the edge it is pinned to — press inside the panel, drag toward that edge past a quarter of the panel, release — the same dismissal proportion the Drawer uses, and the mobile sidebars inherit the gesture, so never wire your own swipe handler on a sheet panel |
+| Drawer | `drawer` | Bottom overlay panel (touch-friendly), dismissed by its own vaul drag at 0.25 of the panel — the proportion the Sheet's swipe gesture is written to |
 | Popover | `popover` | Anchored interactive content |
 | HoverCard | `hover-card` | Rich context revealed on hover |
 | Tooltip | `tooltip` | Tooltip bubble (also used internally by compact buttons) |
@@ -125,15 +132,15 @@ Each row states the contract a consumer writes against: what you pass and what t
 | Tabs | `tabs` | Switch between related content views |
 | TabsCard | `tabs` | Same file, second card-style design: one rounded card, inline strip with hairline dividers, active label on a chip; when many tabs the strip scrolls (never wraps, a chip at an edge dissolves over the last --dim-s via a per-side measured mask fade) and chevron affordances pin at its edges, PICKING the next/previous tab (measured bring-into-view + provider selection; arrows follow the selection; finger swipe AND mouse/pen drag pan the row (pointer-drag wired by the pass, native touch pan never doubled); the panel keeps uniform --dim-s padding on all four sides; one surface tone from the place it stands on — the card paints chip + panel with --pds-surface-canvas-bg, so in the light Base column it reads recessed gray while the Alternative column stays page-white and dark keeps its own mapping, and the textarea inside publishes its own field-family tones via tabs.css (2026-11-20 settled contract, style-by-style: the FILL field takes the tone OPPOSITE the panel the card paints — 249/227 light, 56/27 dark; the OUTLINE field sits flush on the card's own painted panel tone + hairline border, the label chip cuts it again — transparent was errata 2026-11-19, it left the border crossing the label) — promoted 2026-11-20 as a PDS design of its own: the whole original token set lives at Dev/tokens/components/tabsCard.json (pds.comp.tabsCard, compositions of pure aliases over existing surface/role/scale tokens — zero new raw values)) |
 | Sidebar | `sidebar` | Desktop side panel (groups can collapse); `side` mirrors the whole structure, never only the edge the panel hangs from |
-| MobileNavigationMenu | `mobile-navigation-menu` | Mobile off-canvas sheet with expandable tree groups; the panel mirrors on the same `side` axis |
+| MobileNavigationMenu | `mobile-navigation-menu` | Mobile off-canvas sheet with expandable tree groups; the panel mirrors on the same `side` axis, and it closes with a swipe toward the docked edge because the gesture belongs to the sheet it composes |
 
 ### Data display
 
 | Component | File | What it does |
 | --- | --- | --- |
-| Avatar | `avatar` | Profile image with fallback; two scales only, `default` (profile) and `xs` (row) — a host names the scale, never a pixel; `shape` circle or rounded square; static, or interactive with the Button state set |
+| Avatar | `avatar` | Profile image with fallback; two scales only, `default` (profile) and `xs` (row) — a host names the scale, never a pixel; `shape` circle or rounded square; static, or interactive with the Button state set; `AvatarStack` (user spec 2026-12-19) is the group form - a series overlapping in one row with the overflow tile closing it, the shape named once through context so every member reads it - its token set lives in this file under `stack` |
 | Badge | `badge` | Simple markers and numbered pills |
-| Card | `card` | Grouped content block (header/body/footer); `fadeHeader` puts the head on a solid separator band with the head's ink the theme white in both field styles, `mediaTop` dissolves its illustrative zone downward into the card's own fill |
+| Card | `card` | Grouped content block (header/body/footer); `fadeHeader` puts the head on a solid separator band with the head's ink the theme white in both field styles, `mediaTop` dissolves its illustrative zone downward into the card's own fill, `media="fill"` makes that zone the card's ground so the content reads on the picture, `mediaFade="off"` drops the dissolve for one card, and `--pds-card-media-fade` is the seam the layer reads; `CardMediaOverlay` reaches all four corners, `CardMediaCaption` seats the head typography on a legibility band over the picture, and an empty `CardMedia` still paints the seat through `--pds-card-placeholder` |
 | Masonry | `masonry` | Unequal-height tiles: the container splits itself into columns and the browser balances them, so the feed reads down one column and then the next — a tile keeps its natural height (never set one yourself) and never breaks across a column, and never gets the DOM reordered to even the columns out. `columns` is an intentional override that shadows the layer; without it the shared breakpoint collapses the feed to one column |
 | Hero | `hero` | The large card for one entity: swappable slots — head (media, title, tags) and foot (subheadline, cards, actions); the card composition as its box, an optional image as the element background layer under a fade; unfilled slots render nothing; the head row splits on a fixed media share — the media column takes `--pds-hero-media-share` (33% desktop, one block on the phone) and never grows into the text column |
 | Table | `table` | Structured tabular data |
@@ -165,7 +172,7 @@ Each row states the contract a consumer writes against: what you pass and what t
 | StickyActionBar | `sticky-action-bar` | Row of actions pinned to the edge of its region (`data-pds-region`): the window root, the Template canvas or the Device screen, at full width; `tone` fill or outline, `side` bottom or top |
 | Template | `template` | Application frame — header, sub-header, sidebars, canvas, footer; a chrome slot is either its content prop or its slot component as a child, never both, and props render before children in header → subHeader order |
 | TemplateSidebarLeft / TemplateSidebarRight | `template-sidebar` | One sidebar half of the Template body on its own, usable in any composition that can host a panel group: pass `defaultSize`/`minSize` (percent of the group, the same unit the frame's sidebar sizes use) and `children` — it guarantees a resizable panel above the breakpoint and a `display:contents` off-canvas mount below it, as a direct child of a `ResizablePanelGroup`; the page owns the `ResizableHandle` and the content panel, never fixes a panel width in pixels, and never writes the mobile mount's slot itself (the panel carries no `data-slot`, the off-canvas mount carries `template-offcanvas`) |
-| Resizable | `resizable` | Resizable panel group (used by `TemplateBody` and `template-sidebar`) |
+| Resizable | `resizable` | Resizable panel group (used by `TemplateBody` and `template-sidebar`) - the seam flips with the field style: OUTLINE is a solid line that doubles on hover, FILL reveals the line only on hover/focus/active as the Separator gradient fading toward its outer ends, the grip hiding the middle |
 | Layout | `layout` | Composition primitives — `Stack`, `Row`, `Grid`, `Panel`; gap and radius are token-driven |
 | Device | `device` | Tokenized phone frame — `Device`, `DeviceContent`, `DeviceStatusBar` |
 
@@ -196,7 +203,7 @@ One brand style; size and state are props, not separate components.
 | --- | --- | --- |
 | `size` | `mini` (the 24px icon-only tile, the only size that opts out of the touch floor) · `small` (default, the desktop labelled row) · `large` (what `small` becomes past the breakpoint) · `special` (mobile side, icon stacked above the label) | Prefer no `size` at all: `small` is the default and the mobile layer only raises the touch floor. The small ⇄ large mapping is documented in `tokens/components/buttons.json` → `pds.comp.button.sizeSwap` (documentation-only: DTCG has no mapping type, and the CSS layer does not swap padding) |
 | `shape` | `label` (default) · `icon` | `icon` is not a size: it is the icon-only form of the size you pass, so `small shape="icon"` is the small button drawn as a square, on the side that size stands on |
-| `variant` | `default` · `destructive` · `link` | States of the same button, not separate types |
+| `variant` | `default` · `destructive` · `link` · `passive` | States of the same button, not separate types. `passive` reproduces the transcript copy-button read - transparent box, brand ink, no hover elevation, underline on hover - at every size and in both shapes; unlike `link` it keeps the size's padding, so labelled forms survive the size axis, and the press keeps the shared elevate-2 wash like every other state of the button |
 | `wide` | boolean · default false | Fill the horizontal width of whatever container holds the button — a layout behaviour, not a size: it takes over only the width, keeping the applied composition's height and side padding (so `small wide` keeps the 12px side padding). The fill is a layout value (`width: 100%`), not a design token. Give it a line of its own: in a shared row it would take over the siblings' space |
 | `asChild` | boolean | Render a child element (e.g. `<a>`) with button styling — Radix Slot |
 | `tooltip` | string | Tooltip text; wins over `title`/`aria-label` when deriving the auto-tooltip |
@@ -204,7 +211,7 @@ One brand style; size and state are props, not separate components.
 Plus all native `<button>` props (`disabled`, `onClick`, …).
 
 ```tsx
-import { ArrowRight, Loader2, Mail, Pencil, Sparkles } from "lucide-react"
+import { ArrowRight, Copy, Loader2, Mail, Pencil, Sparkles } from "lucide-react"
 import { Button } from "@workspace/pds/components/ui/button"
 
 export function Example() {
@@ -231,6 +238,8 @@ export function Example() {
       <Button disabled><Loader2 className="animate-spin" />Loading</Button>
       <Button variant="link">Link</Button>
       <Button variant="destructive">Destructive</Button>
+      <Button variant="passive">Passive</Button>
+      <Button size="mini" variant="passive" shape="icon" aria-label="Copy"><Copy /></Button>
     </div>
   )
 }
@@ -518,12 +527,13 @@ export function Example() {
 
 ## Composition notes (other non-trivial components)
 
-- **Field** — self-contained floating-label input: `label` prop is required; `size="sm"|"lg"`; `tone="fill"|"outline"` (an explicit tone wins over the installed field style, see Settings below); `state="error"`; optional `trailingIcon`. A label that cannot fit its row truncates with an ellipsis instead of pushing the row open, and the trailing-icon slot is never displaced by it — the slot keeps priority over the label.
-- **Form** — react-hook-form composition: `Form`, `FormField`, `FormItem`, `FormLabel`, `FormControl`, `FormDescription`, `FormMessage`, `useFormField`. react-hook-form ships with PDS — no extra install.
+- **Field** — self-contained floating-label input: `label` prop is required; `size="sm"|"lg"`; `tone="fill"|"outline"` (an explicit tone wins over the installed field style, see Settings below); `state="error"`; optional `trailingIcon`; optional `hint` renders a caption line under the box (the sanctioned supplementary channel, wired through `aria-describedby`). A label that cannot fit its row truncates with an ellipsis instead of pushing the row open, and the trailing-icon slot is never displaced by it — the slot keeps priority over the label.
+- **Form** — react-hook-form composition: `Form`, `FormField`, `FormItem`, `FormLabel`, `FormControl`, `FormDescription`, `FormMessage`, `useFormField`. react-hook-form ships with PDS — no extra install; the validation pair (`zod`, `@hookform/resolvers`) does not: install the versions you compose the resolver with, PDS ships no zod resolver of its own.
 - **Menu** — one component for both dropdown and context menus: `<Menu mode="dropdown">` (trigger click) or `<Menu mode="context">` (right-click inside the trigger). Subcomponents: `Trigger`, `Content`, `Item`, `CheckboxItem`, `RadioGroup`, `RadioItem`, `Label`, `Separator`, `Shortcut`, `Sub`, `SubTrigger`, `SubContent`.
 - **Command** — keyboard-first palette: `Command` + `CommandInput`, `CommandList`, `CommandGroup`, `CommandItem`, `CommandEmpty`, `CommandShortcut`, `CommandSeparator`; `CommandDialog` for the dialog form. Peer: cmdk.
 - **Chart** — `ChartContainer` takes a `config` object mapping series keys to `{ label?, icon?, color | theme }` and wraps recharts elements; `ChartTooltip`/`ChartTooltipContent`, `ChartLegend`/`ChartLegendContent`, `ChartStyle`. Peer: recharts.
-- **Drawer** — bottom overlay panel on vaul (peer: vaul): `Drawer > DrawerTrigger + DrawerContent(DrawerHeader(DrawerTitle, DrawerDescription), …, DrawerFooter)`; `DrawerClose` closes from anywhere inside.
+- **Drawer** — bottom overlay panel on vaul (peer: vaul): `Drawer > DrawerTrigger + DrawerContent(DrawerHeader(DrawerTitle, DrawerDescription), …, DrawerFooter)`; `DrawerClose` closes from anywhere inside. Its drag-to-dismiss is vaul's own and stays untouched.
+- **Sheet** — the swipe-to-dismiss gesture is one hook, `src/hooks/use-swipe-dismiss.tsx`, attached by `SheetContent`, so the plain Sheet, Sidebar's off-canvas mobile form and `MobileNavigationMenuPanel` all carry it with no prop of their own. Direction follows the pinned edge (a left rail dismisses moving left, a bottom sheet moving down); the activation distance is `--dim-ss` — the same 8px `draggable.tsx` activates on — and the dismissal share is `--sheet-swipe-close-ratio` (0.25 of the panel's own extent on the dismiss axis: width for a side rail, height for top/bottom), which is the sheet's reading of vaul's `closeThreshold`. Both numbers are token reads of the panel's computed style at press time (`src/lib/utils.tsx` `tokenPx`/`tokenRatio`), never literals, so one panel can retune the share with the custom property. The other axis has to stay behind the travel, and a region that can pan along the dismiss axis right now keeps the gesture for that pan — scrolling a list is not a swipe at the edge. Gesture state lives outside React (one session per press, listeners on window, zero renders while the finger moves), dismissal runs the dialog's own close callback so the host's `open`/`onOpenChange` stays the single truth, and the panel keeps the sheet's own slide-out — there is no follow-the-finger transform to fight it.
 - **Avatar** — two scales only: `default` (profile, `--dim-lll` = 40px) and `xs` (row scale, `--dim-mmm` = 20px) for a table row, a dropdown row, or a sidebar menu item. The component owns its own `--avatar-size` variable, so a host that needs the row scale names the scale, never the pixel. `shape` is `circle` (default) or `roundedSquare` (`--radius-md`); `interactive` avatars get the Button state set (hover, pressed, disabled, dragged) and carry `role="button"`, static ones are plain figures — see `tokens/components/avatar.json`. An Avatar that carries an image owns no container fill: it takes the tone of whatever stands behind it, and the canvas tone belongs to the monogram and the empty fallback only, so transparent or letterboxed artwork never mixes with a panel tone. `bg-surface-canvas` stays the SidebarInset idiom — never paint it on an Avatar yourself.
 - **Item** — list row: `Item > ItemMedia + ItemContent(ItemHeader(ItemTitle, ItemDescription), ItemActions) + ItemFooter?`; group rows in `ItemGroup`, divide with `ItemSeparator`.
 - **Tag** — pill status markers, five states on one cva. The label is the documented weight exception:
@@ -673,4 +683,10 @@ import { configurePds, setPdsConfig } from "@workspace/pds/config"; // optional 
   breakpoint, and inside a `data-slot="device-content"` frame, the bar is transparent until the container
   is used. Never write your own `::-webkit-scrollbar` rules or hardcode a bar colour, and remember a native
   scrollbar cannot be an overlay, so it cannot fade on idle the way `ScrollArea` does.
+- Motion honours `prefers-reduced-motion: reduce` in the package itself: the shipped stylesheet
+  collapses every state duration token and the `duration-*` utilities the components use to ~0ms,
+  and the two infinite breath loops (the indeterminate progress indicator, the avatar loading ring)
+  hold a static state instead of looping. Never write your own per-component
+  `prefers-reduced-motion` override or re-declare an animation that ignores the setting: the single
+  block in the generated stylesheet is the switch (registry 2026-12-05-motion-tokens-consumed-without-reduced-motion-guard).
 - ESM tree-shaking: import only what you use. The component index, canonical compositions, and the settings pattern are in the sections above this one.

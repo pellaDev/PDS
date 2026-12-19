@@ -38,7 +38,7 @@
   --pds-row-gap: var(--dim-s);
 }
 [data-slot='grid'] {
-  --pds-grid-columns: var(--grid-columns, 3);
+  --pds-grid-columns: var(--grid-columns, var(--canvas-columns, 3));
   --pds-grid-gap: var(--dim-m);
 }
 [data-slot='panel'] {
@@ -86,14 +86,12 @@
 
 @media (max-width: 48rem) {
   :root {
-    --pds-grid-columns: 1;
     --pds-row-wrap: wrap;
     --pds-block-width: 100%;
   }
 }
 
 [data-slot='device-content'] {
-  --pds-grid-columns: 1;
   --pds-row-wrap: wrap;
   --pds-block-width: 100%;
 }

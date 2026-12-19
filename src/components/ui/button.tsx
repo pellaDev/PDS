@@ -37,6 +37,9 @@ const buttonVariants = cva(
 
         destructive: 'bg-destructive text-black',
         link: 'no-default-hover-elevate no-default-active-elevate bg-transparent p-0 text-primary underline-offset-4 hover:underline',
+
+        passive:
+          'no-default-hover-elevate bg-transparent text-primary underline-offset-4 hover:underline',
       },
     },
     defaultVariants: { variant: 'default', size: DEFAULT_SIZE, shape: DEFAULT_SHAPE },

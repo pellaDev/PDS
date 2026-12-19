@@ -18,6 +18,8 @@ export function Tooltip({ content, variant = 'default', children, ...props }: To
   const show = (element: Element) => setAnchor(element.getBoundingClientRect());
   const hide = () => setAnchor(null);
 
+  const triggerOf = (wrapper: Element) => wrapper.firstElementChild ?? wrapper;
+
   React.useEffect(() => {
     if (!anchor) return;
     const onInvalidate = () => setAnchor(null);
@@ -41,7 +43,7 @@ export function Tooltip({ content, variant = 'default', children, ...props }: To
   return (
     <span
       className="pds-tooltip"
-      onMouseEnter={(event) => show(event.currentTarget)}
+      onMouseEnter={(event) => show(triggerOf(event.currentTarget))}
       onMouseLeave={hide}
       onFocus={(event) => {
         const target = event.target as Element;

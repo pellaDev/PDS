@@ -11,6 +11,7 @@ export interface FieldProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
     tone?: 'fill' | 'outline';
     state?: 'default' | 'error';
     label: string;
+    hint?: string;
     trailingIcon?: React.ReactNode;
     control?: 'single' | 'multiline';
     autoGrow?: boolean;

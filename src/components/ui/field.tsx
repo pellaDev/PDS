@@ -23,6 +23,8 @@ export interface FieldProps
   tone?: 'fill' | 'outline';
   state?: 'default' | 'error';
   label: string;
+
+  hint?: string;
   trailingIcon?: React.ReactNode;
 
   control?: 'single' | 'multiline';
@@ -42,12 +44,14 @@ const Field = React.forwardRef<HTMLInputElement | HTMLTextAreaElement, FieldProp
     control = 'single',
     autoGrow = true,
     label,
+    hint,
     trailingIcon,
     disabled,
     rows,
     value,
     defaultValue,
     onInput,
+    placeholder,
     ...props
   },
   ref,
@@ -65,18 +69,29 @@ const Field = React.forwardRef<HTMLInputElement | HTMLTextAreaElement, FieldProp
     if (control === 'multiline' && autoGrow && innerRef.current) growToContent(innerRef.current);
   }, [control, autoGrow, value, defaultValue, rows]);
 
-  return (
+  const hasUserPlaceholder = typeof placeholder === 'string' && placeholder.length > 0;
+
+  const hintId = React.useId();
+  const describedBy = hint
+    ? [hintId, props['aria-describedby']].filter(Boolean).join(' ')
+    : props['aria-describedby'];
+
+  const box = (
     <label
       {...(disabled ? { 'data-disabled': true } : {})}
       {...(trailingIcon ? { 'data-has-icon': true } : {})}
       {...(control === 'multiline' ? { 'data-auto-grow': autoGrow } : {})}
-      className={cn(fieldVariants({ size, tone: tone ?? fieldStyle, state, control }), className)}
+      {...(hasUserPlaceholder ? { 'data-placeholder': true } : {})}
+      className={cn(
+        fieldVariants({ size, tone: tone ?? fieldStyle, state, control }),
+        hint ? undefined : className,
+      )}
     >
       {}
       {control === 'multiline' ? (
         <textarea
           ref={setRef}
-          placeholder=" "
+          placeholder={placeholder ?? ' '}
           rows={rows}
           disabled={disabled}
           value={value}
@@ -87,17 +102,19 @@ const Field = React.forwardRef<HTMLInputElement | HTMLTextAreaElement, FieldProp
           }}
           {...(props as unknown as React.TextareaHTMLAttributes<HTMLTextAreaElement>)}
           className="pds-field__input"
+          {...(describedBy ? { 'aria-describedby': describedBy } : {})}
         />
       ) : (
         <input
           ref={setRef}
-          placeholder=" "
+          placeholder={placeholder ?? ' '}
           disabled={disabled}
           value={value}
           defaultValue={defaultValue}
           onInput={onInput}
           {...props}
           className="pds-field__input"
+          {...(describedBy ? { 'aria-describedby': describedBy } : {})}
         />
       )}
       {trailingIcon ? (
@@ -107,6 +124,16 @@ const Field = React.forwardRef<HTMLInputElement | HTMLTextAreaElement, FieldProp
       ) : null}
       <span className="pds-field__label">{label}</span>
     </label>
+  );
+
+  if (!hint) return box;
+  return (
+    <div className={cn('pds-field-stack', className)}>
+      {box}
+      <span className="pds-field__hint" id={hintId}>
+        {hint}
+      </span>
+    </div>
   );
 });
 

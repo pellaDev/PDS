@@ -169,3 +169,73 @@
 .pds-toggle {
   min-height: var(--pds-touch-min);
 }
+
+.pds-toggle--icon .pds-toggle__switch,
+.pds-toggle--icon input[type='checkbox']:checked:not(:disabled) ~ .pds-toggle__switch,
+.pds-toggle--icon input[type='checkbox']:checked:disabled ~ .pds-toggle__switch,
+.pds-toggle--icon:hover:not([data-disabled]) input[type='checkbox']:checked ~ .pds-toggle__switch,
+.pds-toggle--icon
+  input[type='checkbox']:focus-visible:checked:not(:disabled)
+  ~ .pds-toggle__switch {
+  position: relative;
+  width: calc(var(--dim-llll) * 2);
+  height: var(--dim-llll);
+  border-radius: var(--radius-md);
+  border: 0;
+  background-color: transparent;
+  padding: 0;
+}
+.pds-toggle--icon .pds-toggle__knob {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--dim-llll);
+  height: var(--dim-llll);
+  border-radius: var(--radius-md);
+  background-color: var(--pds-surface-canvas-bg);
+  transition:
+    transform var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+.pds-toggle--icon input[type='checkbox']:checked ~ .pds-toggle__switch > .pds-toggle__knob {
+  transform: translateX(100%);
+}
+.pds-toggle--icon .pds-toggle__cell {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-muted-foreground);
+}
+.pds-toggle--icon .pds-toggle__cell svg {
+  width: var(--dim-mmmm);
+  height: var(--dim-mmmm);
+}
+
+.pds-toggle--icon:hover:not([data-disabled])
+  input[type='checkbox']:not(:disabled)
+  ~ .pds-toggle__switch
+  > .pds-toggle__knob {
+  background-color: var(--_wash-lighter);
+}
+
+.pds-toggle--icon
+  input[type='checkbox']:focus-visible:not(:disabled)
+  ~ .pds-toggle__switch
+  > .pds-toggle__knob,
+.pds-toggle--icon
+  input[type='checkbox']:active:not(:disabled)
+  ~ .pds-toggle__switch
+  > .pds-toggle__knob {
+  background-color: var(--_wash-darker);
+}
+.pds-toggle--icon input[type='checkbox']:active:not(:disabled) ~ .pds-toggle__switch {
+  box-shadow: var(--shadow-trigger);
+}
+
+.pds-toggle--icon[data-disabled] .pds-toggle__switch .pds-toggle__cell {
+  color: var(--color-gray);
+}

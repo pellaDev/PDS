@@ -3,6 +3,7 @@ import * as React from "react";
 import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area";
 import { cn } from "../../lib/utils";
 import { useIsMobile } from "../../hooks/use-mobile";
+import { useOverflowSignal } from "../../hooks/use-overflow-signal";
 import "./scroll-area.css";
 const IDLE_MS = 1200;
 function useFingerDrag() {
@@ -39,6 +40,13 @@ const ScrollArea = React.forwardRef(({ className, children, ...props }, ref) => 
   const [scrolling, setScrolling] = React.useState(false);
   const idle = React.useRef(void 0);
   const { viewportRef, start, move, end, isMobile } = useFingerDrag();
+  const rootRef = React.useRef(null);
+  useOverflowSignal(viewportRef, rootRef);
+  const setRootRef = (node) => {
+    rootRef.current = node;
+    if (typeof ref === "function") ref(node);
+    else if (ref) ref.current = node;
+  };
   const onScroll = () => {
     setScrolling(true);
     window.clearTimeout(idle.current);
@@ -48,7 +56,7 @@ const ScrollArea = React.forwardRef(({ className, children, ...props }, ref) => 
   return /* @__PURE__ */ jsxs(
     ScrollAreaPrimitive.Root,
     {
-      ref,
+      ref: setRootRef,
       "data-slot": "scroll-area",
       "data-scrolling": scrolling ? "true" : "false",
       className: cn("relative overflow-hidden", className),

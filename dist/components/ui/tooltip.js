@@ -7,6 +7,7 @@ function Tooltip({ content, variant = "default", children, ...props }) {
   const [anchor, setAnchor] = React.useState(null);
   const show = (element) => setAnchor(element.getBoundingClientRect());
   const hide = () => setAnchor(null);
+  const triggerOf = (wrapper) => wrapper.firstElementChild ?? wrapper;
   React.useEffect(() => {
     if (!anchor) return;
     const onInvalidate = () => setAnchor(null);
@@ -25,7 +26,7 @@ function Tooltip({ content, variant = "default", children, ...props }) {
     "span",
     {
       className: "pds-tooltip",
-      onMouseEnter: (event) => show(event.currentTarget),
+      onMouseEnter: (event) => show(triggerOf(event.currentTarget)),
       onMouseLeave: hide,
       onFocus: (event) => {
         const target = event.target;

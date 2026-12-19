@@ -60,3 +60,19 @@
   width: calc(var(--avatar-size) * var(--pds-avatar-scale));
   height: calc(var(--avatar-size) * var(--pds-avatar-scale));
 }
+
+.pds-avatar-stack {
+  --pds-avatar-group-overlap: var(--dim-s);
+  --pds-avatar-group-ring: var(--dim-ssss);
+  display: flex;
+  align-items: center;
+}
+
+.pds-avatar-stack > * {
+  position: relative;
+  box-shadow: 0 0 0 var(--pds-avatar-group-ring) var(--pds-surface-bg);
+}
+
+.pds-avatar-stack > *:not(:first-child) {
+  margin-inline-start: calc(-1 * var(--pds-avatar-group-overlap));
+}

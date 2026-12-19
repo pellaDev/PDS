@@ -119,6 +119,8 @@ __DS_FONT_FACES__
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
+  --radius-nested: calc(var(--pds-nest-source, var(--radius-lg)) - var(--pds-nest-inset, 0px));
+
   --breakpoint-mobile: __DS_BREAKPOINT_MOBILE__;
 }
 
@@ -230,7 +232,7 @@ __DS_CORE_TOKENS__
 
   --state-kbd-on-tooltip: color-mix(in oklab, var(--color-background) 10%, transparent);
 
-  --state-scrollbar-thumb: color-mix(in srgb, var(--color-primary) 68%, var(--color-black-pure));
+  --state-scrollbar-thumb: color-mix(in srgb, var(--pds-brand-light) 68%, var(--color-black-pure));
 
   --opaque-button-border-intensity: 9;
 
@@ -351,10 +353,10 @@ __DS_CORE_TOKENS__
     inset: -1px;
   }
 
-  .hover-elevate:not(.no-default-hover-elevate),
-  .active-elevate:not(.no-default-active-elevate),
-  .hover-elevate-2:not(.no-default-hover-elevate),
-  .active-elevate-2:not(.no-default-active-elevate) {
+  :where(.hover-elevate:not(.no-default-hover-elevate)),
+  :where(.active-elevate:not(.no-default-active-elevate)),
+  :where(.hover-elevate-2:not(.no-default-hover-elevate)),
+  :where(.active-elevate-2:not(.no-default-active-elevate)) {
     position: relative;
     z-index: 0;
   }
@@ -467,6 +469,7 @@ __DS_CORE_TOKENS__
     --pds-hero-media-align: flex-start;
     --pds-overlay-inset: var(--device-padding);
     --canvas-columns: 1;
+    --grid-columns: 1;
   }
 }
 [data-slot="device-content"] {
@@ -482,5 +485,30 @@ __DS_CORE_TOKENS__
   --pds-hero-media-align: flex-start;
   --pds-overlay-inset: var(--device-padding);
   --canvas-columns: 1;
+  --grid-columns: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+    --duration-sheet-closed: 0.01ms;
+    --duration-sheet-open: 0.01ms;
+  }
+  .duration-100,
+  .duration-200,
+  .duration-300,
+  .duration-500,
+  .duration-1000 {
+    transition-duration: 0.01ms;
+  }
+  .pds-progress[data-loading] [data-slot="progress-indicator"] {
+    animation: none !important;
+    transform: scaleX(var(--pds-progress-segment)) !important;
+  }
+  .pds-avatar[data-slot="avatar"][data-state="loading"]::after {
+    animation: none !important;
+  }
 }
 

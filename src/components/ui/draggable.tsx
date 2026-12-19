@@ -2,7 +2,7 @@ import * as React from 'react';
 import { Slot, Slottable } from '@radix-ui/react-slot';
 import { cva } from 'class-variance-authority';
 
-import { cn } from '../../lib/utils';
+import { cn, tokenPx } from '../../lib/utils';
 import { Button } from './button';
 import './draggable.css';
 
@@ -71,17 +71,6 @@ function zoneUnder(box: Box): ZoneRecord | null {
     }
   }
   return best;
-}
-
-function tokenPx(el: Element, name: string) {
-  const raw = getComputedStyle(el).getPropertyValue(name).trim();
-  const value = Number.parseFloat(raw);
-  if (!Number.isFinite(value)) return 0;
-  if (raw.endsWith('rem')) {
-    const root = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
-    return Number.isFinite(root) ? value * root : value * 16;
-  }
-  return value;
 }
 
 function directionOf(x: number, y: number): DraggableDirection {
