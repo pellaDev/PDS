@@ -1,3 +1,32 @@
 [data-slot='accordion-item']:last-child > [data-slot='pds-accordion-separator'] {
   display: none;
 }
+
+[data-open-direction='up'] [data-slot='accordion-item'] {
+  display: flex;
+  flex-direction: column;
+}
+[data-open-direction='up'] [data-slot='accordion-content'] {
+  order: 1;
+}
+[data-open-direction='up'] [data-slot='accordion-header'] {
+  order: 2;
+}
+[data-open-direction='up'] [data-slot='pds-accordion-separator'] {
+  order: 3;
+}
+[data-open-direction='up'] [data-slot='accordion-content'] > div {
+  padding-block: var(--dim-m) var(--dim-zero);
+}
+
+[data-slot='accordion-title'] {
+  min-width: 0;
+  flex: 1 1 0%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-slot='accordion-header'],
+[data-slot='accordion-item'] {
+  min-width: 0;
+}

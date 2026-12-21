@@ -1,3 +1,14 @@
+/* ---- The search row IS a Field ----
+ * command.tsx composes the Field cva the way the Menu trigger does (menu.tsx, sidebar.tsx, tabs.tsx): box height
+ * (--field-h), radius, type, the fill / outline tone and the field's own hover / focus / disabled / error states
+ * all arrive from field.css — this row owns no border, radius, height or background of its own, so every border
+ * on it is the field's tokenised 1.6px band painted by the tone rule.
+ * Two-class host selector (see button.css) so the row layout outranks the tone rule that sets display:block.
+ * The glyph sits at the start edge because that row has no label to float (intentional: the field's trailing
+ * slot is reserved for status icons, so the search glyph keeps the reading order instead).
+ * The mobile form is the layer's, not a prop: the --pds-touch-min floor is already declared on the .pds-field base
+ * in field.css, so this rule names no height at all (the same reason SidebarInput must not) and the row grows to
+ * 44px past the breakpoint by itself. No size="mobile", no second size scale, no breakpoint in this file. */
 .pds-field.pds-command__row {
   display: flex;
   align-items: center;

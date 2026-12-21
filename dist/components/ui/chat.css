@@ -241,6 +241,10 @@
 
 .pds-chat-process-content {
   min-width: 0;
+
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-lh);
+  color: var(--color-gray);
 }
 
 .pds-chat-process-children {
@@ -326,6 +330,10 @@
     flex-wrap: wrap;
     justify-content: center;
   }
+
+  [data-slot='chat-footer-item-legend'] {
+    display: none;
+  }
 }
 
 [data-slot='device-content'] .pds-chat-footer {
@@ -333,4 +341,8 @@
   margin-inline: calc(2 * var(--dim-s));
   flex-wrap: wrap;
   justify-content: center;
+}
+
+[data-slot='device-content'] [data-slot='chat-footer-item-legend'] {
+  display: none;
 }

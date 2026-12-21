@@ -96,6 +96,8 @@
 }
 .pds-checkbox--glyph .pds-checkbox__icon {
   display: flex;
+  width: var(--dim-llll);
+  height: var(--dim-llll);
 }
 .pds-checkbox--glyph .pds-checkbox__glyph {
   display: inline-flex;

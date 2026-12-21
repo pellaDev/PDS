@@ -96,7 +96,8 @@
   padding: 0;
 }
 
-.pds-field--fill :is(.pds-field__input:focus, .pds-field__input:not(:placeholder-shown)) {
+.pds-field--fill :is(.pds-field__input:focus, .pds-field__input:not(:placeholder-shown)),
+.pds-field--fill[data-placeholder] .pds-field__input {
   padding-block-start: var(--pds-field-text-offset);
 }
 
@@ -263,6 +264,8 @@ textarea.pds-field::placeholder {
 .pds-field__hint {
   display: block;
   margin-block-start: var(--dim-sss);
+
+  padding-inline: var(--dim-s);
   font-family: var(--font-sans);
   font-weight: var(--font-weight-base);
   font-size: var(--type-caption-size);

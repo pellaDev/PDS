@@ -123,6 +123,7 @@ function ChatInputAction({
 const ChatInputField = React.forwardRef(
   ({ actions, tone, autoGrow = true, value, defaultValue, rows, onInput, className, ...props }, ref) => {
     const { fieldStyle } = usePdsConfig();
+    const effectiveTone = tone ?? fieldStyle;
     const innerRef = React.useRef(null);
     const setRef = (node) => {
       innerRef.current = node;
@@ -138,7 +139,7 @@ const ChatInputField = React.forwardRef(
         "data-slot": "chat-input-field",
         className: cn(
           "pds-field",
-          tone === "outline" ? "pds-field--outline" : "pds-field--fill",
+          effectiveTone === "outline" ? "pds-field--outline" : "pds-field--fill",
           "pds-chat-input-field",
           className
         ),
@@ -173,11 +174,13 @@ function ChatInput({
   children,
   ...props
 }) {
+  const { fieldStyle } = usePdsConfig();
   return /* @__PURE__ */ jsxs(
     "div",
     {
       "data-slot": "chat-input",
       "data-topbar": topbar ? "" : void 0,
+      "data-field-style": fieldStyle,
       className: cn("pds-chat-input", className),
       ...props,
       children: [

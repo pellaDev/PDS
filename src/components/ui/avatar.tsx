@@ -1,15 +1,63 @@
 'use client';
 
 import * as React from 'react';
-import * as AvatarPrimitive from '@radix-ui/react-avatar';
 import { cva, type VariantProps } from 'class-variance-authority';
 
-import { cn } from '../../lib/utils';
+import { cn, tokenPx } from '../../lib/utils';
 import './avatar.css';
 
 const AvatarStackShapeContext = React.createContext<'circle' | 'roundedSquare' | undefined>(
   undefined,
 );
+
+type AvatarImageLoadingStatus = 'idle' | 'loading' | 'loaded' | 'error';
+
+interface AvatarImageContextValue {
+  imageLoadingStatus: AvatarImageLoadingStatus;
+  setImageLoadingStatus: (status: AvatarImageLoadingStatus) => void;
+}
+const AvatarImageContext = React.createContext<AvatarImageContextValue | null>(null);
+
+function useImageLoadingStatus(
+  src: string | undefined,
+  options: {
+    loadingStatus: AvatarImageLoadingStatus;
+    setLoadingStatus: (status: AvatarImageLoadingStatus) => void;
+    referrerPolicy?: React.ImgHTMLAttributes<HTMLImageElement>['referrerPolicy'];
+    crossOrigin?: React.ImgHTMLAttributes<HTMLImageElement>['crossOrigin'];
+  },
+): AvatarImageLoadingStatus {
+  const { loadingStatus, setLoadingStatus, referrerPolicy, crossOrigin } = options;
+  React.useLayoutEffect(() => {
+    if (!src) {
+      setLoadingStatus('error');
+      return;
+    }
+    const image = new window.Image();
+    const handleLoad = (event: Event) => {
+      setLoadingStatus(getImageLoadingStatus(event.currentTarget as HTMLImageElement));
+    };
+    const handleError = () => setLoadingStatus('error');
+    image.addEventListener('load', handleLoad);
+    image.addEventListener('error', handleError);
+    if (referrerPolicy) {
+      image.referrerPolicy = referrerPolicy;
+    }
+    image.crossOrigin = crossOrigin ?? null;
+    image.src = src;
+    setLoadingStatus(getImageLoadingStatus(image));
+    return () => {
+      image.removeEventListener('load', handleLoad);
+      image.removeEventListener('error', handleError);
+      setLoadingStatus('idle');
+    };
+  }, [src, crossOrigin, referrerPolicy, setLoadingStatus]);
+  return loadingStatus;
+}
+
+function getImageLoadingStatus(image: HTMLImageElement): AvatarImageLoadingStatus {
+  return image.complete ? (image.naturalWidth > 0 ? 'loaded' : 'error') : 'loading';
+}
 
 const avatarVariants = cva('pds-avatar relative flex shrink-0 overflow-hidden bg-surface-canvas', {
   variants: {
@@ -41,54 +89,95 @@ const avatarVariants = cva('pds-avatar relative flex shrink-0 overflow-hidden bg
 });
 
 const Avatar = React.forwardRef<
-  React.ElementRef<typeof AvatarPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Root> & VariantProps<typeof avatarVariants>
+  HTMLSpanElement,
+  React.ComponentPropsWithoutRef<'span'> & VariantProps<typeof avatarVariants>
 >(({ className, size, shape, interactive, state, ...props }, ref) => {
   const stackShape = React.useContext(AvatarStackShapeContext);
   const resolvedShape = shape ?? stackShape;
+
+  const [imageLoadingStatus, setImageLoadingStatus] =
+    React.useState<AvatarImageLoadingStatus>('idle');
   return (
-    <AvatarPrimitive.Root
-      ref={ref}
-      data-slot="avatar"
-      data-size={size}
-      data-shape={resolvedShape}
-      data-interactive={interactive === 'interactive' ? true : undefined}
-      data-state={state}
-      {...(interactive === 'interactive' ? { role: 'button', tabIndex: 0 } : {})}
-      className={cn(avatarVariants({ size, shape: resolvedShape, interactive, state, className }))}
-      {...props}
-    />
+    <AvatarImageContext.Provider value={{ imageLoadingStatus, setImageLoadingStatus }}>
+      <span
+        ref={ref}
+        data-slot="avatar"
+        data-size={size}
+        data-shape={resolvedShape}
+        data-interactive={interactive === 'interactive' ? true : undefined}
+        data-state={state}
+        {...(interactive === 'interactive' ? { role: 'button', tabIndex: 0 } : {})}
+        className={cn(
+          avatarVariants({ size, shape: resolvedShape, interactive, state, className }),
+        )}
+        {...props}
+      />
+    </AvatarImageContext.Provider>
   );
 });
-Avatar.displayName = AvatarPrimitive.Root.displayName;
+Avatar.displayName = 'Avatar';
 
 const AvatarImage = React.forwardRef<
-  React.ElementRef<typeof AvatarPrimitive.Image>,
-  React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image>
->(({ className, ...props }, ref) => (
-  <AvatarPrimitive.Image
-    ref={ref}
-    data-slot="avatar-image"
-    className={cn('aspect-square h-full w-full [border-radius:inherit]', className)}
-    {...props}
-  />
-));
-AvatarImage.displayName = AvatarPrimitive.Image.displayName;
+  HTMLImageElement,
+  React.ComponentPropsWithoutRef<'img'> & {
+    src: string;
+    onLoadingStatusChange?: (status: AvatarImageLoadingStatus) => void;
+  }
+>(({ className, src, onLoadingStatusChange, ...props }, ref) => {
+  const context = React.useContext(AvatarImageContext);
+  const imageLoadingStatus = useImageLoadingStatus(src, {
+    referrerPolicy: props.referrerPolicy,
+    crossOrigin: props.crossOrigin,
+    loadingStatus: context?.imageLoadingStatus ?? 'idle',
+    setLoadingStatus: context?.setImageLoadingStatus ?? (() => {}),
+  });
+
+  const loadingStatusRef = React.useRef(imageLoadingStatus);
+  React.useLayoutEffect(() => {
+    const previousLoadingStatus = loadingStatusRef.current;
+    loadingStatusRef.current = imageLoadingStatus;
+    if (imageLoadingStatus !== previousLoadingStatus) {
+      onLoadingStatusChange?.(imageLoadingStatus);
+    }
+  }, [imageLoadingStatus, onLoadingStatusChange]);
+  return imageLoadingStatus === 'loaded' ? (
+    <img
+      ref={ref}
+      data-slot="avatar-image"
+      className={cn('aspect-square h-full w-full [border-radius:inherit]', className)}
+      {...props}
+      src={src}
+    />
+  ) : null;
+});
+AvatarImage.displayName = 'AvatarImage';
 
 const AvatarFallback = React.forwardRef<
-  React.ElementRef<typeof AvatarPrimitive.Fallback>,
-  React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Fallback>
->(({ className, ...props }, ref) => (
-  <AvatarPrimitive.Fallback
-    ref={ref}
-    className={cn(
-      'flex h-full w-full items-center justify-center [border-radius:inherit]',
-      className,
-    )}
-    {...props}
-  />
-));
-AvatarFallback.displayName = AvatarPrimitive.Fallback.displayName;
+  HTMLSpanElement,
+  React.ComponentPropsWithoutRef<'span'> & {
+    delayMs?: number;
+  }
+>(({ className, delayMs, ...props }, ref) => {
+  const context = React.useContext(AvatarImageContext);
+  const [canRender, setCanRender] = React.useState(delayMs === undefined);
+  React.useEffect(() => {
+    if (delayMs !== undefined) {
+      const timerId = window.setTimeout(() => setCanRender(true), delayMs);
+      return () => window.clearTimeout(timerId);
+    }
+  }, [delayMs]);
+  return canRender && (context?.imageLoadingStatus ?? 'idle') !== 'loaded' ? (
+    <span
+      ref={ref}
+      className={cn(
+        'flex h-full w-full items-center justify-center [border-radius:inherit]',
+        className,
+      )}
+      {...props}
+    />
+  ) : null;
+});
+AvatarFallback.displayName = 'AvatarFallback';
 
 const AvatarStack = React.forwardRef<
   HTMLDivElement,
@@ -97,18 +186,55 @@ const AvatarStack = React.forwardRef<
 
     count?: number;
   }
->(({ className, shape = 'circle', count, children, ...props }, ref) => (
-  <div ref={ref} data-slot="avatar-stack" className={cn('pds-avatar-stack', className)} {...props}>
-    <AvatarStackShapeContext.Provider value={shape}>
-      {children}
-      {count ? (
-        <Avatar shape={shape} aria-label={`+${count} more`}>
-          <AvatarFallback>{`+${count}`}</AvatarFallback>
-        </Avatar>
-      ) : null}
-    </AvatarStackShapeContext.Provider>
-  </div>
-));
+>(({ className, shape = 'circle', count, children, ...props }, ref) => {
+  const members = React.Children.toArray(children);
+  const innerRef = React.useRef<HTMLDivElement | null>(null);
+  const setRef = (node: HTMLDivElement | null) => {
+    innerRef.current = node;
+    if (typeof ref === 'function') ref(node);
+    else if (ref) ref.current = node;
+  };
+  const [visible, setVisible] = React.useState<number | null>(null);
+  React.useEffect(() => {
+    const node = innerRef.current;
+    if (!node || members.length === 0) return;
+    const measure = () => {
+      const overlap = tokenPx(node, '--pds-avatar-group-overlap');
+      const first = node.querySelector<HTMLElement>(':scope > *');
+      const size = first?.getBoundingClientRect().width ?? 0;
+      if (size <= 0) return;
+      const step = size - overlap;
+      if (step <= 0) return;
+      const width = node.getBoundingClientRect().width;
+      const allFit = size + (members.length - 1) * step <= width;
+      const fits = allFit ? members.length : Math.max(1, Math.floor((width - size) / step));
+      setVisible((prev) => (prev === fits ? prev : fits));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [members.length]);
+  const shown = visible === null ? members : members.slice(0, visible);
+  const overflow = members.length - shown.length + (count ?? 0);
+  return (
+    <div
+      ref={setRef}
+      data-slot="avatar-stack"
+      className={cn('pds-avatar-stack', className)}
+      {...props}
+    >
+      <AvatarStackShapeContext.Provider value={shape}>
+        {shown}
+        {overflow > 0 ? (
+          <Avatar shape={shape} aria-label={`+${overflow} more`}>
+            <AvatarFallback>{`+${overflow}`}</AvatarFallback>
+          </Avatar>
+        ) : null}
+      </AvatarStackShapeContext.Provider>
+    </div>
+  );
+});
 AvatarStack.displayName = 'AvatarStack';
 
 export { Avatar, AvatarImage, AvatarFallback, AvatarStack };

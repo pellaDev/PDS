@@ -1,29 +1,52 @@
 "use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import * as React from "react";
-import * as SheetPrimitive from "@radix-ui/react-dialog";
 import { cva } from "class-variance-authority";
 import { X } from "lucide-react";
 import { cn } from "../../lib/utils";
 import { useDevicePortal } from "../../hooks/use-mobile";
 import { useSwipeDismiss } from "../../hooks/use-swipe-dismiss";
+import {
+  ModalProvider,
+  ModalTrigger,
+  ModalPortal,
+  ModalOverlay,
+  ModalContent,
+  ModalClose,
+  ModalTitle,
+  ModalDescription
+} from "../../lib/modal";
 import "./scrollbar.css";
-const Sheet = SheetPrimitive.Root;
-const SheetTrigger = SheetPrimitive.Trigger;
-const SheetClose = SheetPrimitive.Close;
-const SheetPortal = SheetPrimitive.Portal;
-const SheetOverlay = React.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx(
-  SheetPrimitive.Overlay,
-  {
-    className: cn(
-      "fixed inset-0 z-50 bg-scrim  data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
-      className
-    ),
-    ...props,
-    ref
-  }
-));
-SheetOverlay.displayName = SheetPrimitive.Overlay.displayName;
+function Sheet({
+  open,
+  defaultOpen,
+  onOpenChange,
+  children
+}) {
+  return /* @__PURE__ */ jsx(ModalProvider, { role: "dialog", open, defaultOpen, onOpenChange, children });
+}
+function SheetPortal({
+  container,
+  children
+}) {
+  return /* @__PURE__ */ jsx(ModalPortal, { container, children });
+}
+const SheetTrigger = ModalTrigger;
+const SheetClose = ModalClose;
+const SheetOverlay = React.forwardRef(
+  ({ className, ...props }, ref) => /* @__PURE__ */ jsx(
+    ModalOverlay,
+    {
+      className: cn(
+        "fixed inset-0 z-50 bg-scrim  data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+        className
+      ),
+      ...props,
+      ref
+    }
+  )
+);
+SheetOverlay.displayName = "SheetOverlay";
 const sheetVariants = cva(
   "fixed z-50 flex flex-col gap-4 bg-background p-6 shadow-lg [border-color:var(--pds-container-border-color)] transition ease-in-out data-[state=closed]:duration-300 data-[state=open]:duration-500 data-[state=open]:animate-in data-[state=closed]:animate-out overflow-y-auto overflow-x-hidden pds-scrollbar",
   {
@@ -61,46 +84,48 @@ const sheetVariants = cva(
     ]
   }
 );
-const SheetContent = React.forwardRef(({ side = "right", size, inset, coverage, style, className, children, ...props }, ref) => {
-  const closeRef = React.useRef(null);
-  const onPanelPointerDown = useSwipeDismiss({
-    side: side ?? "right",
-    onDismiss: () => closeRef.current?.click()
-  });
-  return /* @__PURE__ */ jsxs(SheetPortal, { container: useDevicePortal(), children: [
-    /* @__PURE__ */ jsx(SheetOverlay, {}),
-    /* @__PURE__ */ jsxs(
-      SheetPrimitive.Content,
-      {
-        ref,
-        "data-size": size,
-        className: cn(sheetVariants({ side, size, inset: inset === true }), className),
-        style: coverage == null ? style : {
-          ...style,
-          "--sheet-width": `${coverage}%`,
-          "--sheet-panel-cap": "none"
-        },
-        onPointerDown: onPanelPointerDown,
-        ...props,
-        children: [
-          /* @__PURE__ */ jsxs(
-            SheetPrimitive.Close,
-            {
-              ref: closeRef,
-              className: "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary",
-              children: [
-                /* @__PURE__ */ jsx(X, { className: "size-[var(--dim-mmmm)]" }),
-                /* @__PURE__ */ jsx("span", { className: "sr-only", children: "Close" })
-              ]
-            }
-          ),
-          children
-        ]
-      }
-    )
-  ] });
-});
-SheetContent.displayName = SheetPrimitive.Content.displayName;
+const SheetContent = React.forwardRef(
+  ({ side = "right", size, inset, coverage, style, className, children, ...props }, ref) => {
+    const closeRef = React.useRef(null);
+    const onPanelPointerDown = useSwipeDismiss({
+      side: side ?? "right",
+      onDismiss: () => closeRef.current?.click()
+    });
+    return /* @__PURE__ */ jsxs(ModalPortal, { container: useDevicePortal(), children: [
+      /* @__PURE__ */ jsx(SheetOverlay, {}),
+      /* @__PURE__ */ jsxs(
+        ModalContent,
+        {
+          ref,
+          "data-size": size,
+          className: cn(sheetVariants({ side, size, inset: inset === true }), className),
+          style: coverage == null ? style : {
+            ...style,
+            "--sheet-width": coverage + "%",
+            "--sheet-panel-cap": "none"
+          },
+          onPointerDown: onPanelPointerDown,
+          ...props,
+          children: [
+            /* @__PURE__ */ jsxs(
+              ModalClose,
+              {
+                ref: closeRef,
+                className: "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary",
+                children: [
+                  /* @__PURE__ */ jsx(X, { className: "size-[var(--dim-mmmm)]" }),
+                  /* @__PURE__ */ jsx("span", { className: "sr-only", children: "Close" })
+                ]
+              }
+            ),
+            children
+          ]
+        }
+      )
+    ] });
+  }
+);
+SheetContent.displayName = "SheetContent";
 const SheetHeader = ({ className, ...props }) => /* @__PURE__ */ jsx("div", { className: cn("flex flex-col space-y-2 text-center sm:text-left", className), ...props });
 SheetHeader.displayName = "SheetHeader";
 const SheetFooter = ({ className, ...props }) => /* @__PURE__ */ jsx(
@@ -111,24 +136,26 @@ const SheetFooter = ({ className, ...props }) => /* @__PURE__ */ jsx(
   }
 );
 SheetFooter.displayName = "SheetFooter";
-const SheetTitle = React.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx(
-  SheetPrimitive.Title,
-  {
-    ref,
-    className: cn("text-lg font-semibold text-foreground", className),
-    ...props
-  }
-));
-SheetTitle.displayName = SheetPrimitive.Title.displayName;
+const SheetTitle = React.forwardRef(
+  ({ className, ...props }, ref) => /* @__PURE__ */ jsx(
+    ModalTitle,
+    {
+      ref,
+      className: cn("text-lg font-semibold text-foreground", className),
+      ...props
+    }
+  )
+);
+SheetTitle.displayName = "SheetTitle";
 const SheetDescription = React.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx(
-  SheetPrimitive.Description,
+  ModalDescription,
   {
     ref,
     className: cn("text-sm text-muted-foreground", className),
     ...props
   }
 ));
-SheetDescription.displayName = SheetPrimitive.Description.displayName;
+SheetDescription.displayName = "SheetDescription";
 export {
   Sheet,
   SheetClose,

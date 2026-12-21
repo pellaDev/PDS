@@ -1,4 +1,18 @@
 import * as React from 'react';
-import * as SliderPrimitive from '@radix-ui/react-slider';
-declare const Slider: React.ForwardRefExoticComponent<Omit<SliderPrimitive.SliderProps & React.RefAttributes<HTMLSpanElement>, "ref"> & React.RefAttributes<HTMLSpanElement>>;
+interface SliderProps extends Omit<React.ComponentPropsWithoutRef<'span'>, 'defaultValue'> {
+    name?: string;
+    min?: number;
+    max?: number;
+    step?: number;
+    orientation?: 'horizontal' | 'vertical';
+    disabled?: boolean;
+    minStepsBetweenThumbs?: number;
+    defaultValue?: number | number[];
+    value?: number | number[];
+    onValueChange?: (value: number[]) => void;
+    onValueCommit?: (value: number[]) => void;
+    inverted?: boolean;
+    form?: string;
+}
+declare const Slider: React.ForwardRefExoticComponent<SliderProps & React.RefAttributes<HTMLSpanElement>>;
 export { Slider };

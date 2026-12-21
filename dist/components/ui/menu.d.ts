@@ -2,71 +2,75 @@ import * as React from 'react';
 import './menu.css';
 import './scrollbar.css';
 export type MenuMode = 'dropdown' | 'context';
-type PassProps = Record<string, unknown>;
-declare function MenuRoot({ mode, children, ...rest }: {
+declare function MenuRoot({ mode, open, defaultOpen, onOpenChange, children, ...rest }: {
     mode?: MenuMode;
+    open?: boolean;
+    defaultOpen?: boolean;
+    onOpenChange?: (open: boolean) => void;
     children?: React.ReactNode;
-} & PassProps): React.JSX.Element;
+} & Record<string, unknown>): React.JSX.Element;
 declare function MenuTrigger({ className, asChild, children, ...rest }: {
     className?: string;
     asChild?: boolean;
     children?: React.ReactNode;
-} & PassProps): React.JSX.Element;
+} & Record<string, unknown>): React.JSX.Element;
 declare function MenuContent({ className, sideOffset, align, children, ...rest }: {
     className?: string;
     sideOffset?: number;
     align?: 'start' | 'center' | 'end';
     children?: React.ReactNode;
-} & PassProps): React.JSX.Element;
+} & Record<string, unknown>): React.JSX.Element | null;
 export type MenuItemFormat = 'label' | 'avatar-label-tags';
-declare function MenuItem({ className, inset, format, children, ...rest }: {
+declare function MenuItem({ className, inset, format, disabled, onSelect, children, ...rest }: {
     className?: string;
     inset?: boolean;
     format?: MenuItemFormat;
+    disabled?: boolean;
+    onSelect?: () => void;
     children?: React.ReactNode;
-} & PassProps): React.JSX.Element;
-type InteractiveProps = {
+} & Record<string, unknown>): React.JSX.Element;
+declare function MenuCheckboxItem({ className, checked, onCheckedChange, disabled, children, ...rest }: {
+    className?: string;
     checked?: boolean | 'indeterminate';
     onCheckedChange?: (checked: boolean) => void;
-};
-declare function MenuCheckboxItem({ className, children, ...rest }: {
-    className?: string;
+    disabled?: boolean;
     children?: React.ReactNode;
-} & InteractiveProps & PassProps): React.JSX.Element;
-type RadioGroupProps = {
+} & Record<string, unknown>): React.JSX.Element;
+declare function MenuRadioGroup({ value, onValueChange, children, ...rest }: {
     value?: string;
     onValueChange?: (value: string) => void;
-};
-declare function MenuRadioGroup(props: RadioGroupProps & PassProps): React.JSX.Element;
+    children?: React.ReactNode;
+} & Record<string, unknown>): React.JSX.Element;
 type RadioItemProps = {
     value?: string;
 };
-declare function MenuRadioItem({ className, children, ...rest }: {
+declare function MenuRadioItem({ className, value, disabled, children, ...rest }: {
     className?: string;
+    value?: string;
+    disabled?: boolean;
     children?: React.ReactNode;
-} & RadioItemProps & PassProps): React.JSX.Element;
+} & RadioItemProps & Record<string, unknown>): React.JSX.Element;
 declare function MenuLabel({ className, inset, children, ...rest }: {
     className?: string;
     inset?: boolean;
     children?: React.ReactNode;
-} & PassProps): React.JSX.Element;
+} & Record<string, unknown>): React.JSX.Element;
 declare function MenuSeparator({ className, ...rest }: {
     className?: string;
-} & PassProps): React.JSX.Element;
-declare function MenuShortcut({ className, children, ...rest }: {
-    className?: string;
+} & Record<string, unknown>): React.JSX.Element;
+declare function MenuShortcut({ className, ...rest }: React.HTMLAttributes<HTMLSpanElement>): React.JSX.Element;
+declare function MenuSub({ children }: {
     children?: React.ReactNode;
-} & PassProps): React.JSX.Element;
-declare function MenuSub(props: PassProps): React.JSX.Element;
+}): React.JSX.Element;
 declare function MenuSubTrigger({ className, inset, children, ...rest }: {
     className?: string;
     inset?: boolean;
     children?: React.ReactNode;
-} & PassProps): React.JSX.Element;
+} & Record<string, unknown>): React.JSX.Element;
 declare function MenuSubContent({ className, children, ...rest }: {
     className?: string;
     children?: React.ReactNode;
-} & PassProps): React.JSX.Element;
+} & Record<string, unknown>): React.JSX.Element | null;
 export declare const Menu: typeof MenuRoot & {
     Trigger: typeof MenuTrigger;
     Content: typeof MenuContent;

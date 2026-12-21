@@ -232,7 +232,7 @@ __DS_CORE_TOKENS__
 
   --state-kbd-on-tooltip: color-mix(in oklab, var(--color-background) 10%, transparent);
 
-  --state-scrollbar-thumb: color-mix(in srgb, var(--pds-brand-light) 68%, var(--color-black-pure));
+  --state-scrollbar-thumb: color-mix(in srgb, hsl(var(--pds-brand-dark)) 68%, var(--color-black-pure));
 
   --opaque-button-border-intensity: 9;
 
@@ -495,6 +495,8 @@ __DS_CORE_TOKENS__
     --duration-slow: 0.01ms;
     --duration-sheet-closed: 0.01ms;
     --duration-sheet-open: 0.01ms;
+    --duration-drawer-open: 0.01ms;
+    --duration-drawer-close: 0.01ms;
   }
   .duration-100,
   .duration-200,

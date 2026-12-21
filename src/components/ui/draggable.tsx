@@ -1,7 +1,7 @@
 import * as React from 'react';
-import { Slot, Slottable } from '@radix-ui/react-slot';
 import { cva } from 'class-variance-authority';
 
+import { Slot, Slottable } from '../../lib/slot';
 import { cn, tokenPx } from '../../lib/utils';
 import { Button } from './button';
 import './draggable.css';

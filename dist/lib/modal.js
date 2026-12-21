@@ -1,0 +1,250 @@
+"use client";
+import { jsx } from "react/jsx-runtime";
+import * as React from "react";
+import { createPortal } from "react-dom";
+import { Slot } from "./slot";
+function useControllableState(props) {
+  const { prop, defaultProp, onChange } = props;
+  const [uncontrolledProp, setUncontrolledProp] = React.useState(defaultProp);
+  const prevValueRef = React.useRef(uncontrolledProp);
+  const onChangeRef = React.useRef(onChange);
+  React.useEffect(() => {
+    onChangeRef.current = onChange;
+  }, [onChange]);
+  React.useEffect(() => {
+    if (prevValueRef.current !== uncontrolledProp) {
+      onChangeRef.current?.(uncontrolledProp);
+      prevValueRef.current = uncontrolledProp;
+    }
+  }, [uncontrolledProp]);
+  const isControlled = prop !== void 0;
+  const value = isControlled ? prop : uncontrolledProp;
+  const setValue = React.useCallback(
+    (nextValue) => {
+      if (isControlled) {
+        const next = typeof nextValue === "function" ? nextValue(prop) : nextValue;
+        if (next !== prop) onChangeRef.current?.(next);
+      } else {
+        setUncontrolledProp(nextValue);
+      }
+    },
+    [isControlled, prop, setUncontrolledProp]
+  );
+  return [value, setValue];
+}
+function composeRefs(...refs) {
+  return (node) => {
+    for (const ref of refs) {
+      if (typeof ref === "function") ref(node);
+      else if (ref) ref.current = node;
+    }
+  };
+}
+function composeClick(primary, secondary) {
+  return (event) => {
+    if (primary && !event.defaultPrevented) primary(event);
+    if (secondary && !event.defaultPrevented) secondary();
+  };
+}
+const ModalContext = React.createContext(null);
+function useModalContext() {
+  const ctx = React.useContext(ModalContext);
+  if (!ctx) throw new Error("useModalContext must be used within a ModalProvider");
+  return ctx;
+}
+function ModalProvider({
+  open,
+  defaultOpen,
+  onOpenChange,
+  role = "dialog",
+  children
+}) {
+  const [isOpen, setIsOpen] = useControllableState({
+    prop: open,
+    defaultProp: defaultOpen ?? false,
+    onChange: onOpenChange
+  });
+  const triggerRef = React.useRef(null);
+  const contentId = React.useId();
+  const titleId = React.useId();
+  const descriptionId = React.useId();
+  const openModal = React.useCallback(() => setIsOpen(true), [setIsOpen]);
+  const closeModal = React.useCallback(() => setIsOpen(false), [setIsOpen]);
+  const value = React.useMemo(
+    () => ({
+      isOpen,
+      open: openModal,
+      close: closeModal,
+      triggerRef,
+      contentId,
+      titleId,
+      descriptionId,
+      role
+    }),
+    [isOpen, openModal, closeModal, contentId, titleId, descriptionId, role]
+  );
+  return /* @__PURE__ */ jsx(ModalContext.Provider, { value, children });
+}
+const MODAL_CLOSE_ANIM_MS = 350;
+function useModalPresence(isOpen) {
+  const [state, setState] = React.useState(isOpen ? "open" : "absent");
+  React.useEffect(() => {
+    if (isOpen) {
+      setState("open");
+      return;
+    }
+    setState((prev) => prev === "open" ? "closed" : prev);
+  }, [isOpen]);
+  React.useEffect(() => {
+    if (state !== "closed") return;
+    const timer = setTimeout(() => setState("absent"), MODAL_CLOSE_ANIM_MS);
+    return () => clearTimeout(timer);
+  }, [state]);
+  return state;
+}
+const ModalTrigger = React.forwardRef((props, forwardedRef) => {
+  const { asChild, children, onClick, ...triggerProps } = props;
+  const { isOpen, open, close, triggerRef, contentId } = useModalContext();
+  const toggle = () => {
+    if (isOpen) close();
+    else open();
+  };
+  const handleClick = composeClick(onClick, toggle);
+  const composedRef = composeRefs(forwardedRef, triggerRef);
+  const ariaProps = {
+    "aria-haspopup": "dialog",
+    "aria-expanded": isOpen,
+    "aria-controls": isOpen ? contentId : void 0,
+    "data-state": isOpen ? "open" : "closed"
+  };
+  if (asChild) {
+    return /* @__PURE__ */ jsx(Slot, { asChild: true, ...triggerProps, ...ariaProps, ref: composedRef, onClick: handleClick, children });
+  }
+  return /* @__PURE__ */ jsx("button", { type: "button", ...triggerProps, ...ariaProps, ref: composedRef, onClick: handleClick, children });
+});
+ModalTrigger.displayName = "ModalTrigger";
+const ModalClose = React.forwardRef((props, forwardedRef) => {
+  const { asChild, children, onClick, ...closeProps } = props;
+  const { close } = useModalContext();
+  const handleClick = composeClick(onClick, close);
+  if (asChild) {
+    return /* @__PURE__ */ jsx(Slot, { asChild: true, ...closeProps, ref: forwardedRef, onClick: handleClick, children });
+  }
+  return /* @__PURE__ */ jsx("button", { type: "button", ...closeProps, ref: forwardedRef, onClick: handleClick, children });
+});
+ModalClose.displayName = "ModalClose";
+function ModalPortal({
+  container,
+  children
+}) {
+  const target = container ?? (typeof document !== "undefined" ? document.body : null);
+  if (!target) return null;
+  return createPortal(children, target);
+}
+const ModalOverlay = React.forwardRef(
+  (props, forwardedRef) => {
+    const { isOpen, close } = useModalContext();
+    const state = useModalPresence(isOpen);
+    if (state === "absent") return null;
+    return /* @__PURE__ */ jsx("div", { "data-state": state, ...props, ref: forwardedRef, onClick: close });
+  }
+);
+ModalOverlay.displayName = "ModalOverlay";
+const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+function getFocusable(root) {
+  const nodes = Array.from(root.querySelectorAll(FOCUSABLE_SELECTOR));
+  return nodes.filter((el) => el.offsetParent !== null || el.getClientRects().length > 0);
+}
+const ModalContent = React.forwardRef((props, forwardedRef) => {
+  const { children, onKeyDown, ...rest } = props;
+  const { isOpen, close, triggerRef, contentId, titleId, descriptionId, role } = useModalContext();
+  const state = useModalPresence(isOpen);
+  const contentRef = React.useRef(null);
+  const wasOpenRef = React.useRef(false);
+  React.useEffect(() => {
+    if (!isOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [isOpen]);
+  React.useEffect(() => {
+    if (isOpen) {
+      wasOpenRef.current = true;
+      const node = contentRef.current;
+      if (node) {
+        const focusable = getFocusable(node);
+        if (focusable.length > 0) focusable[0].focus();
+      }
+      return;
+    }
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      triggerRef.current?.focus();
+    }
+  }, [isOpen, triggerRef]);
+  React.useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDownDoc = (event) => {
+      if (event.key === "Escape") close();
+    };
+    document.addEventListener("keydown", onKeyDownDoc);
+    return () => document.removeEventListener("keydown", onKeyDownDoc);
+  }, [isOpen, close]);
+  if (state === "absent") return null;
+  const handleKeyDown = (event) => {
+    onKeyDown?.(event);
+    if (event.defaultPrevented || event.key !== "Tab") return;
+    const node = contentRef.current;
+    if (!node) return;
+    const focusable = getFocusable(node);
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
+  return /* @__PURE__ */ jsx(
+    "div",
+    {
+      role,
+      "aria-modal": "true",
+      "aria-labelledby": titleId,
+      "aria-describedby": descriptionId,
+      id: contentId,
+      "data-state": state,
+      ...rest,
+      ref: composeRefs(forwardedRef, contentRef),
+      onKeyDown: handleKeyDown,
+      children
+    }
+  );
+});
+ModalContent.displayName = "ModalContent";
+const ModalTitle = React.forwardRef((props, forwardedRef) => {
+  const { titleId } = useModalContext();
+  return /* @__PURE__ */ jsx("h2", { id: titleId, ...props, ref: forwardedRef });
+});
+ModalTitle.displayName = "ModalTitle";
+const ModalDescription = React.forwardRef((props, forwardedRef) => {
+  const { descriptionId } = useModalContext();
+  return /* @__PURE__ */ jsx("p", { id: descriptionId, ...props, ref: forwardedRef });
+});
+ModalDescription.displayName = "ModalDescription";
+export {
+  ModalClose,
+  ModalContent,
+  ModalDescription,
+  ModalOverlay,
+  ModalPortal,
+  ModalProvider,
+  ModalTitle,
+  ModalTrigger,
+  useModalContext
+};

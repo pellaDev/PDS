@@ -25,7 +25,9 @@
 
 .pds-menu-content,
 .pds-menu-sub-content {
-  background-color: var(--color-popover);
+  background-color: var(
+    --color-popover
+  ); /* intentional: a listbox is a popover, not a surface; it reads its own step (AGENTS.md, section: Surface roles - base vs alternative) */
   color: var(--color-popover-foreground);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-dropDown);

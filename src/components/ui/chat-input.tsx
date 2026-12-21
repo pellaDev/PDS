@@ -178,6 +178,7 @@ const ChatInputField = React.forwardRef<
     ref,
   ) => {
     const { fieldStyle } = usePdsConfig();
+    const effectiveTone = tone ?? fieldStyle;
     const innerRef = React.useRef<HTMLTextAreaElement | null>(null);
     const setRef = (node: HTMLTextAreaElement | null) => {
       innerRef.current = node;
@@ -194,7 +195,7 @@ const ChatInputField = React.forwardRef<
         data-slot="chat-input-field"
         className={cn(
           'pds-field',
-          tone === 'outline' ? 'pds-field--outline' : 'pds-field--fill',
+          effectiveTone === 'outline' ? 'pds-field--outline' : 'pds-field--fill',
           'pds-chat-input-field',
           className,
         )}
@@ -232,10 +233,12 @@ function ChatInput({
 }: React.ComponentProps<'div'> & {
   topbar?: React.ReactNode;
 }) {
+  const { fieldStyle } = usePdsConfig();
   return (
     <div
       data-slot="chat-input"
       data-topbar={topbar ? '' : undefined}
+      data-field-style={fieldStyle}
       className={cn('pds-chat-input', className)}
       {...props}
     >

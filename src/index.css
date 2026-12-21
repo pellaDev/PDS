@@ -277,6 +277,8 @@
   --duration-slow: 200ms; /* Sidebar collapse width/left transitions (Tailwind duration-200 in sidebar.tsx). */
   --duration-sheet-closed: 300ms; /* Sheet close (Tailwind duration-300 in sheet.tsx). */
   --duration-sheet-open: 500ms; /* Sheet open (Tailwind duration-500 in sheet.tsx). */
+  --duration-drawer-open: 350ms; /* Drawer enter: slide-up from the bottom edge plus fade-in. The family's heaviest panel motion; the enter side has no linger budget to fit, only the exit does. */
+  --duration-drawer-close: 250ms; /* Drawer exit: slide-down plus fade-out. Must stay inside the modal engine's 350ms close linger (MODAL_CLOSE_ANIM_MS in lib/modal.tsx) so the panel unmounts after the motion ends, never mid-slide. */
   --duration-breath: 1200ms; /* Indeterminate loop, one way of the breath (Progress loading form). The calmest repeating cadence the system needs; the same 1200ms the ScrollArea idle-hide uses as a code literal. The only motion value added for this component. */
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1); /* Standard easing for hover/interaction fades (sidebar action-row contract). */
   --ease-linear: linear; /* Sidebar collapse motion -- the curve behind Tailwind ease-linear. */
@@ -389,7 +391,7 @@
 
   --state-kbd-on-tooltip: color-mix(in oklab, var(--color-background) 10%, transparent);
 
-  --state-scrollbar-thumb: color-mix(in srgb, var(--pds-brand-light) 68%, var(--color-black-pure));
+  --state-scrollbar-thumb: color-mix(in srgb, hsl(var(--pds-brand-dark)) 68%, var(--color-black-pure));
 
   --opaque-button-border-intensity: 9;
 
@@ -652,6 +654,8 @@
     --duration-slow: 0.01ms;
     --duration-sheet-closed: 0.01ms;
     --duration-sheet-open: 0.01ms;
+    --duration-drawer-open: 0.01ms;
+    --duration-drawer-close: 0.01ms;
   }
   .duration-100,
   .duration-200,

@@ -1,34 +1,87 @@
 import * as React from 'react';
-import * as MenubarPrimitive from '@radix-ui/react-menubar';
 import { type MenuItemFormat } from './menu';
 import './menu-list.css';
 import './menu.css';
 import './scrollbar.css';
-declare function MenubarMenu({ ...props }: React.ComponentProps<typeof MenubarPrimitive.Menu>): React.JSX.Element;
-declare function MenubarGroup({ ...props }: React.ComponentProps<typeof MenubarPrimitive.Group>): React.JSX.Element;
-declare function MenubarPortal({ ...props }: React.ComponentProps<typeof MenubarPrimitive.Portal>): React.JSX.Element;
-declare function MenubarRadioGroup({ ...props }: React.ComponentProps<typeof MenubarPrimitive.RadioGroup>): React.JSX.Element;
-declare function MenubarSub({ ...props }: React.ComponentProps<typeof MenubarPrimitive.Sub>): React.JSX.Element;
-declare const Menubar: React.ForwardRefExoticComponent<Omit<MenubarPrimitive.MenubarProps & React.RefAttributes<HTMLDivElement>, "ref"> & React.RefAttributes<HTMLDivElement>>;
-declare const MenubarTrigger: React.ForwardRefExoticComponent<Omit<MenubarPrimitive.MenubarTriggerProps & React.RefAttributes<HTMLButtonElement>, "ref"> & React.RefAttributes<HTMLButtonElement>>;
-declare const MenubarSubTrigger: React.ForwardRefExoticComponent<Omit<MenubarPrimitive.MenubarSubTriggerProps & React.RefAttributes<HTMLDivElement>, "ref"> & {
+declare function MenubarMenu({ children }: {
+    children?: React.ReactNode;
+}): React.JSX.Element;
+declare function MenubarGroup({ children }: {
+    children?: React.ReactNode;
+}): React.JSX.Element;
+declare function MenubarPortal({ children }: {
+    children?: React.ReactNode;
+}): React.JSX.Element;
+declare const Menubar: React.ForwardRefExoticComponent<Omit<{
+    className?: string;
+    children?: React.ReactNode;
+} & Record<string, unknown>, "ref"> & React.RefAttributes<HTMLDivElement>>;
+declare const MenubarTrigger: React.ForwardRefExoticComponent<Omit<{
+    className?: string;
+    children?: React.ReactNode;
+} & Record<string, unknown>, "ref"> & React.RefAttributes<HTMLButtonElement>>;
+declare const MenubarSubTrigger: React.ForwardRefExoticComponent<Omit<{
+    className?: string;
     inset?: boolean;
-} & React.RefAttributes<HTMLDivElement>>;
-declare const MenubarSubContent: React.ForwardRefExoticComponent<Omit<MenubarPrimitive.MenubarSubContentProps & React.RefAttributes<HTMLDivElement>, "ref"> & React.RefAttributes<HTMLDivElement>>;
-declare const MenubarContent: React.ForwardRefExoticComponent<Omit<MenubarPrimitive.MenubarContentProps & React.RefAttributes<HTMLDivElement>, "ref"> & React.RefAttributes<HTMLDivElement>>;
-declare const MenubarItem: React.ForwardRefExoticComponent<Omit<MenubarPrimitive.MenubarItemProps & React.RefAttributes<HTMLDivElement>, "ref"> & {
+    children?: React.ReactNode;
+} & Record<string, unknown>, "ref"> & React.RefAttributes<HTMLDivElement>>;
+declare const MenubarSubContent: React.ForwardRefExoticComponent<Omit<{
+    className?: string;
+    children?: React.ReactNode;
+} & Record<string, unknown>, "ref"> & React.RefAttributes<HTMLDivElement>>;
+declare function MenubarSub({ children }: {
+    children?: React.ReactNode;
+}): React.JSX.Element;
+declare namespace MenubarSub {
+    var displayName: string;
+}
+declare const MenubarContent: React.ForwardRefExoticComponent<Omit<{
+    className?: string;
+    align?: "start" | "center" | "end";
+    alignOffset?: number;
+    sideOffset?: number;
+    children?: React.ReactNode;
+} & Record<string, unknown>, "ref"> & React.RefAttributes<HTMLDivElement>>;
+declare const MenubarItem: React.ForwardRefExoticComponent<Omit<{
+    className?: string;
     inset?: boolean;
     format?: MenuItemFormat;
     selected?: boolean;
-} & React.RefAttributes<HTMLDivElement>>;
-declare const MenubarCheckboxItem: React.ForwardRefExoticComponent<Omit<MenubarPrimitive.MenubarCheckboxItemProps & React.RefAttributes<HTMLDivElement>, "ref"> & React.RefAttributes<HTMLDivElement>>;
-declare const MenubarRadioItem: React.ForwardRefExoticComponent<Omit<MenubarPrimitive.MenubarRadioItemProps & React.RefAttributes<HTMLDivElement>, "ref"> & React.RefAttributes<HTMLDivElement>>;
-declare const MenubarLabel: React.ForwardRefExoticComponent<Omit<MenubarPrimitive.MenubarLabelProps & React.RefAttributes<HTMLDivElement>, "ref"> & {
+    disabled?: boolean;
+    onSelect?: () => void;
+    children?: React.ReactNode;
+} & Record<string, unknown>, "ref"> & React.RefAttributes<HTMLDivElement>>;
+declare const MenubarCheckboxItem: React.ForwardRefExoticComponent<Omit<{
+    className?: string;
+    checked?: boolean | "indeterminate";
+    onCheckedChange?: (checked: boolean) => void;
+    disabled?: boolean;
+    children?: React.ReactNode;
+} & Record<string, unknown>, "ref"> & React.RefAttributes<HTMLDivElement>>;
+declare function MenubarRadioGroup({ value, onValueChange, children, }: {
+    value?: string;
+    onValueChange?: (value: string) => void;
+    children?: React.ReactNode;
+}): React.JSX.Element;
+declare namespace MenubarRadioGroup {
+    var displayName: string;
+}
+declare const MenubarRadioItem: React.ForwardRefExoticComponent<Omit<{
+    className?: string;
+    value?: string;
+    disabled?: boolean;
+    children?: React.ReactNode;
+} & Record<string, unknown>, "ref"> & React.RefAttributes<HTMLDivElement>>;
+declare const MenubarLabel: React.ForwardRefExoticComponent<Omit<{
+    className?: string;
     inset?: boolean;
-} & React.RefAttributes<HTMLDivElement>>;
-declare const MenubarSeparator: React.ForwardRefExoticComponent<Omit<MenubarPrimitive.MenubarSeparatorProps & React.RefAttributes<HTMLDivElement>, "ref"> & React.RefAttributes<HTMLDivElement>>;
-declare const MenubarShortcut: {
-    ({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>): React.JSX.Element;
-    displayname: string;
-};
+    children?: React.ReactNode;
+} & Record<string, unknown>, "ref"> & React.RefAttributes<HTMLDivElement>>;
+declare const MenubarSeparator: React.ForwardRefExoticComponent<Omit<{
+    className?: string;
+} & Record<string, unknown>, "ref"> & React.RefAttributes<HTMLDivElement>>;
+declare function MenubarShortcut({ className, ...rest }: React.HTMLAttributes<HTMLSpanElement>): React.JSX.Element;
+declare namespace MenubarShortcut {
+    var displayname: string;
+}
 export { Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarSeparator, MenubarLabel, MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarPortal, MenubarSubContent, MenubarSubTrigger, MenubarGroup, MenubarSub, MenubarShortcut, };

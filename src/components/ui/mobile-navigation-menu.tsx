@@ -1,10 +1,10 @@
 'use client';
 
 import * as React from 'react';
-import { Slot } from '@radix-ui/react-slot';
 import { cva } from 'class-variance-authority';
 import { ChevronDownIcon, MenuIcon, XIcon } from 'lucide-react';
 
+import { Slot } from '../../lib/slot';
 import { cn } from '../../lib/utils';
 import { usePdsConfig } from '../../config';
 import tokens from '../../generated/tokens';

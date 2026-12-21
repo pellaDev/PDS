@@ -1,15 +1,16 @@
 import { jsx } from "react/jsx-runtime";
 import * as React from "react";
-import * as SeparatorPrimitive from "@radix-ui/react-separator";
 import { cn } from "../../lib/utils";
 import "./separator.css";
 const Separator = React.forwardRef(({ className, orientation = "horizontal", decorative = true, fade, ...props }, ref) => /* @__PURE__ */ jsx(
-  SeparatorPrimitive.Root,
+  "div",
   {
     ref,
-    decorative,
-    orientation,
     "data-orientation": orientation,
+    ...decorative ? { role: "none" } : {
+      "aria-orientation": orientation === "vertical" ? orientation : void 0,
+      role: "separator"
+    },
     className: cn(
       "shrink-0",
       orientation === "horizontal" ? "h-[1px] w-full" : "h-full w-[1px]",
@@ -19,7 +20,7 @@ const Separator = React.forwardRef(({ className, orientation = "horizontal", dec
     ...props
   }
 ));
-Separator.displayName = SeparatorPrimitive.Root.displayName;
+Separator.displayName = "Separator";
 export {
   Separator
 };

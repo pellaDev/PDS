@@ -1,9 +1,9 @@
 "use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import * as React from "react";
-import { Slot } from "@radix-ui/react-slot";
 import { cva } from "class-variance-authority";
 import { ChevronDownIcon, PanelLeftIcon } from "lucide-react";
+import { Slot } from "../../lib/slot";
 import { useIsMobile } from "../../hooks/use-mobile";
 import { useOverflowSignal } from "../../hooks/use-overflow-signal";
 import { cn } from "../../lib/utils";

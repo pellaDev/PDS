@@ -26,3 +26,14 @@
   opacity: 0;
   pointer-events: none;
 }
+
+/* The pin is the desktop COMPLEMENT of the shared breakpoint - the mobile layer claims max-width at
+   the token value inclusive, so the pin starts one hair above it and the two never compete at the
+   boundary. intentional: the pin lives one hair above the token value; the mobile layer owns the value. */
+@media (min-width: 48.01rem) {
+  [data-slot='scroll-area'][data-rail='always'][data-overflowing='true']
+    [data-slot='scroll-area-scrollbar'] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

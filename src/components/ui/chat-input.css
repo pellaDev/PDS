@@ -43,7 +43,8 @@
 .pds-chat-input-field.pds-field {
   height: auto;
   min-height: calc(var(--field-h) * 2);
-  padding-block: var(--dim-sss);
+  padding-block-start: var(--dim-s);
+  padding-block-end: var(--dim-sss);
   padding-inline: var(--dim-s);
   border-radius: var(--radius-xl);
 }
@@ -87,6 +88,14 @@
 
 .pds-chat-input-field:has(textarea:disabled) {
   opacity: var(--opacity-disabled);
+}
+
+.pds-chat-input[data-field-style='outline'] .pds-chat-input-topbar {
+  border: var(--dim-ssss) solid var(--color-primary);
+}
+
+.pds-chat-input[data-topbar][data-field-style='outline'] .pds-chat-input-field {
+  background: var(--pds-card-bg);
 }
 
 .pds-chat-input-topbar {

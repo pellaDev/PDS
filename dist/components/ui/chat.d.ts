@@ -19,7 +19,8 @@ declare function ChatStatus({ icon, label, className, ...props }: React.Componen
     label?: React.ReactNode;
 }): React.JSX.Element;
 declare function ChatFooter({ className, children, ...props }: React.ComponentProps<'div'>): React.JSX.Element;
-declare function ChatFooterItem({ icon, className, children, ...props }: React.ComponentProps<'span'> & {
+declare function ChatFooterItem({ icon, legend, className, children, ...props }: React.ComponentProps<'span'> & {
     icon?: React.ReactNode;
+    legend?: React.ReactNode;
 }): React.JSX.Element;
 export { ChatFooter, ChatFooterItem, ChatMessage, ChatProcess, ChatStatus };

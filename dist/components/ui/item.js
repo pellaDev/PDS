@@ -1,6 +1,6 @@
 import { jsx } from "react/jsx-runtime";
-import { Slot } from "@radix-ui/react-slot";
 import { cva } from "class-variance-authority";
+import { Slot } from "../../lib/slot";
 import { cn } from "../../lib/utils";
 import { Separator } from "./separator";
 function ItemGroup({ className, ...props }) {

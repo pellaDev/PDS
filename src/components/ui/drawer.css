@@ -1,0 +1,53 @@
+.pds-drawer-overlay[data-state='open'] {
+  animation: pds-drawer-scrim-in var(--duration-drawer-open) var(--ease-in-out) forwards;
+}
+.pds-drawer-overlay[data-state='closed'] {
+  animation: pds-drawer-scrim-out var(--duration-drawer-close) var(--ease-in-out) forwards;
+}
+
+.pds-drawer-panel[data-state='open'] {
+  animation: pds-drawer-in var(--duration-drawer-open) var(--ease-in-out) forwards;
+}
+.pds-drawer-panel[data-state='closed'] {
+  animation: pds-drawer-out var(--duration-drawer-close) var(--ease-in-out) forwards;
+}
+
+@keyframes pds-drawer-in {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pds-drawer-out {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes pds-drawer-scrim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pds-drawer-scrim-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

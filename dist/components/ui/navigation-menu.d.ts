@@ -1,13 +1,55 @@
 import * as React from 'react';
-import * as NavigationMenuPrimitive from '@radix-ui/react-navigation-menu';
 import './menu-list.css';
-declare const NavigationMenu: React.ForwardRefExoticComponent<Omit<NavigationMenuPrimitive.NavigationMenuProps & React.RefAttributes<HTMLElement>, "ref"> & React.RefAttributes<HTMLElement>>;
-declare const NavigationMenuList: React.ForwardRefExoticComponent<Omit<NavigationMenuPrimitive.NavigationMenuListProps & React.RefAttributes<HTMLUListElement>, "ref"> & React.RefAttributes<HTMLUListElement>>;
-declare const NavigationMenuItem: React.ForwardRefExoticComponent<NavigationMenuPrimitive.NavigationMenuItemProps & React.RefAttributes<HTMLLIElement>>;
 declare const navigationMenuTriggerStyle: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
-declare const NavigationMenuTrigger: React.ForwardRefExoticComponent<Omit<NavigationMenuPrimitive.NavigationMenuTriggerProps & React.RefAttributes<HTMLButtonElement>, "ref"> & React.RefAttributes<HTMLButtonElement>>;
-declare const NavigationMenuContent: React.ForwardRefExoticComponent<Omit<NavigationMenuPrimitive.NavigationMenuContentProps & React.RefAttributes<HTMLDivElement>, "ref"> & React.RefAttributes<HTMLDivElement>>;
-declare const NavigationMenuLink: React.ForwardRefExoticComponent<NavigationMenuPrimitive.NavigationMenuLinkProps & React.RefAttributes<HTMLAnchorElement>>;
-declare const NavigationMenuViewport: React.ForwardRefExoticComponent<Omit<NavigationMenuPrimitive.NavigationMenuViewportProps & React.RefAttributes<HTMLDivElement>, "ref"> & React.RefAttributes<HTMLDivElement>>;
-declare const NavigationMenuIndicator: React.ForwardRefExoticComponent<Omit<NavigationMenuPrimitive.NavigationMenuIndicatorProps & React.RefAttributes<HTMLDivElement>, "ref"> & React.RefAttributes<HTMLDivElement>>;
+type NavigationMenuProps = {
+    className?: string;
+    children?: React.ReactNode;
+    viewport?: boolean;
+} & Record<string, unknown>;
+declare const NavigationMenu: React.ForwardRefExoticComponent<Omit<NavigationMenuProps, "ref"> & React.RefAttributes<HTMLElement>>;
+type NavigationMenuListProps = {
+    className?: string;
+    children?: React.ReactNode;
+} & Record<string, unknown>;
+declare const NavigationMenuList: React.ForwardRefExoticComponent<Omit<NavigationMenuListProps, "ref"> & React.RefAttributes<HTMLUListElement>>;
+type NavigationMenuItemProps = {
+    value?: string;
+    className?: string;
+    children?: React.ReactNode;
+} & Record<string, unknown>;
+declare function NavigationMenuItem({ value, className, children, ...rest }: NavigationMenuItemProps): React.JSX.Element;
+declare namespace NavigationMenuItem {
+    var displayName: string;
+}
+type NavigationMenuTriggerProps = {
+    className?: string;
+    children?: React.ReactNode;
+    disabled?: boolean;
+    onClick?: React.MouseEventHandler<HTMLButtonElement>;
+    onPointerEnter?: React.PointerEventHandler<HTMLButtonElement>;
+    onKeyDown?: React.KeyboardEventHandler<HTMLButtonElement>;
+} & Record<string, unknown>;
+declare const NavigationMenuTrigger: React.ForwardRefExoticComponent<Omit<NavigationMenuTriggerProps, "ref"> & React.RefAttributes<HTMLButtonElement>>;
+type NavigationMenuContentProps = {
+    className?: string;
+    forceMount?: boolean;
+    children?: React.ReactNode;
+} & Record<string, unknown>;
+declare const NavigationMenuContent: React.ForwardRefExoticComponent<Omit<NavigationMenuContentProps, "ref"> & React.RefAttributes<HTMLDivElement>>;
+type NavigationMenuLinkProps = {
+    className?: string;
+    children?: React.ReactNode;
+} & Record<string, unknown>;
+declare function NavigationMenuLink({ className, children, ...rest }: NavigationMenuLinkProps): React.JSX.Element;
+declare namespace NavigationMenuLink {
+    var displayName: string;
+}
+type NavigationMenuViewportProps = {
+    className?: string;
+} & Record<string, unknown>;
+declare const NavigationMenuViewport: React.ForwardRefExoticComponent<Omit<NavigationMenuViewportProps, "ref"> & React.RefAttributes<HTMLDivElement>>;
+type NavigationMenuIndicatorProps = {
+    className?: string;
+} & Record<string, unknown>;
+declare const NavigationMenuIndicator: React.ForwardRefExoticComponent<Omit<NavigationMenuIndicatorProps, "ref"> & React.RefAttributes<HTMLDivElement>>;
 export { navigationMenuTriggerStyle, NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuContent, NavigationMenuTrigger, NavigationMenuLink, NavigationMenuIndicator, NavigationMenuViewport, };

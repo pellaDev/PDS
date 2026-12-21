@@ -304,6 +304,8 @@ export const tokens = {
       "slow": "200ms",
       "sheet-closed": "300ms",
       "sheet-open": "500ms",
+      "drawer-open": "350ms",
+      "drawer-close": "250ms",
       "breath": "1200ms"
     },
     "easing": {

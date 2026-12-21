@@ -1,54 +1,93 @@
 import * as React from 'react';
-import { Drawer as DrawerPrimitive } from 'vaul';
 
 import { cn } from '../../lib/utils';
 import { useDevicePortal } from '../../hooks/use-mobile';
+import { useSwipeDismiss } from '../../hooks/use-swipe-dismiss';
+import {
+  ModalProvider,
+  ModalTrigger,
+  ModalPortal,
+  ModalOverlay,
+  ModalContent,
+  ModalClose,
+  ModalTitle,
+  ModalDescription,
+  useModalContext,
+} from '../../lib/modal';
 
-const Drawer = ({
-  shouldScaleBackground = true,
-  ...props
-}: React.ComponentProps<typeof DrawerPrimitive.Root>) => (
-  <DrawerPrimitive.Root shouldScaleBackground={shouldScaleBackground} {...props} />
-);
+import './drawer.css';
+
+function Drawer({
+  open,
+  defaultOpen,
+  onOpenChange,
+  shouldScaleBackground,
+  children,
+}: {
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  shouldScaleBackground?: boolean;
+  children?: React.ReactNode;
+}) {
+  return (
+    <ModalProvider role="dialog" open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
+      {children}
+    </ModalProvider>
+  );
+}
 Drawer.displayName = 'Drawer';
 
-const DrawerTrigger = DrawerPrimitive.Trigger;
+const DrawerTrigger = ModalTrigger;
 
-const DrawerPortal = DrawerPrimitive.Portal;
+function DrawerPortal({
+  container,
+  children,
+}: {
+  container?: Element | DocumentFragment | null;
+  children?: React.ReactNode;
+}) {
+  return <ModalPortal container={container}>{children}</ModalPortal>;
+}
 
-const DrawerClose = DrawerPrimitive.Close;
+const DrawerClose = ModalClose;
 
-const DrawerOverlay = React.forwardRef<
-  React.ElementRef<typeof DrawerPrimitive.Overlay>,
-  React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Overlay>
->(({ className, ...props }, ref) => (
-  <DrawerPrimitive.Overlay
-    ref={ref}
-    className={cn('fixed inset-0 z-50 bg-scrim', className)}
-    {...props}
-  />
-));
-DrawerOverlay.displayName = DrawerPrimitive.Overlay.displayName;
+const DrawerOverlay = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <ModalOverlay
+      ref={ref}
+      className={cn('pds-drawer-overlay fixed inset-0 z-50 bg-scrim', className)}
+      {...props}
+    />
+  ),
+);
+DrawerOverlay.displayName = 'DrawerOverlay';
 
 const DrawerContent = React.forwardRef<
-  React.ElementRef<typeof DrawerPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Content>
->(({ className, children, ...props }, ref) => (
-  <DrawerPortal container={useDevicePortal()}>
-    <DrawerOverlay />
-    <DrawerPrimitive.Content
-      ref={ref}
-      className={cn(
-        'fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto flex-col rounded-t-[10px] border [border-color:var(--pds-container-border-color)] bg-background',
-        className,
-      )}
-      {...props}
-    >
-      <div className="mx-auto mt-4 h-2 w-[100px] rounded-full bg-muted" /> {}
-      {children}
-    </DrawerPrimitive.Content>
-  </DrawerPortal>
-));
+  HTMLDivElement,
+  React.PropsWithChildren<React.HTMLAttributes<HTMLDivElement>>
+>(({ className, children, ...props }, ref) => {
+  const { close } = useModalContext();
+
+  const onPanelPointerDown = useSwipeDismiss({ side: 'bottom', onDismiss: close });
+  return (
+    <DrawerPortal container={useDevicePortal()}>
+      <DrawerOverlay />
+      <ModalContent
+        ref={ref}
+        className={cn(
+          'pds-drawer-panel fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto flex-col rounded-t-[10px] border [border-color:var(--pds-container-border-color)] bg-background',
+          className,
+        )}
+        onPointerDown={onPanelPointerDown}
+        {...props}
+      >
+        <div className="mx-auto mt-4 h-2 w-[100px] rounded-full bg-muted" /> {}
+        {children}
+      </ModalContent>
+    </DrawerPortal>
+  );
+});
 DrawerContent.displayName = 'DrawerContent';
 
 const DrawerHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
@@ -61,29 +100,28 @@ const DrawerFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivEleme
 );
 DrawerFooter.displayName = 'DrawerFooter';
 
-const DrawerTitle = React.forwardRef<
-  React.ElementRef<typeof DrawerPrimitive.Title>,
-  React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Title>
->(({ className, ...props }, ref) => (
-  <DrawerPrimitive.Title
-    ref={ref}
-    className={cn('text-lg font-semibold leading-none tracking-tight', className)}
-    {...props}
-  />
-));
-DrawerTitle.displayName = DrawerPrimitive.Title.displayName;
+const DrawerTitle = React.forwardRef<HTMLHeadingElement, React.HTMLAttributes<HTMLHeadingElement>>(
+  ({ className, ...props }, ref) => (
+    <ModalTitle
+      ref={ref}
+      className={cn('text-lg font-semibold leading-none tracking-tight', className)}
+      {...props}
+    />
+  ),
+);
+DrawerTitle.displayName = 'DrawerTitle';
 
 const DrawerDescription = React.forwardRef<
-  React.ElementRef<typeof DrawerPrimitive.Description>,
-  React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Description>
+  HTMLParagraphElement,
+  React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => (
-  <DrawerPrimitive.Description
+  <ModalDescription
     ref={ref}
     className={cn('text-sm text-muted-foreground', className)}
     {...props}
   />
 ));
-DrawerDescription.displayName = DrawerPrimitive.Description.displayName;
+DrawerDescription.displayName = 'DrawerDescription';
 
 export {
   Drawer,

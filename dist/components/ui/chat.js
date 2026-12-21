@@ -95,7 +95,7 @@ function ChatProcess({
           )
         ] }),
         /* @__PURE__ */ jsx(CollapsibleContent, { className: "pds-chat-process-content", children: children ? /* @__PURE__ */ jsxs("div", { "data-slot": "chat-process-children", className: "pds-chat-process-children", children: [
-          /* @__PURE__ */ jsx(Separator, { orientation: "vertical", decorative: true, className: "h-auto self-stretch" }),
+          kind === "code" ? /* @__PURE__ */ jsx(Separator, { orientation: "vertical", decorative: true, className: "h-auto self-stretch" }) : null,
           /* @__PURE__ */ jsx("div", { className: "pds-chat-process-children-list", children })
         ] }) : null })
       ]
@@ -121,13 +121,15 @@ function ChatFooter({ className, children, ...props }) {
 }
 function ChatFooterItem({
   icon,
+  legend,
   className,
   children,
   ...props
 }) {
   return /* @__PURE__ */ jsxs("span", { "data-slot": "chat-footer-item", className: cn("pds-chat-footer-item", className), ...props, children: [
     /* @__PURE__ */ jsx("span", { "data-slot": "chat-footer-item-icon", className: "pds-chat-footer-item-icon", children: icon }),
-    /* @__PURE__ */ jsx("span", { "data-slot": "chat-footer-item-value", className: "pds-chat-footer-item-value", children })
+    /* @__PURE__ */ jsx("span", { "data-slot": "chat-footer-item-value", className: "pds-chat-footer-item-value", children }),
+    legend ? /* @__PURE__ */ jsx("span", { "data-slot": "chat-footer-item-legend", className: "pds-chat-footer-item-legend", children: legend }) : null
   ] });
 }
 export {

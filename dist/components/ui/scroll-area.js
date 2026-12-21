@@ -1,6 +1,5 @@
 import { jsx, jsxs } from "react/jsx-runtime";
 import * as React from "react";
-import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area";
 import { cn } from "../../lib/utils";
 import { useIsMobile } from "../../hooks/use-mobile";
 import { useOverflowSignal } from "../../hooks/use-overflow-signal";
@@ -36,7 +35,9 @@ function useFingerDrag() {
   };
   return { viewportRef, start, move, end, isMobile };
 }
-const ScrollArea = React.forwardRef(({ className, children, ...props }, ref) => {
+const ScrollAreaViewportContext = React.createContext(null);
+const ScrollArea = React.forwardRef((props, ref) => {
+  const { className, children, rail = "hover", ...rest } = props;
   const [scrolling, setScrolling] = React.useState(false);
   const idle = React.useRef(void 0);
   const { viewportRef, start, move, end, isMobile } = useFingerDrag();
@@ -53,20 +54,22 @@ const ScrollArea = React.forwardRef(({ className, children, ...props }, ref) => 
     idle.current = window.setTimeout(() => setScrolling(false), IDLE_MS);
   };
   React.useEffect(() => () => window.clearTimeout(idle.current), []);
-  return /* @__PURE__ */ jsxs(
-    ScrollAreaPrimitive.Root,
+  return /* @__PURE__ */ jsx(ScrollAreaViewportContext.Provider, { value: viewportRef, children: /* @__PURE__ */ jsxs(
+    "div",
     {
       ref: setRootRef,
       "data-slot": "scroll-area",
       "data-scrolling": scrolling ? "true" : "false",
+      "data-rail": rail === "always" ? "always" : void 0,
       className: cn("relative overflow-hidden", className),
-      ...props,
+      ...rest,
       children: [
         /* @__PURE__ */ jsx(
-          ScrollAreaPrimitive.Viewport,
+          "div",
           {
             ref: viewportRef,
             className: cn("h-full w-full rounded-[inherit]", isMobile && "select-none"),
+            style: { overflow: "auto", scrollbarWidth: "none" },
             onScroll,
             onPointerDown: start,
             onPointerMove: move,
@@ -75,37 +78,113 @@ const ScrollArea = React.forwardRef(({ className, children, ...props }, ref) => 
             children
           }
         ),
-        /* @__PURE__ */ jsx(ScrollBar, { scrolling }),
-        /* @__PURE__ */ jsx(ScrollAreaPrimitive.Corner, {})
+        /* @__PURE__ */ jsx(ScrollBar, { scrolling })
       ]
+    }
+  ) });
+});
+ScrollArea.displayName = "ScrollArea";
+const ScrollBar = React.forwardRef((props, ref) => {
+  const { className, orientation = "vertical", scrolling, ...rest } = props;
+  const viewportRef = React.useContext(ScrollAreaViewportContext);
+  const vertical = orientation === "vertical";
+  const [thumb, setThumb] = React.useState({ size: 0, pos: 0 });
+  const drag = React.useRef(null);
+  const measure = React.useCallback(() => {
+    const viewport = viewportRef?.current;
+    if (!viewport) return;
+    const track = vertical ? viewport.clientHeight : viewport.clientWidth;
+    const extent = vertical ? viewport.scrollHeight : viewport.scrollWidth;
+    if (extent <= track) {
+      setThumb({ size: track, pos: 0 });
+      return;
+    }
+    const size = track / extent * track;
+    const maxPos = track - size;
+    const scrollPos = vertical ? viewport.scrollTop : viewport.scrollLeft;
+    setThumb({ size, pos: scrollPos / (extent - track) * maxPos });
+  }, [viewportRef, vertical]);
+  React.useEffect(() => {
+    measure();
+    const viewport = viewportRef?.current;
+    if (!viewport) return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(viewport);
+    viewport.addEventListener("scroll", measure, { passive: true });
+    return () => {
+      observer.disconnect();
+      viewport.removeEventListener("scroll", measure);
+    };
+  }, [measure, viewportRef]);
+  const onThumbDown = (event) => {
+    if (event.button !== 0) return;
+    const viewport = viewportRef?.current;
+    if (!viewport) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    drag.current = {
+      x: event.clientX,
+      y: event.clientY,
+      left: viewport.scrollLeft,
+      top: viewport.scrollTop
+    };
+  };
+  const onThumbMove = (event) => {
+    if (!drag.current) return;
+    const viewport = viewportRef?.current;
+    if (!viewport) return;
+    if (vertical) {
+      const scale = viewport.clientHeight > 0 ? viewport.scrollHeight / viewport.clientHeight : 1;
+      viewport.scrollTop = drag.current.top + (event.clientY - drag.current.y) * scale;
+    } else {
+      const scale = viewport.clientWidth > 0 ? viewport.scrollWidth / viewport.clientWidth : 1;
+      viewport.scrollLeft = drag.current.left + (event.clientX - drag.current.x) * scale;
+    }
+  };
+  const onThumbEnd = () => {
+    drag.current = null;
+  };
+  return /* @__PURE__ */ jsx(
+    "div",
+    {
+      ref,
+      "data-slot": "scroll-area-scrollbar",
+      "data-scrolling": scrolling ? "true" : "false",
+      className: cn(
+        "flex touch-none select-none transition-colors",
+        orientation === "vertical" && "h-full w-2.5 border-l border-l-transparent p-[1px]",
+        orientation === "horizontal" && "h-2.5 flex-col border-t border-t-transparent p-[1px]",
+        className
+      ),
+      style: vertical ? { position: "absolute", right: 0, top: 0 } : { position: "absolute", left: 0, right: 0, bottom: 0 },
+      ...rest,
+      onPointerDown: onThumbDown,
+      onPointerMove: onThumbMove,
+      onPointerUp: onThumbEnd,
+      onPointerCancel: onThumbEnd,
+      children: /* @__PURE__ */ jsx(
+        "div",
+        {
+          "data-slot": "scroll-area-thumb",
+          className: "relative flex-1 rounded-full",
+          style: vertical ? {
+            position: "absolute",
+            left: 0,
+            right: 0,
+            top: thumb.pos + "px",
+            height: thumb.size + "px"
+          } : {
+            position: "absolute",
+            top: 0,
+            bottom: 0,
+            left: thumb.pos + "px",
+            width: thumb.size + "px"
+          }
+        }
+      )
     }
   );
 });
-ScrollArea.displayName = ScrollAreaPrimitive.Root.displayName;
-const ScrollBar = React.forwardRef(({ className, orientation = "vertical", scrolling, ...props }, ref) => /* @__PURE__ */ jsx(
-  ScrollAreaPrimitive.ScrollAreaScrollbar,
-  {
-    ref,
-    orientation,
-    "data-slot": "scroll-area-scrollbar",
-    "data-scrolling": scrolling ? "true" : "false",
-    className: cn(
-      "flex touch-none select-none transition-colors",
-      orientation === "vertical" && "h-full w-2.5 border-l border-l-transparent p-[1px]",
-      orientation === "horizontal" && "h-2.5 flex-col border-t border-t-transparent p-[1px]",
-      className
-    ),
-    ...props,
-    children: /* @__PURE__ */ jsx(
-      ScrollAreaPrimitive.ScrollAreaThumb,
-      {
-        "data-slot": "scroll-area-thumb",
-        className: "relative flex-1 rounded-full"
-      }
-    )
-  }
-));
-ScrollBar.displayName = ScrollAreaPrimitive.ScrollAreaScrollbar.displayName;
+ScrollBar.displayName = "ScrollBar";
 export {
   ScrollArea,
   ScrollBar

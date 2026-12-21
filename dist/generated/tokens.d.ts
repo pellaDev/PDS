@@ -276,6 +276,8 @@ export declare const tokens: {
             readonly slow: "200ms";
             readonly "sheet-closed": "300ms";
             readonly "sheet-open": "500ms";
+            readonly "drawer-open": "350ms";
+            readonly "drawer-close": "250ms";
             readonly breath: "1200ms";
         };
         readonly easing: {

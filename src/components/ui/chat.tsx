@@ -141,7 +141,9 @@ function ChatProcess({
           <div data-slot="chat-process-children" className="pds-chat-process-children">
             {}
             {}
-            <Separator orientation="vertical" decorative className="h-auto self-stretch" />
+            {kind === 'code' ? (
+              <Separator orientation="vertical" decorative className="h-auto self-stretch" />
+            ) : null}
             <div className="pds-chat-process-children-list">{children}</div>
           </div>
         ) : null}
@@ -185,11 +187,14 @@ function ChatFooter({ className, children, ...props }: React.ComponentProps<'div
 
 function ChatFooterItem({
   icon,
+  legend,
   className,
   children,
   ...props
 }: React.ComponentProps<'span'> & {
   icon?: React.ReactNode;
+
+  legend?: React.ReactNode;
 }) {
   return (
     <span data-slot="chat-footer-item" className={cn('pds-chat-footer-item', className)} {...props}>
@@ -199,6 +204,11 @@ function ChatFooterItem({
       <span data-slot="chat-footer-item-value" className="pds-chat-footer-item-value">
         {children}
       </span>
+      {legend ? (
+        <span data-slot="chat-footer-item-legend" className="pds-chat-footer-item-legend">
+          {legend}
+        </span>
+      ) : null}
     </span>
   );
 }
