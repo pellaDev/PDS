@@ -8,7 +8,7 @@ for agents building on an installed copy of PDS. Read before editing or building
 ## What this is
 
 PDS (Pella Design System) — a React design system made for AI agentic development, built on the shadcn/ui
-paradigm: Radix UI primitives + Tailwind CSS v4 + CVA, shipped as a **prebuilt ESM
+paradigm: native primitives + Tailwind CSS v4 + CVA, shipped as a **prebuilt ESM
 package**. This repository IS the published package (flat layout): `src/` is the source,
 `dist/` is the build output, `tokens.json` is the token SSOT.
 
@@ -25,7 +25,7 @@ package**. This repository IS the published package (flat layout): `src/` is the
 2. Never add absolute local filesystem paths in code or config.
 3. camelCase; English for all code comments and docs.
 4. New components follow the existing conventions exactly — open any file in
-   `src/components/ui/` as reference: cva variants, Radix primitive where one exists,
+   `src/components/ui/` as reference: cva variants, native primitive where one exists,
    same import/export shape. **Do not invent new API patterns**: this repo is deliberately
    shadcn-conventional because AI agents transfer their shadcn knowledge onto it. Every
    deviation costs that transferability.
@@ -205,7 +205,7 @@ One brand style; size and state are props, not separate components.
 | `shape` | `label` (default) · `icon` | `icon` is not a size: it is the icon-only form of the size you pass, so `small shape="icon"` is the small button drawn as a square, on the side that size stands on |
 | `variant` | `default` · `destructive` · `link` · `passive` | States of the same button, not separate types. `passive` reproduces the transcript copy-button read - transparent box, brand ink, no hover elevation, underline on hover - at every size and in both shapes; unlike `link` it keeps the size's padding, so labelled forms survive the size axis, and the press keeps the shared elevate-2 wash like every other state of the button |
 | `wide` | boolean · default false | Fill the horizontal width of whatever container holds the button — a layout behaviour, not a size: it takes over only the width, keeping the applied composition's height and side padding (so `small wide` keeps the 12px side padding). The fill is a layout value (`width: 100%`), not a design token. Give it a line of its own: in a shared row it would take over the siblings' space |
-| `asChild` | boolean | Render a child element (e.g. `<a>`) with button styling — Radix Slot |
+| `asChild` | boolean | Render a child element (e.g. `<a>`) with button styling — Slot |
 | `tooltip` | string | Tooltip text; wins over `title`/`aria-label` when deriving the auto-tooltip |
 
 Plus all native `<button>` props (`disabled`, `onClick`, …).
@@ -260,7 +260,7 @@ through `aria-invalid`, disabled through `:disabled`) — the trigger owns no co
 and the caller owns the classes. The context trigger is an area, so it never composes a field.
 
 The listbox aligns to the **start edge** of the trigger (`align="start"` is the default here, not
-Radix's `center`), so the field and its list read as one element instead of a panel floating under a
+`center`), so the field and its list read as one element instead of a panel floating under a
 center point.
 
 ```tsx
@@ -518,7 +518,7 @@ export function Example() {
 }
 ```
 
-- Same Radix state machine as Tabs: `value`/`defaultValue` wiring, focus and keyboard are the Tabs contract; `disabled` stays on a trigger.
+- Same state machine as Tabs: `value`/`defaultValue` wiring, focus and keyboard are the Tabs contract; `disabled` stays on a trigger.
 - The strip **never wraps**: when many tabs the row SCROLLS (silent — the card owns no printed rail) and the two chevrons pinned at the strip edges PICK the previous/next tab (click or arrow; an arrow paints only while such a tab exists). Never wire your own scroller, scrollbar, or keyboard handler, and never bridge the chip to the panel yourself — the measured seam opens the fold.
 - **No tone axis and no surface prop**: the card paints chip + panel from the surface it stands on (Base column: recessed gray; Alternative: page-white; dark keeps its own mapping). Its design set at `Dev/tokens/components/tabsCard.json` is pure aliases — never hardcode any of these values.
 - The panel keeps uniform `--dim-s` padding on all four sides — never add padding inside `TabsCardContent`.

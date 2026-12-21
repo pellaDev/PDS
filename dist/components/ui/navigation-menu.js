@@ -21,7 +21,7 @@ const NAVMENU_ROOT_CLASS = "relative z-10 flex max-w-max flex-1 items-center jus
 const NAVMENU_LIST_CLASS = "group flex flex-1 list-none items-center justify-center space-x-1";
 const NAVMENU_CONTENT_CLASS = "left-0 top-0 w-full data-[motion^=from-]:animate-in data-[motion^=to-]:animate-out data-[motion^=from-]:fade-in data-[motion^=to-]:fade-out data-[motion=from-end]:slide-in-from-right-52 data-[motion=from-start]:slide-in-from-left-52 data-[motion=to-end]:slide-out-to-right-52 data-[motion=to-start]:slide-out-to-left-52 md:absolute md:w-auto ";
 const NAVMENU_VIEWPORT_OUTER_CLASS = "absolute left-0 top-full flex justify-center";
-const NAVMENU_VIEWPORT_INNER_CLASS = "origin-top-center relative mt-1.5 h-[var(--radix-navigation-menu-viewport-height)] w-full overflow-hidden rounded-md border bg-popover text-popover-foreground shadow data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90 md:w-[var(--radix-navigation-menu-viewport-width)]";
+const NAVMENU_VIEWPORT_INNER_CLASS = "origin-top-center relative mt-1.5 h-[var(--pds-navigation-menu-viewport-height)] w-full overflow-hidden rounded-md border bg-popover text-popover-foreground shadow data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90 md:w-[var(--pds-navigation-menu-viewport-width)]";
 const NAVMENU_INDICATOR_CLASS = "top-full z-[1] flex h-1.5 items-end justify-center overflow-hidden data-[state=visible]:animate-in data-[state=hidden]:animate-out data-[state=hidden]:fade-out data-[state=visible]:fade-in";
 const NAVMENU_INDICATOR_INNER_CLASS = "relative top-[60%] h-2 w-2 rotate-45 rounded-tl-sm bg-border shadow-md";
 const NAVMENU_TRIGGER_STYLE = "group inline-flex h-9 w-max items-center justify-center rounded-md bg-surface px-4 py-2 text-sm font-medium transition-colors hover-elevate pds-list-item focus:outline-none disabled:pointer-events-none disabled:opacity-50";
@@ -279,8 +279,8 @@ const NavigationMenuViewport = React.forwardRef(
     React.useLayoutEffect(() => {
       const node = viewportRef.current;
       if (!node || !size) return;
-      node.style.setProperty("--radix-navigation-menu-viewport-width", size.width + "px");
-      node.style.setProperty("--radix-navigation-menu-viewport-height", size.height + "px");
+      node.style.setProperty("--pds-navigation-menu-viewport-width", size.width + "px");
+      node.style.setProperty("--pds-navigation-menu-viewport-height", size.height + "px");
     }, [size]);
     const itemValues = root.items.map((entry) => entry.value);
     const index = itemValues.indexOf(activeContentValue);
@@ -329,7 +329,7 @@ const NavigationMenuIndicator = React.forwardRef(
       const node = indicatorRef.current;
       if (!node) return;
       if (!open) {
-        node.style.setProperty("--radix-navigation-menu-indicator-translate-x", "0px");
+        node.style.setProperty("--pds-navigation-menu-indicator-translate-x", "0px");
         return;
       }
       const activeEntry = root.items.find((entry) => entry.value === root.activeValue);
@@ -338,7 +338,7 @@ const NavigationMenuIndicator = React.forwardRef(
         const parent = trigger.offsetParent;
         const baseLeft = parent ? trigger.offsetLeft : 0;
         node.style.setProperty(
-          "--radix-navigation-menu-indicator-translate-x",
+          "--pds-navigation-menu-indicator-translate-x",
           baseLeft + trigger.offsetWidth / 2 + "px"
         );
       }

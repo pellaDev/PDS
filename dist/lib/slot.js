@@ -2,7 +2,7 @@ import { Fragment, jsx } from "react/jsx-runtime";
 import * as React from "react";
 const SLOTTABLE_IDENTIFIER = /* @__PURE__ */ Symbol("pds.slottable");
 function isSlottable(child) {
-  return React.isValidElement(child) && typeof child.type === "function" && "__radixId" in child.type && child.type.__radixId === SLOTTABLE_IDENTIFIER;
+  return React.isValidElement(child) && typeof child.type === "function" && "__pdsId" in child.type && child.type.__pdsId === SLOTTABLE_IDENTIFIER;
 }
 function mergeProps(slotProps, childProps) {
   const overrideProps = { ...childProps };
@@ -81,7 +81,7 @@ function Slottable({ children }) {
   return /* @__PURE__ */ jsx(Fragment, { children });
 }
 Slottable.displayName = "Slottable";
-Slottable.__radixId = SLOTTABLE_IDENTIFIER;
+Slottable.__pdsId = SLOTTABLE_IDENTIFIER;
 export {
   Slot,
   Slottable

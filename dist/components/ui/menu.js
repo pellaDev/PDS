@@ -170,7 +170,7 @@ function MenuContent({
     const availableHeight = side === "bottom" ? window.innerHeight - anchor.bottom - sideOffset : anchor.top - sideOffset;
     const originX = align === "start" ? "left" : align === "end" ? "right" : "center";
     const originY = side === "bottom" ? "top" : "bottom";
-    const prefix = mode === "dropdown" ? "--radix-dropdown-menu-content" : "--radix-context-menu-content";
+    const prefix = mode === "dropdown" ? "--pds-dropdown-menu-content" : "--pds-context-menu-content";
     const styleVars = {
       [prefix + "-available-height"]: String(availableHeight) + "px",
       [prefix + "-transform-origin"]: originX + " " + originY
@@ -203,8 +203,8 @@ function MenuContent({
   }, [presence, runtime.setOpen, runtime.triggerRef]);
   if (presence === "absent") return null;
   const containerProps = useRovingFocusContainer();
-  const baseClass = mode === "dropdown" ? "z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-[8rem] overflow-y-auto overflow-x-hidden p-1 pds-scrollbar pds-menu-content" : "z-50 max-h-[var(--radix-context-menu-content-available-height)] min-w-[8rem] overflow-y-auto overflow-x-hidden p-1 pds-scrollbar pds-menu-content";
-  const originClass = mode === "dropdown" ? "origin-[--radix-dropdown-menu-content-transform-origin]" : "origin-[--radix-context-menu-content-transform-origin]";
+  const baseClass = mode === "dropdown" ? "z-50 max-h-[var(--pds-dropdown-menu-content-available-height)] min-w-[8rem] overflow-y-auto overflow-x-hidden p-1 pds-scrollbar pds-menu-content" : "z-50 max-h-[var(--pds-context-menu-content-available-height)] min-w-[8rem] overflow-y-auto overflow-x-hidden p-1 pds-scrollbar pds-menu-content";
+  const originClass = mode === "dropdown" ? "origin-[--pds-dropdown-menu-content-transform-origin]" : "origin-[--pds-context-menu-content-transform-origin]";
   return /* @__PURE__ */ jsx(SlotPortal, { container: portalContainer, children: /* @__PURE__ */ jsx(
     "div",
     {
@@ -507,8 +507,8 @@ function MenuSubContent({
     content.style.position = "fixed";
     content.style.top = String(Math.min(rect.top, window.innerHeight - content.offsetHeight)) + "px";
     content.style.left = String(rect.right + 4) + "px";
-    content.style.setProperty("--radix-dropdown-menu-content-transform-origin", "left top");
-    content.style.setProperty("--radix-context-menu-content-transform-origin", "left top");
+    content.style.setProperty("--pds-dropdown-menu-content-transform-origin", "left top");
+    content.style.setProperty("--pds-context-menu-content-transform-origin", "left top");
   }, [sub.open, sub.triggerRef]);
   if (!sub.open) return null;
   const containerProps = useRovingFocusContainer();
@@ -526,7 +526,7 @@ function MenuSubContent({
       className: cn(
         "z-50 min-w-[8rem] overflow-hidden p-1 pds-menu-sub-content",
         CONTENT_ANIMATION,
-        "origin-[--radix-dropdown-menu-content-transform-origin]",
+        "origin-[--pds-dropdown-menu-content-transform-origin]",
         className
       ),
       ...rest,

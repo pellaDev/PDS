@@ -6,7 +6,7 @@ const AspectRatio = React.forwardRef<
 >(({ ratio = 1, style, ...props }, ref) => (
   <div
     style={{ position: 'relative', width: '100%', paddingBottom: `${100 / ratio}%` }}
-    data-radix-aspect-ratio-wrapper=""
+    data-pds-aspect-ratio-wrapper=""
   >
     <div
       {...props}

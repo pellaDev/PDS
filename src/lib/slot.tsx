@@ -6,8 +6,8 @@ function isSlottable(child: React.ReactNode): boolean {
   return (
     React.isValidElement(child) &&
     typeof child.type === 'function' &&
-    '__radixId' in child.type &&
-    (child.type as any).__radixId === SLOTTABLE_IDENTIFIER
+    '__pdsId' in child.type &&
+    (child.type as any).__pdsId === SLOTTABLE_IDENTIFIER
   );
 }
 
@@ -105,4 +105,4 @@ export function Slottable({ children }: { children?: React.ReactNode }) {
   return <>{children}</>;
 }
 Slottable.displayName = 'Slottable';
-(Slottable as any).__radixId = SLOTTABLE_IDENTIFIER;
+(Slottable as any).__pdsId = SLOTTABLE_IDENTIFIER;

@@ -47,7 +47,14 @@ DrawerOverlay.displayName = "DrawerOverlay";
 const DrawerContent = React.forwardRef(({ className, children, ...props }, ref) => {
   const { close } = useModalContext();
   const onPanelPointerDown = useSwipeDismiss({ side: "bottom", onDismiss: close });
-  return /* @__PURE__ */ jsxs(DrawerPortal, { container: useDevicePortal(), children: [
+  const devicePortal = useDevicePortal();
+  React.useLayoutEffect(() => {
+    const layer = devicePortal;
+    if (!layer) return;
+    if (layer.getBoundingClientRect().bottom <= window.innerHeight) return;
+    layer.scrollIntoView({ block: "end" });
+  }, [devicePortal]);
+  return /* @__PURE__ */ jsxs(DrawerPortal, { container: devicePortal, children: [
     /* @__PURE__ */ jsx(DrawerOverlay, {}),
     /* @__PURE__ */ jsxs(
       ModalContent,

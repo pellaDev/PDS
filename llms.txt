@@ -1,6 +1,6 @@
 # PDS — Pella Design System
 
-> React design system made for AI Agentic development, aiming for the perfect design system for AI vibe-coding users: clean, fast and flawless, updatable without any human supervisory. Radix UI primitives + Tailwind CSS v4 + CVA, shipped as a prebuilt ESM package with a token pipeline (tokens.json → generated CSS variables + TypeScript). Zero build step for consumers; runtime theming via configurePds() — theme changes are pure CSS custom-property updates on <html>, no re-render.
+> React design system made for AI Agentic development, aiming for the perfect design system for AI vibe-coding users: clean, fast and flawless, updatable without any human supervisory. native primitives + Tailwind CSS v4 + CVA, shipped as a prebuilt ESM package with a token pipeline (tokens.json → generated CSS variables + TypeScript). Zero build step for consumers; runtime theming via configurePds() — theme changes are pure CSS custom-property updates on <html>, no re-render.
 
 ## Surface roles
 

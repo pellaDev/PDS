@@ -184,7 +184,7 @@ const MenubarSubTrigger = React.forwardRef<
 MenubarSubTrigger.displayName = 'MenubarSubTrigger';
 
 const MENUBAR_SUBCONTENT_CLASS =
-  'z-50 min-w-[8rem] overflow-hidden p-1 pds-menu-sub-content pds-menubar-content data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--radix-menubar-content-transform-origin]';
+  'z-50 min-w-[8rem] overflow-hidden p-1 pds-menu-sub-content pds-menubar-content data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--pds-menubar-content-transform-origin]';
 
 const MenubarSubContent = React.forwardRef<
   HTMLDivElement,
@@ -203,7 +203,7 @@ const MenubarSubContent = React.forwardRef<
     content.style.top =
       String(Math.min(rect.top, window.innerHeight - content.offsetHeight)) + 'px';
     content.style.left = String(rect.right + 4) + 'px';
-    content.style.setProperty('--radix-menubar-content-transform-origin', 'left top');
+    content.style.setProperty('--pds-menubar-content-transform-origin', 'left top');
   }, [sub.open, sub.triggerRef]);
   if (!sub.open) return null;
   return (
@@ -235,7 +235,7 @@ function MenubarSub({ children }: { children?: React.ReactNode }) {
 MenubarSub.displayName = 'MenubarSub';
 
 const MENUBAR_CONTENT_CLASS =
-  'z-50 max-h-[var(--radix-menubar-content-available-height)] min-w-[8rem] overflow-y-auto overflow-x-hidden p-1 pds-scrollbar pds-menu-content pds-menubar-content data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--radix-menubar-content-transform-origin]';
+  'z-50 max-h-[var(--pds-menubar-content-available-height)] min-w-[8rem] overflow-y-auto overflow-x-hidden p-1 pds-scrollbar pds-menu-content pds-menubar-content data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--pds-menubar-content-transform-origin]';
 
 const MenubarContent = React.forwardRef<
   HTMLDivElement,
@@ -295,10 +295,10 @@ const MenubarContent = React.forwardRef<
       content.style.top = String(top) + 'px';
       content.style.left = String(left) + 'px';
       content.style.setProperty(
-        '--radix-menubar-content-available-height',
+        '--pds-menubar-content-available-height',
         String(availableHeight) + 'px',
       );
-      content.style.setProperty('--radix-menubar-content-transform-origin', originX + ' top');
+      content.style.setProperty('--pds-menubar-content-transform-origin', originX + ' top');
     }, [isActive, align, alignOffset, sideOffset, menu.triggerRef]);
 
     React.useEffect(() => {

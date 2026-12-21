@@ -70,8 +70,16 @@ const DrawerContent = React.forwardRef<
   const { close } = useModalContext();
 
   const onPanelPointerDown = useSwipeDismiss({ side: 'bottom', onDismiss: close });
+  const devicePortal = useDevicePortal();
+
+  React.useLayoutEffect(() => {
+    const layer = devicePortal;
+    if (!layer) return;
+    if (layer.getBoundingClientRect().bottom <= window.innerHeight) return;
+    layer.scrollIntoView({ block: 'end' });
+  }, [devicePortal]);
   return (
-    <DrawerPortal container={useDevicePortal()}>
+    <DrawerPortal container={devicePortal}>
       <DrawerOverlay />
       <ModalContent
         ref={ref}

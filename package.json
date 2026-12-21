@@ -1,6 +1,6 @@
 {
   "name": "@workspace/pds",
-  "version": "2.8.1",
+  "version": "2.9.0",
   "license": "MIT",
   "type": "module",
   "exports": {
@@ -10,7 +10,8 @@
     "./config": "./dist/config.js",
     "./components/*": "./dist/components/*.js",
     "./lib/*": "./dist/lib/*.js",
-    "./hooks/*": "./dist/hooks/*.js"
+    "./hooks/*": "./dist/hooks/*.js",
+    "./components/mobile.json": "./dist/components/mobile.json"
   },
   "files": [
     "dist"
