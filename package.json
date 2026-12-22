@@ -1,6 +1,6 @@
 {
   "name": "@workspace/pds",
-  "version": "2.10.1",
+  "version": "2.10.2",
   "license": "MIT",
   "type": "module",
   "exports": {
@@ -67,7 +67,8 @@
   },
   "pnpm": {
     "overrides": {
-      "postcss-selector-parser": "^6.1.5"
+      "postcss-selector-parser": "^6.1.5",
+      "esbuild": "^0.28.2"
     }
   }
 }
