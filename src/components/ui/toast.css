@@ -13,13 +13,22 @@
   inset-block-end: var(--pds-toast-inset);
   inset-inline-start: auto;
   inset-inline-end: var(--pds-toast-inset);
+
+  max-width: 420px;
 }
 
 [data-slot='device-portal'] [data-slot='toast-viewport'] {
-  inset-inline-start: var(--pds-toast-inset);
+  inset-inline-start: 50%;
+  inset-inline-end: auto;
+  transform: translateX(-50%);
+}
 
-  width: auto;
-  max-width: none;
+@media (max-width: 48rem) {
+  [data-pds-region] [data-slot='toast-viewport'] {
+    inset-inline-start: 50%;
+    inset-inline-end: auto;
+    transform: translateX(-50%);
+  }
 }
 
 [data-pds-region]:has([data-slot='toast-viewport']) {

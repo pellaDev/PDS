@@ -232,36 +232,44 @@ function MenuContent({
           }
         : runtime.triggerRef.current?.getBoundingClientRect();
     if (!content || !anchor) return;
+
+    const portalRect = portalContainer ? portalContainer.getBoundingClientRect() : null;
+    const originX0 = portalRect ? portalRect.left : 0;
+    const originY0 = portalRect ? portalRect.top : 0;
+    const viewWidth = portalRect ? portalRect.width : window.innerWidth;
+    const viewHeight = portalRect ? portalRect.height : window.innerHeight;
+    const aLeft = anchor.left - originX0;
+    const aTop = anchor.top - originY0;
+    const aRight = anchor.right - originX0;
+    const aBottom = anchor.bottom - originY0;
     const side = 'bottom';
     const width = content.offsetWidth;
     const height = content.offsetHeight;
-    let top = side === 'bottom' ? anchor.bottom + sideOffset : anchor.top - sideOffset - height;
+    let top = side === 'bottom' ? aBottom + sideOffset : aTop - sideOffset - height;
     let left =
       align === 'start'
-        ? anchor.left
+        ? aLeft
         : align === 'end'
-          ? anchor.right - width
-          : anchor.left + (anchor.width - width) / 2;
+          ? aRight - width
+          : aLeft + (anchor.width - width) / 2;
 
-    const maxTop = window.innerHeight - height;
+    const maxTop = viewHeight - height;
     if (top > maxTop) top = Math.max(0, maxTop);
     if (left < 0) left = 0;
-    if (left + width > window.innerWidth) left = Math.max(0, window.innerWidth - width);
+    if (left + width > viewWidth) left = Math.max(0, viewWidth - width);
 
     const availableHeight =
-      side === 'bottom' ? window.innerHeight - anchor.bottom - sideOffset : anchor.top - sideOffset;
+      side === 'bottom' ? viewHeight - aBottom - sideOffset : aTop - sideOffset;
     const originX = align === 'start' ? 'left' : align === 'end' ? 'right' : 'center';
     const originY = side === 'bottom' ? 'top' : 'bottom';
     const prefix =
       mode === 'dropdown' ? '--pds-dropdown-menu-content' : '--pds-context-menu-content';
-    const styleVars: Record<string, string> = {
-      [prefix + '-available-height']: String(availableHeight) + 'px',
-      [prefix + '-transform-origin']: originX + ' ' + originY,
-    };
     content.style.position = 'fixed';
     content.style.top = String(top) + 'px';
     content.style.left = String(left) + 'px';
-    Object.assign(content.style, styleVars);
+
+    content.style.setProperty(prefix + '-available-height', String(availableHeight) + 'px');
+    content.style.setProperty(prefix + '-transform-origin', originX + ' ' + originY);
   }, [presence, mode, align, sideOffset, runtime.contextPoint, runtime.triggerRef]);
 
   React.useEffect(() => {
@@ -297,7 +305,9 @@ function MenuContent({
       ? 'origin-[--pds-dropdown-menu-content-transform-origin]'
       : 'origin-[--pds-context-menu-content-transform-origin]';
   return (
-    <SlotPortal container={portalContainer}>
+    <SlotPortal
+      container={portalContainer ?? (typeof document !== 'undefined' ? document.body : undefined)}
+    >
       <div
         ref={contentRef}
         role="menu"
