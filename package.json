@@ -1,6 +1,6 @@
 {
   "name": "@workspace/pds",
-  "version": "2.10.0",
+  "version": "2.10.1",
   "license": "MIT",
   "type": "module",
   "exports": {

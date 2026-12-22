@@ -136,6 +136,7 @@ const Toast = React.forwardRef(
     const isVertical = config.swipeDirection === "down" || config.swipeDirection === "up";
     const handlePointerDown = (event) => {
       if (!isOpen) return;
+      if (event.target.closest("button")) return;
       event.currentTarget.setPointerCapture(event.pointerId);
       swipeStartRef.current = { x: event.clientX, y: event.clientY };
       setSwipePhase("start");

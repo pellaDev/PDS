@@ -178,6 +178,8 @@ const Toast = React.forwardRef<
 
     const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
       if (!isOpen) return;
+
+      if ((event.target as HTMLElement).closest('button')) return;
       event.currentTarget.setPointerCapture(event.pointerId);
       swipeStartRef.current = { x: event.clientX, y: event.clientY };
       setSwipePhase('start');
