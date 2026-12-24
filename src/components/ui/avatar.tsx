@@ -64,6 +64,8 @@ const avatarVariants = cva('pds-avatar relative flex shrink-0 overflow-hidden bg
     size: {
       xs: '[--avatar-size:var(--dim-mmm)] [font-size:var(--type-caption-size)]',
 
+      sm: '[--avatar-size:var(--dim-llll)] [font-size:var(--type-caption-size)]',
+
       default: '[--avatar-size:var(--dim-lll)] [font-size:var(--type-body2-size)]',
     },
     shape: {

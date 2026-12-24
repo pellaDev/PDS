@@ -3,7 +3,7 @@ import { type VariantProps } from 'class-variance-authority';
 import './avatar.css';
 type AvatarImageLoadingStatus = 'idle' | 'loading' | 'loaded' | 'error';
 declare const Avatar: React.ForwardRefExoticComponent<Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLSpanElement>, HTMLSpanElement>, "ref"> & VariantProps<(props?: ({
-    size?: "default" | "xs" | null | undefined;
+    size?: "default" | "xs" | "sm" | null | undefined;
     shape?: "circle" | "roundedSquare" | null | undefined;
     interactive?: "static" | "interactive" | null | undefined;
     state?: "default" | "error" | "loading" | null | undefined;

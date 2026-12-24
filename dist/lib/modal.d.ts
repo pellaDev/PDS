@@ -1,6 +1,7 @@
 import * as React from 'react';
 export interface ModalContextValue {
     isOpen: boolean;
+    presence: ModalPresenceState;
     open: () => void;
     close: () => void;
     triggerRef: React.RefObject<HTMLElement | null>;
@@ -17,6 +18,7 @@ export declare function ModalProvider({ open, defaultOpen, onOpenChange, role, c
     role?: 'dialog' | 'alertdialog';
     children?: React.ReactNode;
 }): React.JSX.Element;
+type ModalPresenceState = 'open' | 'closed' | 'absent';
 export declare const ModalTrigger: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLElement> & {
     asChild?: boolean;
     children?: React.ReactNode;
@@ -25,6 +27,7 @@ export declare const ModalClose: React.ForwardRefExoticComponent<React.HTMLAttri
     asChild?: boolean;
     children?: React.ReactNode;
 } & React.RefAttributes<HTMLButtonElement>>;
+export declare function useModalPortaled(): boolean;
 export declare function ModalPortal({ container, children, }: {
     container?: Element | DocumentFragment | null;
     children?: React.ReactNode;
@@ -35,3 +38,4 @@ export declare const ModalContent: React.ForwardRefExoticComponent<React.HTMLAtt
 } & React.RefAttributes<HTMLDivElement>>;
 export declare const ModalTitle: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLHeadingElement> & React.RefAttributes<HTMLHeadingElement>>;
 export declare const ModalDescription: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLParagraphElement> & React.RefAttributes<HTMLParagraphElement>>;
+export {};

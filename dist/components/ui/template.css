@@ -50,7 +50,7 @@
 }
 
 [data-slot='template-canvas-content'] {
-  --canvas-padding: var(--dim-m);
+  --canvas-padding: var(--pds-canvas-padding, var(--dim-m));
   --canvas-gap: var(--dim-s);
   --pds-canvas-columns: var(--canvas-columns, 2);
   --pds-canvas-center-min-width: var(--canvas-center-min-width);

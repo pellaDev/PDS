@@ -61,6 +61,8 @@ function composeClick(
 
 export interface ModalContextValue {
   isOpen: boolean;
+
+  presence: ModalPresenceState;
   open: () => void;
   close: () => void;
   triggerRef: React.RefObject<HTMLElement | null>;
@@ -102,9 +104,12 @@ export function ModalProvider({
   const descriptionId = React.useId();
   const openModal = React.useCallback(() => setIsOpen(true), [setIsOpen]);
   const closeModal = React.useCallback(() => setIsOpen(false), [setIsOpen]);
+
+  const presence = useModalPresence(isOpen);
   const value = React.useMemo(
     () => ({
       isOpen,
+      presence,
       open: openModal,
       close: closeModal,
       triggerRef,
@@ -113,7 +118,7 @@ export function ModalProvider({
       descriptionId,
       role,
     }),
-    [isOpen, openModal, closeModal, contentId, titleId, descriptionId, role],
+    [isOpen, presence, openModal, closeModal, contentId, titleId, descriptionId, role],
   );
   return <ModalContext.Provider value={value}>{children}</ModalContext.Provider>;
 }
@@ -195,6 +200,12 @@ export const ModalClose = React.forwardRef<
 });
 ModalClose.displayName = 'ModalClose';
 
+const PortaledContext = React.createContext(false);
+
+export function useModalPortaled(): boolean {
+  return React.useContext(PortaledContext);
+}
+
 export function ModalPortal({
   container,
   children,
@@ -204,15 +215,17 @@ export function ModalPortal({
 }) {
   const target = container ?? (typeof document !== 'undefined' ? document.body : null);
   if (!target) return null;
-  return createPortal(children, target);
+  return createPortal(
+    <PortaledContext.Provider value={true}>{children}</PortaledContext.Provider>,
+    target,
+  );
 }
 
 export const ModalOverlay = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   (props, forwardedRef) => {
-    const { isOpen, close } = useModalContext();
-    const state = useModalPresence(isOpen);
-    if (state === 'absent') return null;
-    return <div data-state={state} {...props} ref={forwardedRef} onClick={close} />;
+    const { close, presence } = useModalContext();
+    if (presence === 'absent') return null;
+    return <div data-state={presence} {...props} ref={forwardedRef} onClick={close} />;
   },
 );
 ModalOverlay.displayName = 'ModalOverlay';
@@ -230,8 +243,9 @@ export const ModalContent = React.forwardRef<
   React.PropsWithChildren<React.HTMLAttributes<HTMLDivElement>>
 >((props, forwardedRef) => {
   const { children, onKeyDown, ...rest } = props;
-  const { isOpen, close, triggerRef, contentId, titleId, descriptionId, role } = useModalContext();
-  const state = useModalPresence(isOpen);
+
+  const { isOpen, close, triggerRef, contentId, titleId, descriptionId, role, presence } =
+    useModalContext();
   const contentRef = React.useRef<HTMLDivElement | null>(null);
   const wasOpenRef = React.useRef(false);
 
@@ -269,7 +283,7 @@ export const ModalContent = React.forwardRef<
     return () => document.removeEventListener('keydown', onKeyDownDoc);
   }, [isOpen, close]);
 
-  if (state === 'absent') return null;
+  if (presence === 'absent') return null;
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(event);
@@ -296,7 +310,7 @@ export const ModalContent = React.forwardRef<
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
       id={contentId}
-      data-state={state}
+      data-state={presence}
       {...rest}
       ref={composeRefs(forwardedRef, contentRef)}
       onKeyDown={handleKeyDown}
