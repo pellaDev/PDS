@@ -8,6 +8,7 @@ const AvatarStackShapeContext = React.createContext(
   void 0
 );
 const AvatarImageContext = React.createContext(null);
+const loadedImageSrcs = /* @__PURE__ */ new Set();
 function useImageLoadingStatus(src, options) {
   const { loadingStatus, setLoadingStatus, referrerPolicy, crossOrigin } = options;
   React.useLayoutEffect(() => {
@@ -15,9 +16,15 @@ function useImageLoadingStatus(src, options) {
       setLoadingStatus("error");
       return;
     }
+    if (loadedImageSrcs.has(src)) {
+      setLoadingStatus("loaded");
+      return;
+    }
     const image = new window.Image();
     const handleLoad = (event) => {
-      setLoadingStatus(getImageLoadingStatus(event.currentTarget));
+      const status = getImageLoadingStatus(event.currentTarget);
+      if (status === "loaded") loadedImageSrcs.add(src);
+      setLoadingStatus(status);
     };
     const handleError = () => setLoadingStatus("error");
     image.addEventListener("load", handleLoad);
@@ -101,16 +108,17 @@ const AvatarImage = React.forwardRef(({ className, src, onLoadingStatusChange, .
       onLoadingStatusChange?.(imageLoadingStatus);
     }
   }, [imageLoadingStatus, onLoadingStatusChange]);
-  return imageLoadingStatus === "loaded" ? /* @__PURE__ */ jsx(
+  return /* @__PURE__ */ jsx(
     "img",
     {
       ref,
       "data-slot": "avatar-image",
       className: cn("aspect-square h-full w-full [border-radius:inherit]", className),
+      decoding: "async",
       ...props,
       src
     }
-  ) : null;
+  );
 });
 AvatarImage.displayName = "AvatarImage";
 const AvatarFallback = React.forwardRef(({ className, delayMs, ...props }, ref) => {
@@ -122,7 +130,8 @@ const AvatarFallback = React.forwardRef(({ className, delayMs, ...props }, ref) 
       return () => window.clearTimeout(timerId);
     }
   }, [delayMs]);
-  return canRender && (context?.imageLoadingStatus ?? "idle") !== "loaded" ? /* @__PURE__ */ jsx(
+  const imageLoadingStatus = context?.imageLoadingStatus ?? "idle";
+  return canRender && imageLoadingStatus !== "loaded" && imageLoadingStatus !== "loading" ? /* @__PURE__ */ jsx(
     "span",
     {
       ref,

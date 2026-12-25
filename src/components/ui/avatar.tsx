@@ -18,6 +18,8 @@ interface AvatarImageContextValue {
 }
 const AvatarImageContext = React.createContext<AvatarImageContextValue | null>(null);
 
+const loadedImageSrcs = new Set<string>();
+
 function useImageLoadingStatus(
   src: string | undefined,
   options: {
@@ -33,9 +35,17 @@ function useImageLoadingStatus(
       setLoadingStatus('error');
       return;
     }
+
+    if (loadedImageSrcs.has(src)) {
+      setLoadingStatus('loaded');
+      return;
+    }
     const image = new window.Image();
     const handleLoad = (event: Event) => {
-      setLoadingStatus(getImageLoadingStatus(event.currentTarget as HTMLImageElement));
+      const status = getImageLoadingStatus(event.currentTarget as HTMLImageElement);
+
+      if (status === 'loaded') loadedImageSrcs.add(src);
+      setLoadingStatus(status);
     };
     const handleError = () => setLoadingStatus('error');
     image.addEventListener('load', handleLoad);
@@ -142,15 +152,17 @@ const AvatarImage = React.forwardRef<
       onLoadingStatusChange?.(imageLoadingStatus);
     }
   }, [imageLoadingStatus, onLoadingStatusChange]);
-  return imageLoadingStatus === 'loaded' ? (
+
+  return (
     <img
       ref={ref}
       data-slot="avatar-image"
       className={cn('aspect-square h-full w-full [border-radius:inherit]', className)}
+      decoding="async"
       {...props}
       src={src}
     />
-  ) : null;
+  );
 });
 AvatarImage.displayName = 'AvatarImage';
 
@@ -168,7 +180,9 @@ const AvatarFallback = React.forwardRef<
       return () => window.clearTimeout(timerId);
     }
   }, [delayMs]);
-  return canRender && (context?.imageLoadingStatus ?? 'idle') !== 'loaded' ? (
+
+  const imageLoadingStatus = context?.imageLoadingStatus ?? 'idle';
+  return canRender && imageLoadingStatus !== 'loaded' && imageLoadingStatus !== 'loading' ? (
     <span
       ref={ref}
       className={cn(
