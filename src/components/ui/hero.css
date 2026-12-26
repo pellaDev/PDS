@@ -5,12 +5,28 @@
   gap: var(--dim-m);
   padding: var(--dim-ll);
   background-color: var(--pds-card-bg);
+
+  background-image: linear-gradient(
+      to bottom,
+      transparent,
+      var(--pds-card-bg) var(--pds-hero-fade-stop)
+    ),
+    var(--pds-hero-image, none);
   background-size: auto, cover;
   background-position: center;
   background-repeat: no-repeat;
   border: 1px solid var(--pds-container-border-color);
   border-radius: var(--radius-xl);
   color: var(--pds-surface-fg);
+}
+
+.pds-hero:is(:active, [data-dragged]) {
+  background-image: linear-gradient(
+      to bottom,
+      transparent,
+      var(--pds-card-bg) var(--pds-hero-fade-stop)
+    ),
+    var(--pds-hero-image-alt, var(--pds-hero-image, none));
 }
 
 [data-pds-fieldstyle='fill'] .pds-hero {

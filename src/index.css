@@ -264,7 +264,6 @@
   --device-width: 24.375rem; /* Device (phone) screen width (390px) -- the demonstration viewport the Device frame renders inside. */
   --device-height: 46.5rem; /* Device (phone) screen height (744px) -- Device frame height; content scrolls inside the screen. */
   --device-radius: 2.5rem; /* Device frame corner radius (40px) -- equals coreDimensions.lll. */
-  --device-bezel: 0.5rem; /* Device frame thickness (8px) -- equals coreDimensions.ss. */
   --device-padding: 0.75rem; /* Device screen content padding (12px) -- equals coreDimensions.s. */
   --device-status-bar: 1.25rem; /* Device status bar height (20px) -- caption type with dim-ss of air per side. */
   --device-home-indicator: 0.25rem; /* Device home indicator thickness (4px) -- equals coreDimensions.sss. */
@@ -585,6 +584,9 @@
   --pds-field-fill-bg: color-mix(in srgb, var(--pds-card-bg) 92%, var(--color-foreground));
   --pds-field-outline-bg: var(--pds-card-bg);
 }
+
+:root { --pds-surface-muted: var(--color-muted-foreground); }
+.dark { --pds-surface-muted: var(--color-muted-foreground); }
 
 :root { --pds-color-check-pass: var(--color-success); --pds-color-check-fail: var(--color-destructive); }
 

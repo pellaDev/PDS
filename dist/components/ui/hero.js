@@ -14,10 +14,7 @@ function Hero({
   style,
   ...props
 }) {
-  const heroStyle = image ? {
-    ...style,
-    backgroundImage: `linear-gradient(to bottom, transparent, var(--pds-card-bg) var(--pds-hero-fade-stop)), url(${image})`
-  } : style;
+  const heroStyle = image ? { ...style, ["--pds-hero-image"]: "url(" + image + ")" } : style;
   return /* @__PURE__ */ jsxs("div", { "data-slot": "hero", className: cn("pds-hero", className), style: heroStyle, ...props, children: [
     /* @__PURE__ */ jsxs(Row, { gap: "m", className: "pds-hero-head", children: [
       media ? /* @__PURE__ */ jsx("div", { "data-slot": "hero-media", children: media }) : null,

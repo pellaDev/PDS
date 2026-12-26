@@ -92,6 +92,7 @@
 
 .pds-chat-input[data-field-style='outline'] .pds-chat-input-topbar {
   border: var(--dim-ssss) solid var(--color-primary);
+  background-color: var(--pds-field-outline-bg);
 }
 
 .pds-chat-input-topbar {

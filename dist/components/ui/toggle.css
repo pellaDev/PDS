@@ -15,7 +15,7 @@
 }
 
 .pds-toggle-btn--ghost:hover:not(:disabled) {
-  background-color: var(--color-secondary);
+  background-color: var(--pds-field-fill-bg);
 }
 .pds-toggle-btn--ghost[data-state='on']:not(:disabled) {
   background-color: var(--pds-field-fill-bg);

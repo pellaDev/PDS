@@ -27,10 +27,7 @@ export function Hero({
   ...props
 }: HeroSlots & React.ComponentProps<'div'>) {
   const heroStyle = image
-    ? {
-        ...style,
-        backgroundImage: `linear-gradient(to bottom, transparent, var(--pds-card-bg) var(--pds-hero-fade-stop)), url(${image})`,
-      }
+    ? { ...style, ['--pds-hero-image' as string]: 'url(' + image + ')' }
     : style;
 
   return (

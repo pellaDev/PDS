@@ -427,6 +427,9 @@ __DS_CORE_TOKENS__
   --pds-field-outline-bg: var(--pds-card-bg);
 }
 
+:root { --pds-surface-muted: var(--color-muted-foreground); }
+.dark { --pds-surface-muted: var(--color-muted-foreground); }
+
 :root { --pds-color-check-pass: var(--color-success); --pds-color-check-fail: var(--color-destructive); }
 
 :root { --pds-separator-solid: var(--color-separator); --pds-separator-image-h: none; --pds-separator-image-v: none; }

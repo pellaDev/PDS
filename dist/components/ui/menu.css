@@ -25,10 +25,8 @@
 
 .pds-menu-content,
 .pds-menu-sub-content {
-  background-color: var(
-    --color-popover
-  ); /* intentional: a listbox is a popover, not a surface; it reads its own step (AGENTS.md, section: Surface roles - base vs alternative) */
-  color: var(--color-popover-foreground);
+  background-color: var(--pds-card-bg);
+  color: var(--pds-surface-fg);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-dropDown);
 }
@@ -38,7 +36,7 @@
   font-weight: 300;
   font-size: var(--type-body2-size);
   line-height: var(--type-body2-lh);
-  color: var(--color-popover-foreground);
+  color: var(--pds-surface-fg);
   border-radius: var(--radius-md);
 }
 .pds-menu-item:hover:not([data-disabled]),

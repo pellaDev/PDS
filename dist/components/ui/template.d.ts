@@ -3,8 +3,14 @@ import './template.css';
 import './scrollbar.css';
 declare const Template: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLDivElement> & {
     header?: React.ReactNode;
+    headerOrder?: number;
+    headerHidden?: boolean;
     subHeader?: React.ReactNode;
+    subHeaderOrder?: number;
+    subHeaderHidden?: boolean;
     footer?: React.ReactNode;
+    footerOrder?: number;
+    footerHidden?: boolean;
     children: React.ReactNode;
 } & React.RefAttributes<HTMLDivElement>>;
 declare const TemplateHeader: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLDivElement> & React.RefAttributes<HTMLDivElement>>;
@@ -12,7 +18,12 @@ declare const TemplateFooter: React.ForwardRefExoticComponent<React.HTMLAttribut
 declare const TemplateSubHeader: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLDivElement> & React.RefAttributes<HTMLDivElement>>;
 type TemplateBodyProps = {
     sidebar?: React.ReactNode;
+    sidebarOrder?: number;
+    sidebarHidden?: boolean;
+    contentOrder?: number;
     rightSidebar?: React.ReactNode;
+    rightSidebarOrder?: number;
+    rightSidebarHidden?: boolean;
     defaultSidebarSize?: number;
     minSidebarSize?: number;
     defaultRightSidebarSize?: number;
@@ -25,6 +36,10 @@ type TemplateCanvasLayout = 'center' | 'full' | 'grid' | 'columns';
 declare const TemplateCanvas: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLDivElement> & {
     layout?: TemplateCanvasLayout;
     topBar?: React.ReactNode;
+    topBarOrder?: number;
+    topBarHidden?: boolean;
     bottomBar?: React.ReactNode;
+    bottomBarOrder?: number;
+    bottomBarHidden?: boolean;
 } & React.RefAttributes<HTMLDivElement>>;
 export { Template, TemplateHeader, TemplateSubHeader, TemplateFooter, TemplateBody, TemplateCanvas, };

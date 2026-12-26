@@ -113,7 +113,7 @@ function CardMedia({ image, cover = 'rectangular', children, className }: CardMe
       data-cover={cover}
       data-empty={empty ? 'true' : undefined}
       className={cn('[border-radius:inherit]', className)}
-      style={image ? { backgroundImage: 'url(' + image + ')' } : undefined}
+      style={image ? { ['--pds-card-image' as string]: 'url(' + image + ')' } : undefined}
     >
       {children}
     </div>

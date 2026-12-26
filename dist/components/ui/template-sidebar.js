@@ -5,9 +5,17 @@ import { cn } from "../../lib/utils";
 import { useIsMobile } from "../../hooks/use-mobile";
 import { ResizablePanel } from "./resizable";
 const TemplateSidebarLeft = React.forwardRef(
-  ({ defaultSize = 30, minSize = 20, className, children, ...props }, ref) => {
+  ({ defaultSize = 30, minSize = 20, order, className, children, ...props }, ref) => {
     if (useIsMobile()) {
-      return /* @__PURE__ */ jsx("div", { "data-slot": "template-offcanvas", className: cn("contents", className), children });
+      return /* @__PURE__ */ jsx(
+        "div",
+        {
+          "data-slot": "template-offcanvas",
+          className: cn("contents", className),
+          style: order !== void 0 ? { order } : void 0,
+          children
+        }
+      );
     }
     const panelClass = className ? { className } : {};
     return /* @__PURE__ */ jsx(
@@ -25,9 +33,17 @@ const TemplateSidebarLeft = React.forwardRef(
 );
 TemplateSidebarLeft.displayName = "TemplateSidebarLeft";
 const TemplateSidebarRight = React.forwardRef(
-  ({ defaultSize = 30, minSize = 20, className, children, ...props }, ref) => {
+  ({ defaultSize = 30, minSize = 20, order, className, children, ...props }, ref) => {
     if (useIsMobile()) {
-      return /* @__PURE__ */ jsx("div", { "data-slot": "template-offcanvas", className: cn("contents", className), children });
+      return /* @__PURE__ */ jsx(
+        "div",
+        {
+          "data-slot": "template-offcanvas",
+          className: cn("contents", className),
+          style: order !== void 0 ? { order } : void 0,
+          children
+        }
+      );
     }
     const panelClass = className ? { className } : {};
     return /* @__PURE__ */ jsx(

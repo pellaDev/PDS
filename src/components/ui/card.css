@@ -38,6 +38,14 @@
   border-top-right-radius: inherit;
 }
 
+.pds-card [data-slot='card-media'] {
+  background-image: var(--pds-card-image, none);
+}
+
+.pds-card [data-slot='card-media']:is(:active, [data-dragged]) {
+  background-image: var(--pds-card-image-alt, var(--pds-card-image, none));
+}
+
 .pds-card [data-slot='card-media'][data-cover='square'] {
   --pds-card-media-ratio: 1 / 1;
 }

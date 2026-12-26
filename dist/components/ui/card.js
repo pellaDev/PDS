@@ -93,7 +93,7 @@ function CardMedia({ image, cover = "rectangular", children, className }) {
       "data-cover": cover,
       "data-empty": empty ? "true" : void 0,
       className: cn("[border-radius:inherit]", className),
-      style: image ? { backgroundImage: "url(" + image + ")" } : void 0,
+      style: image ? { ["--pds-card-image"]: "url(" + image + ")" } : void 0,
       children
     }
   );

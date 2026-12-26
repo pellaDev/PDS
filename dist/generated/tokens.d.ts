@@ -260,7 +260,6 @@ export declare const tokens: {
         readonly deviceWidth: "24.375rem";
         readonly deviceHeight: "46.5rem";
         readonly deviceRadius: "2.5rem";
-        readonly deviceBezel: "0.5rem";
         readonly devicePadding: "0.75rem";
         readonly deviceStatusBar: "1.25rem";
         readonly deviceHomeIndicator: "0.25rem";

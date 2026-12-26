@@ -7,7 +7,7 @@
   --pds-calendar-number: var(--color-accent-foreground);
 }
 [data-slot='calendar'] [data-day][data-outside] button {
-  --pds-calendar-number: var(--color-muted-foreground);
+  --pds-calendar-number: var(--pds-surface-muted);
 }
 [data-slot='calendar'] [data-day] button[data-selected-single],
 [data-slot='calendar'] [data-day][data-range-start] button,

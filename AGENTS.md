@@ -424,6 +424,14 @@ for content, and a footer. This is the outer shell of a PDS app screen.
 | `TemplateBody` | `minSidebarSize` | number · default 20 | Minimum left panel width (%) |
 | `TemplateBody` | `defaultRightSidebarSize` / `minRightSidebarSize` | same as above | Right panel sizing |
 | `TemplateCanvas` | `layout` | `center` (default) · `full` · `grid` · `columns` | Content layout inside the canvas |
+| `Template` | `headerOrder` / `headerHidden` | number · default 1 / boolean · default false | Mobile order + visibility (below) |
+| `Template` | `subHeaderOrder` / `subHeaderHidden` | number · default 2 / boolean · default false | Mobile order + visibility (below) |
+| `Template` | `footerOrder` / `footerHidden` | number · default 8 / boolean · default false | Mobile order + visibility (below) |
+| `TemplateBody` | `sidebarOrder` / `sidebarHidden` | number · default 5 / boolean · default false | Mobile order + visibility (below) |
+| `TemplateBody` | `rightSidebarOrder` / `rightSidebarHidden` | number · default 6 / boolean · default false | Mobile order + visibility (below) |
+| `TemplateBody` | `contentOrder` | number · default 4 | Mobile order of the main content |
+| `TemplateCanvas` | `topBarOrder` / `topBarHidden` | number · default 3 / boolean · default false | Mobile order + visibility (below) |
+| `TemplateCanvas` | `bottomBarOrder` / `bottomBarHidden` | number · default 7 / boolean · default false | Mobile order + visibility (below) |
 
 ```tsx
 import {
@@ -457,6 +465,7 @@ export function AppFrame() {
 - With `layout="grid"` or `"columns"`, direct children of `TemplateCanvas` become grid cells; `"center"` centers a single column; `"full"` runs edge to edge.
 - An item that must span every column (prose that belongs to the page, not to one column) carries `data-span="all"`: `grid-column: 1 / -1` in the grid, `column-span: all` in the flow — Chromium-only, Firefox keeps it inside its column.
 - The gaps between panels are resizable drag handles; initial widths come from the size props above.
+- **Mobile order and visibility (below the shared breakpoint only).** Every piece carries an order number (default: header 1, subHeader 2, topBar 3, main 4, sidebar left 5, sidebar right 6, bottomBar 7, footer 8) and a hidden flag, distinct from presence: a hidden piece does not render on mobile at all — the host serves it with a dedicated mobile component, or opens it from a menu button — while desktop renders it unchanged. Order is applied as flex `order` on mobile (and the `TemplateBody` mobile branch sorts its pieces by it), so the desktop DOM is untouched. Pass the numbers when a screen needs a different mobile sequence; omit them and the default above holds.
 
 ### Standalone sidebars (template-sidebar)
 

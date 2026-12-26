@@ -9,6 +9,8 @@ import { useIsMobile } from '../../hooks/use-mobile';
 import { ResizablePanel } from './resizable';
 
 type TemplateSidebarProps = React.HTMLAttributes<HTMLDivElement> & {
+  order?: number;
+
   defaultSize?: number;
 
   minSize?: number;
@@ -16,10 +18,14 @@ type TemplateSidebarProps = React.HTMLAttributes<HTMLDivElement> & {
 };
 
 const TemplateSidebarLeft = React.forwardRef<ImperativePanelHandle, TemplateSidebarProps>(
-  ({ defaultSize = 30, minSize = 20, className, children, ...props }, ref) => {
+  ({ defaultSize = 30, minSize = 20, order, className, children, ...props }, ref) => {
     if (useIsMobile()) {
       return (
-        <div data-slot="template-offcanvas" className={cn('contents', className)}>
+        <div
+          data-slot="template-offcanvas"
+          className={cn('contents', className)}
+          style={order !== undefined ? { order } : undefined}
+        >
           {children}
         </div>
       );
@@ -42,10 +48,14 @@ const TemplateSidebarLeft = React.forwardRef<ImperativePanelHandle, TemplateSide
 TemplateSidebarLeft.displayName = 'TemplateSidebarLeft';
 
 const TemplateSidebarRight = React.forwardRef<ImperativePanelHandle, TemplateSidebarProps>(
-  ({ defaultSize = 30, minSize = 20, className, children, ...props }, ref) => {
+  ({ defaultSize = 30, minSize = 20, order, className, children, ...props }, ref) => {
     if (useIsMobile()) {
       return (
-        <div data-slot="template-offcanvas" className={cn('contents', className)}>
+        <div
+          data-slot="template-offcanvas"
+          className={cn('contents', className)}
+          style={order !== undefined ? { order } : undefined}
+        >
           {children}
         </div>
       );

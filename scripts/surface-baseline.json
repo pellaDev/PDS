@@ -2,7 +2,7 @@
   "$description": "Baseline snapshot for scripts/check-surface.mjs. A container background inside src/components/ui/ must read a surface ROLE (bg-surface, bg-surface-card, bg-surface-canvas, bg-surface-field, text-surface-fg), never a static palette step, because base and alternative are places, not colors. Every hit here is recorded so the gate fails on NEW static fills. token-faithful = the token export itself declares a fixed palette step for that component, so the line is correct. pending-role = the line should read a role and is recorded as debt: fixing it changes dark-mode rendering, so it is a design decision, not a mechanical rewrite. The baseline may only shrink.",
   "generatedBy": "scripts/check-surface.mjs baseline mode",
   "scannedAt": "2026-10-29",
-  "total": 20,
+  "total": 18,
   "files": {
     "alert-dialog.tsx": {
       "kind": "pending-role",
@@ -59,15 +59,6 @@
       ],
       "marked": 0
     },
-    "menu.css": {
-      "kind": "pending-role",
-      "note": "listbox is a popover container, hardcoded step",
-      "count": 1,
-      "lines": [
-        53
-      ],
-      "marked": 1
-    },
     "pagination.css": {
       "kind": "token-faithful",
       "note": "the export declares fixed palette steps for the pagination cells",
@@ -108,15 +99,6 @@
       "lines": [
         95,
         108
-      ],
-      "marked": 0
-    },
-    "toggle.css": {
-      "kind": "token-faithful",
-      "note": "fill tone container = graySoft canon; the alternative-surface rule is the alternative by definition",
-      "count": 1,
-      "lines": [
-        18
       ],
       "marked": 0
     }

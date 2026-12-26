@@ -284,7 +284,6 @@ const tokens = {
     "deviceWidth": "24.375rem",
     "deviceHeight": "46.5rem",
     "deviceRadius": "2.5rem",
-    "deviceBezel": "0.5rem",
     "devicePadding": "0.75rem",
     "deviceStatusBar": "1.25rem",
     "deviceHomeIndicator": "0.25rem",
