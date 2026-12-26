@@ -11,13 +11,10 @@ import './scrollbar.css';
 
 type TemplateProps = React.HTMLAttributes<HTMLDivElement> & {
   header?: React.ReactNode;
-  headerOrder?: number;
   headerHidden?: boolean;
   subHeader?: React.ReactNode;
-  subHeaderOrder?: number;
   subHeaderHidden?: boolean;
   footer?: React.ReactNode;
-  footerOrder?: number;
   footerHidden?: boolean;
   children: React.ReactNode;
 };
@@ -27,13 +24,10 @@ const Template = React.forwardRef<HTMLDivElement, TemplateProps>(
     {
       className,
       header,
-      headerOrder = 1,
       headerHidden = false,
       subHeader,
-      subHeaderOrder = 2,
       subHeaderHidden = false,
       footer,
-      footerOrder = 8,
       footerHidden = false,
       children,
       ...props
@@ -71,22 +65,13 @@ const Template = React.forwardRef<HTMLDivElement, TemplateProps>(
         className={cn('flex h-full min-h-0 flex-col', className)}
         {...props}
       >
-        {header && !(isMobile && headerHidden) ? (
-          <TemplateHeader style={isMobile ? { order: headerOrder } : undefined}>
-            {header}
-          </TemplateHeader>
-        ) : null}
+        {}
+        {header && !(isMobile && headerHidden) ? <TemplateHeader>{header}</TemplateHeader> : null}
         {subHeader && !(isMobile && subHeaderHidden) ? (
-          <TemplateSubHeader style={isMobile ? { order: subHeaderOrder } : undefined}>
-            {subHeader}
-          </TemplateSubHeader>
+          <TemplateSubHeader>{subHeader}</TemplateSubHeader>
         ) : null}
         {children}
-        {footer && !(isMobile && footerHidden) ? (
-          <TemplateFooter style={isMobile ? { order: footerOrder } : undefined}>
-            {footer}
-          </TemplateFooter>
-        ) : null}
+        {footer && !(isMobile && footerHidden) ? <TemplateFooter>{footer}</TemplateFooter> : null}
       </div>
     );
   },

@@ -75,9 +75,17 @@ function MenuRoot({
     onChange: onOpenChange
   });
   const triggerRef = React.useRef(null);
+  const lastOutsideCloseRef = React.useRef(0);
   const [contextPoint, setContextPoint] = React.useState(null);
   const runtime = React.useMemo(
-    () => ({ open: isOpen, setOpen: setIsOpen, triggerRef, contextPoint, setContextPoint }),
+    () => ({
+      open: isOpen,
+      setOpen: setIsOpen,
+      triggerRef,
+      contextPoint,
+      setContextPoint,
+      lastOutsideCloseRef
+    }),
     [isOpen, setIsOpen, contextPoint, setContextPoint]
   );
   return /* @__PURE__ */ jsx(MenuContext.Provider, { value: mode, children: /* @__PURE__ */ jsx(MenuRuntimeContext.Provider, { value: runtime, children: /* @__PURE__ */ jsx(RovingFocusProvider, { options: { orientation: "vertical", loop: true }, children: /* @__PURE__ */ jsx("div", { "data-mode": mode, ...rest, children }) }) }) });
@@ -100,7 +108,8 @@ function MenuTrigger({
     "aria-expanded": runtime.open,
     onClick: composeClick(rest.onClick, () => {
       if (mode === "dropdown") {
-        runtime.setOpen(true);
+        if (Date.now() - runtime.lastOutsideCloseRef.current < 350) return;
+        runtime.setOpen((prev) => !prev);
         runtime.setContextPoint(null);
       }
     }),
@@ -192,6 +201,7 @@ function MenuContent({
       const target = event.target;
       if (contentRef.current?.contains(target)) return;
       if (runtime.triggerRef.current?.contains(target)) return;
+      runtime.lastOutsideCloseRef.current = Date.now();
       runtime.setOpen(false);
     };
     const onKeyDown = (event) => {
@@ -477,7 +487,7 @@ function MenuSubTrigger({
       }
       if (event.key === "Enter") {
         event.preventDefault();
-        sub.setOpen(!sub.open);
+        sub.setOpen((prev) => !prev);
       }
     }
   );
@@ -493,7 +503,7 @@ function MenuSubTrigger({
       onMouseDown: rovingProps.onMouseDown,
       onFocus: rovingProps.onFocus,
       onKeyDown: handleKeyDown,
-      onClick: () => sub.setOpen(!sub.open),
+      onClick: () => sub.setOpen((prev) => !prev),
       className: classes,
       ...rest,
       children: [

@@ -424,9 +424,7 @@ for content, and a footer. This is the outer shell of a PDS app screen.
 | `TemplateBody` | `minSidebarSize` | number · default 20 | Minimum left panel width (%) |
 | `TemplateBody` | `defaultRightSidebarSize` / `minRightSidebarSize` | same as above | Right panel sizing |
 | `TemplateCanvas` | `layout` | `center` (default) · `full` · `grid` · `columns` | Content layout inside the canvas |
-| `Template` | `headerOrder` / `headerHidden` | number · default 1 / boolean · default false | Mobile order + visibility (below) |
-| `Template` | `subHeaderOrder` / `subHeaderHidden` | number · default 2 / boolean · default false | Mobile order + visibility (below) |
-| `Template` | `footerOrder` / `footerHidden` | number · default 8 / boolean · default false | Mobile order + visibility (below) |
+| `Template` | `headerHidden` / `subHeaderHidden` / `footerHidden` | boolean · default false | Mobile visibility only: a hidden frame slot does not render on mobile; desktop renders unchanged. Frame slots keep DOM order |
 | `TemplateBody` | `sidebarOrder` / `sidebarHidden` | number · default 5 / boolean · default false | Mobile order + visibility (below) |
 | `TemplateBody` | `rightSidebarOrder` / `rightSidebarHidden` | number · default 6 / boolean · default false | Mobile order + visibility (below) |
 | `TemplateBody` | `contentOrder` | number · default 4 | Mobile order of the main content |

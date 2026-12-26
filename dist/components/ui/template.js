@@ -11,13 +11,10 @@ const Template = React.forwardRef(
   ({
     className,
     header,
-    headerOrder = 1,
     headerHidden = false,
     subHeader,
-    subHeaderOrder = 2,
     subHeaderHidden = false,
     footer,
-    footerOrder = 8,
     footerHidden = false,
     children,
     ...props
@@ -53,10 +50,10 @@ const Template = React.forwardRef(
         className: cn("flex h-full min-h-0 flex-col", className),
         ...props,
         children: [
-          header && !(isMobile && headerHidden) ? /* @__PURE__ */ jsx(TemplateHeader, { style: isMobile ? { order: headerOrder } : void 0, children: header }) : null,
-          subHeader && !(isMobile && subHeaderHidden) ? /* @__PURE__ */ jsx(TemplateSubHeader, { style: isMobile ? { order: subHeaderOrder } : void 0, children: subHeader }) : null,
+          header && !(isMobile && headerHidden) ? /* @__PURE__ */ jsx(TemplateHeader, { children: header }) : null,
+          subHeader && !(isMobile && subHeaderHidden) ? /* @__PURE__ */ jsx(TemplateSubHeader, { children: subHeader }) : null,
           children,
-          footer && !(isMobile && footerHidden) ? /* @__PURE__ */ jsx(TemplateFooter, { style: isMobile ? { order: footerOrder } : void 0, children: footer }) : null
+          footer && !(isMobile && footerHidden) ? /* @__PURE__ */ jsx(TemplateFooter, { children: footer }) : null
         ]
       }
     );

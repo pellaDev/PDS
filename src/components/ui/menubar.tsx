@@ -18,8 +18,9 @@ import './scrollbar.css';
 
 const MenubarRootContext = React.createContext<{
   activeMenuId: string | null;
-  setActiveMenuId: (id: string | null) => void;
-}>({ activeMenuId: null, setActiveMenuId: () => {} });
+  setActiveMenuId: (next: string | null | ((prev: string | null) => string | null)) => void;
+  lastOutsideCloseRef: React.RefObject<number>;
+}>({ activeMenuId: null, setActiveMenuId: () => {}, lastOutsideCloseRef: { current: 0 } });
 const MenubarMenuContext = React.createContext<{
   id: string;
   triggerRef: React.RefObject<HTMLElement | null>;
@@ -73,8 +74,9 @@ const Menubar = React.forwardRef<
 >((props: { className?: string; children?: React.ReactNode } & Record<string, unknown>, ref) => {
   const { className, children, ...rest } = props;
   const [activeMenuId, setActiveMenuId] = React.useState<string | null>(null);
+  const lastOutsideCloseRef = React.useRef<number>(0);
   return (
-    <MenubarRootContext.Provider value={{ activeMenuId, setActiveMenuId }}>
+    <MenubarRootContext.Provider value={{ activeMenuId, setActiveMenuId, lastOutsideCloseRef }}>
       <RovingFocusProvider options={{ orientation: 'horizontal', loop: true }}>
         <div
           ref={ref}
@@ -129,7 +131,10 @@ const MenubarTrigger = React.forwardRef<
       onMouseDown={rovingProps.onMouseDown}
       onFocus={rovingProps.onFocus}
       onKeyDown={handleKeyDown}
-      onClick={() => root.setActiveMenuId(isActive ? null : menu.id)}
+      onClick={() => {
+        if (Date.now() - root.lastOutsideCloseRef.current < 350) return;
+        root.setActiveMenuId((prev: string | null) => (prev === menu.id ? null : menu.id));
+      }}
       className={classes}
       {...(rest as React.HTMLAttributes<HTMLButtonElement>)}
     >
@@ -307,6 +312,7 @@ const MenubarContent = React.forwardRef<
         const target = event.target as Node;
         if (contentRef.current?.contains(target)) return;
         if (menu.triggerRef.current?.contains(target)) return;
+        root.lastOutsideCloseRef.current = Date.now();
         root.setActiveMenuId(null);
       };
       const onKeyDown = (event: KeyboardEvent) => {

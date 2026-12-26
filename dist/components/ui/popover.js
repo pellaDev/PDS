@@ -83,16 +83,20 @@ const Popover = ({
   });
   const triggerRef = React.useRef(null);
   const anchorRef = React.useRef(null);
+  const lastOutsideCloseRef = React.useRef(0);
   const value = React.useMemo(
-    () => ({ open: isOpen, setOpen, triggerRef, anchorRef }),
+    () => ({ open: isOpen, setOpen, triggerRef, anchorRef, lastOutsideCloseRef }),
     [isOpen, setOpen]
   );
   return /* @__PURE__ */ jsx(PopoverContext.Provider, { value, children });
 };
 const PopoverTrigger = React.forwardRef((props, forwardedRef) => {
   const { asChild, children, onClick, ...triggerProps } = props;
-  const { open, setOpen, triggerRef } = usePopoverContext();
-  const toggle = () => setOpen(!open);
+  const { open, setOpen, triggerRef, lastOutsideCloseRef } = usePopoverContext();
+  const toggle = () => {
+    if (Date.now() - lastOutsideCloseRef.current < 350) return;
+    setOpen((prev) => !prev);
+  };
   const handleClick = composeClick(onClick, toggle);
   const composedRef = composeRefs(forwardedRef, triggerRef);
   const ariaProps = {
@@ -122,7 +126,7 @@ const PopoverContent = React.forwardRef(
     children,
     ...contentProps
   }, forwardedRef) => {
-    const { open, setOpen, triggerRef, anchorRef } = usePopoverContext();
+    const { open, setOpen, triggerRef, anchorRef, lastOutsideCloseRef } = usePopoverContext();
     const portalContainer = useDevicePortal();
     const contentRef = React.useRef(null);
     const [geometry, setGeometry] = React.useState({
@@ -195,6 +199,7 @@ const PopoverContent = React.forwardRef(
         if (contentRef.current?.contains(target)) return;
         if (triggerRef.current?.contains(target)) return;
         if (anchorRef.current?.contains(target)) return;
+        lastOutsideCloseRef.current = Date.now();
         setOpen(false);
       };
       const handleKeyDown = (event) => {

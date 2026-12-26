@@ -3,13 +3,10 @@ import './template.css';
 import './scrollbar.css';
 declare const Template: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLDivElement> & {
     header?: React.ReactNode;
-    headerOrder?: number;
     headerHidden?: boolean;
     subHeader?: React.ReactNode;
-    subHeaderOrder?: number;
     subHeaderHidden?: boolean;
     footer?: React.ReactNode;
-    footerOrder?: number;
     footerHidden?: boolean;
     children: React.ReactNode;
 } & React.RefAttributes<HTMLDivElement>>;

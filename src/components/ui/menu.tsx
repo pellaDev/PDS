@@ -29,6 +29,7 @@ interface MenuRuntime {
   triggerRef: React.RefObject<HTMLElement | null>;
   contextPoint: { x: number; y: number } | null;
   setContextPoint: (point: { x: number; y: number } | null) => void;
+  lastOutsideCloseRef: React.RefObject<number>;
 }
 const MenuRuntimeContext = React.createContext<MenuRuntime | null>(null);
 
@@ -107,9 +108,17 @@ function MenuRoot({
     onChange: onOpenChange,
   });
   const triggerRef = React.useRef<HTMLElement | null>(null);
+  const lastOutsideCloseRef = React.useRef<number>(0);
   const [contextPoint, setContextPoint] = React.useState<{ x: number; y: number } | null>(null);
   const runtime = React.useMemo<MenuRuntime>(
-    () => ({ open: isOpen, setOpen: setIsOpen, triggerRef, contextPoint, setContextPoint }),
+    () => ({
+      open: isOpen,
+      setOpen: setIsOpen,
+      triggerRef,
+      contextPoint,
+      setContextPoint,
+      lastOutsideCloseRef,
+    }),
     [isOpen, setIsOpen, contextPoint, setContextPoint],
   );
   return (
@@ -150,7 +159,8 @@ function MenuTrigger({
     'aria-expanded': runtime.open,
     onClick: composeClick((rest as any).onClick, () => {
       if (mode === 'dropdown') {
-        runtime.setOpen(true);
+        if (Date.now() - runtime.lastOutsideCloseRef.current < 350) return;
+        runtime.setOpen((prev: boolean) => !prev);
         runtime.setContextPoint(null);
       }
     }),
@@ -278,6 +288,7 @@ function MenuContent({
       const target = event.target as Node;
       if (contentRef.current?.contains(target)) return;
       if (runtime.triggerRef.current?.contains(target)) return;
+      runtime.lastOutsideCloseRef.current = Date.now();
       runtime.setOpen(false);
     };
     const onKeyDown = (event: KeyboardEvent) => {
@@ -600,7 +611,7 @@ function MenuShortcut({ className, ...rest }: React.HTMLAttributes<HTMLSpanEleme
 
 const MenuSubContext = React.createContext<{
   open: boolean;
-  setOpen: (open: boolean) => void;
+  setOpen: (next: boolean | ((prev: boolean) => boolean)) => void;
   triggerRef: React.RefObject<HTMLElement | null>;
 }>({ open: false, setOpen: () => {}, triggerRef: { current: null } });
 
@@ -645,7 +656,7 @@ function MenuSubTrigger({
       }
       if (event.key === 'Enter') {
         event.preventDefault();
-        sub.setOpen(!sub.open);
+        sub.setOpen((prev: boolean) => !prev);
       }
     },
   );
@@ -660,7 +671,7 @@ function MenuSubTrigger({
       onMouseDown={rovingProps.onMouseDown}
       onFocus={rovingProps.onFocus}
       onKeyDown={handleKeyDown}
-      onClick={() => sub.setOpen(!sub.open)}
+      onClick={() => sub.setOpen((prev: boolean) => !prev)}
       className={classes}
       {...(rest as React.HTMLAttributes<HTMLDivElement>)}
     >
