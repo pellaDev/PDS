@@ -5,9 +5,11 @@ import { cn } from '../../lib/utils';
 import { usePdsConfig } from '../../config';
 import { Button } from './button';
 import { growToContent } from './field';
+import { Separator } from './separator';
 import './chat-input.css';
 
 function ChatInputTopbar({
+  icon,
   actions,
   collapsible = false,
   open,
@@ -19,6 +21,8 @@ function ChatInputTopbar({
   children,
   ...props
 }: React.ComponentProps<'div'> & {
+  icon?: React.ReactNode;
+
   actions?: React.ReactNode;
 
   collapsible?: boolean;
@@ -50,6 +54,14 @@ function ChatInputTopbar({
       {...props}
     >
       <div data-slot="chat-input-topbar-header" className="pds-chat-input-topbar-header">
+        {icon ? (
+          <span
+            data-slot="chat-input-topbar-tile"
+            className="pds-chat-input-topbar-tile rounded-full"
+          >
+            {icon}
+          </span>
+        ) : null}
         <div data-slot="chat-input-topbar-content" className="pds-chat-input-topbar-content">
           {children}
         </div>
@@ -76,13 +88,17 @@ function ChatInputTopbar({
         ) : null}
       </div>
       {collapsible && isOpen && panel ? (
-        <div
-          id={panelId}
-          data-slot="chat-input-topbar-panel"
-          className="pds-chat-input-topbar-panel"
-        >
-          {panel}
-        </div>
+        <>
+          {}
+          <Separator data-slot="chat-input-topbar-seam" className="pds-chat-input-topbar-seam" />
+          <div
+            id={panelId}
+            data-slot="chat-input-topbar-panel"
+            className="pds-chat-input-topbar-panel"
+          >
+            {panel}
+          </div>
+        </>
       ) : null}
     </div>
   );

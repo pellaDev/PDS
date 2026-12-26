@@ -94,10 +94,6 @@
   border: var(--dim-ssss) solid var(--color-primary);
 }
 
-.pds-chat-input[data-topbar][data-field-style='outline'] .pds-chat-input-field {
-  background: var(--pds-card-bg);
-}
-
 .pds-chat-input-topbar {
   display: flex;
   flex-direction: column;
@@ -154,6 +150,41 @@
   align-items: center;
   gap: var(--dim-sss);
   flex-shrink: 0;
+}
+
+.pds-chat-input-topbar-tile {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--dim-llll);
+  height: var(--dim-llll);
+  background-color: var(--pds-field-fill-bg);
+  color: var(--pds-surface-fg);
+}
+
+.pds-chat-input-topbar-tile svg {
+  width: var(--dim-mmmm);
+  height: var(--dim-mmmm);
+}
+
+.pds-chat-input-topbar .pds-chat-input-topbar-seam {
+  width: calc(100% + 2 * var(--dim-s));
+  margin-inline: calc(-1 * var(--dim-s));
+}
+
+.pds-chat-input-topbar-row {
+  display: flex;
+  align-items: center;
+  gap: var(--dim-s);
+  min-width: 0;
+}
+
+.pds-chat-input-topbar-dot {
+  flex-shrink: 0;
+  width: var(--dim-ss);
+  height: var(--dim-ss);
+  background-color: var(--color-muted-foreground);
 }
 
 .pds-chat-input-action:not([data-pill]) {

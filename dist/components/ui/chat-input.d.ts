@@ -1,7 +1,8 @@
 import * as React from 'react';
 import { Button } from './button';
 import './chat-input.css';
-declare function ChatInputTopbar({ actions, collapsible, open, defaultOpen, onOpenChange, panel, triggerLabel, className, children, ...props }: React.ComponentProps<'div'> & {
+declare function ChatInputTopbar({ icon, actions, collapsible, open, defaultOpen, onOpenChange, panel, triggerLabel, className, children, ...props }: React.ComponentProps<'div'> & {
+    icon?: React.ReactNode;
     actions?: React.ReactNode;
     collapsible?: boolean;
     open?: boolean;

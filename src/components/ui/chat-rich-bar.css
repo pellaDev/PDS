@@ -78,6 +78,11 @@
   transform: rotate(180deg);
 }
 
+.pds-chat-rich-bar .pds-chat-rich-bar-seam {
+  width: calc(100% - 2 * var(--dim-mm));
+  margin-inline: var(--dim-mm);
+}
+
 .pds-chat-rich-bar-children {
   min-width: 0;
   padding: var(--dim-s) var(--dim-mm);

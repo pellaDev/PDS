@@ -5,8 +5,10 @@ import { cn } from "../../lib/utils";
 import { usePdsConfig } from "../../config";
 import { Button } from "./button";
 import { growToContent } from "./field";
+import { Separator } from "./separator";
 import "./chat-input.css";
 function ChatInputTopbar({
+  icon,
   actions,
   collapsible = false,
   open,
@@ -36,6 +38,14 @@ function ChatInputTopbar({
       ...props,
       children: [
         /* @__PURE__ */ jsxs("div", { "data-slot": "chat-input-topbar-header", className: "pds-chat-input-topbar-header", children: [
+          icon ? /* @__PURE__ */ jsx(
+            "span",
+            {
+              "data-slot": "chat-input-topbar-tile",
+              className: "pds-chat-input-topbar-tile rounded-full",
+              children: icon
+            }
+          ) : null,
           /* @__PURE__ */ jsx("div", { "data-slot": "chat-input-topbar-content", className: "pds-chat-input-topbar-content", children }),
           actions ? /* @__PURE__ */ jsx("div", { "data-slot": "chat-input-topbar-actions", className: "pds-chat-input-topbar-actions", children: actions }) : null,
           collapsible ? /* @__PURE__ */ jsx(
@@ -55,15 +65,18 @@ function ChatInputTopbar({
             }
           ) : null
         ] }),
-        collapsible && isOpen && panel ? /* @__PURE__ */ jsx(
-          "div",
-          {
-            id: panelId,
-            "data-slot": "chat-input-topbar-panel",
-            className: "pds-chat-input-topbar-panel",
-            children: panel
-          }
-        ) : null
+        collapsible && isOpen && panel ? /* @__PURE__ */ jsxs(Fragment, { children: [
+          /* @__PURE__ */ jsx(Separator, { "data-slot": "chat-input-topbar-seam", className: "pds-chat-input-topbar-seam" }),
+          /* @__PURE__ */ jsx(
+            "div",
+            {
+              id: panelId,
+              "data-slot": "chat-input-topbar-panel",
+              className: "pds-chat-input-topbar-panel",
+              children: panel
+            }
+          )
+        ] }) : null
       ]
     }
   );
