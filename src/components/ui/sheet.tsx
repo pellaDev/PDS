@@ -5,8 +5,9 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { X } from 'lucide-react';
 
 import { cn } from '../../lib/utils';
-import { useDevicePortal } from '../../hooks/use-mobile';
+import { useDevicePortal, useIsMobile } from '../../hooks/use-mobile';
 import { useSwipeDismiss } from '../../hooks/use-swipe-dismiss';
+import { useEdgeSwipeOpen } from '../../hooks/use-edge-swipe-open';
 import {
   ModalProvider,
   ModalTrigger,
@@ -16,6 +17,7 @@ import {
   ModalClose,
   ModalTitle,
   ModalDescription,
+  useModalContext,
 } from '../../lib/modal';
 
 import './scrollbar.css';
@@ -50,6 +52,53 @@ function SheetPortal({
 
 const SheetTrigger = ModalTrigger;
 const SheetClose = ModalClose;
+
+const SheetEdgeTrigger = React.forwardRef<
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement> & { side?: 'left' | 'right' }
+>(({ side = 'right', className, ...props }, ref) => {
+  const { isOpen, open } = useModalContext();
+  const isMobile = useIsMobile();
+  const portalContainer = useDevicePortal();
+  const onPointerDown = useEdgeSwipeOpen({ side, onOpen: open });
+  if (!isMobile || isOpen) return null;
+  const edgeClass = side === 'left' ? 'left-0' : 'right-0';
+  return (
+    <ModalPortal container={portalContainer}>
+      <div
+        ref={ref}
+        role="button"
+        tabIndex={0}
+        data-side={side}
+        data-pds-sheet-edge="true"
+        aria-label={props['aria-label'] ?? `Open sheet from the ${side} edge`}
+        className={cn(
+          'fixed inset-y-0 z-50 w-[var(--touch-min)] touch-pan-y group outline-none',
+          edgeClass,
+          className,
+        )}
+        {...props}
+        onPointerDown={onPointerDown}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            open();
+          }
+        }}
+      >
+        <span
+          aria-hidden="true"
+          data-pds-sheet-edge-bar="true"
+          className={cn(
+            'absolute inset-y-0 w-[var(--dim-ss)] bg-foreground opacity-40 transition-opacity group-active:opacity-70',
+            edgeClass,
+          )}
+        />
+      </div>
+    </ModalPortal>
+  );
+});
+SheetEdgeTrigger.displayName = 'SheetEdgeTrigger';
 
 const SheetOverlay = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
@@ -205,6 +254,7 @@ export {
   SheetOverlay,
   SheetTrigger,
   SheetClose,
+  SheetEdgeTrigger,
   SheetContent,
   SheetHeader,
   SheetFooter,

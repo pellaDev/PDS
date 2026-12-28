@@ -1,0 +1,184 @@
+.pds-cylinder {
+  --pds-cylinder-h: var(--dim-llll);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.pds-cylinder[data-size='mini'] {
+  --pds-cylinder-h: var(--dim-mm);
+}
+
+@media (max-width: 48rem) {
+  .pds-cylinder:not([data-size='mini']) {
+    --pds-cylinder-h: var(--dim-lll);
+  }
+}
+
+[data-slot='device-content'] .pds-cylinder:not([data-size='mini']) {
+  --pds-cylinder-h: var(--dim-lll);
+}
+
+.pds-cylinder-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--dim-sss);
+  height: var(--pds-cylinder-h);
+  box-sizing: border-box;
+  padding: 0 var(--dim-ss);
+  background-color: var(--pds-card-bg);
+  color: var(--pds-surface-fg);
+  border: 1px solid var(--pds-container-border-color);
+  border-radius: var(--radius-lg);
+  font-family: var(--pds-font-sans);
+  font-weight: 300;
+  font-size: var(--type-body2-size);
+  line-height: var(--type-body2-lh);
+  cursor: pointer;
+  text-align: left;
+}
+
+.pds-cylinder-bar:disabled {
+  opacity: var(--opacity-disabled);
+  pointer-events: none;
+}
+
+.pds-cylinder-bar:focus-visible {
+  outline: 1px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.pds-cylinder-dot {
+  flex-shrink: 0;
+  width: var(--dim-ss);
+  height: var(--dim-ss);
+  border-radius: 100%;
+  background-color: color-mix(in srgb, var(--pds-surface-fg) 40%, transparent);
+}
+
+.pds-cylinder-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pds-cylinder-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.pds-cylinder-indicator svg {
+  width: calc(var(--dim-mmmm) / 2);
+  height: calc(var(--dim-mmmm) / 2);
+  display: block;
+}
+
+.pds-cylinder-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--pds-cylinder-h) * -1.5);
+  z-index: 50;
+  height: calc(var(--pds-cylinder-h) * 4);
+  overflow: hidden;
+  touch-action: none;
+
+  animation: pds-cylinder-panel-in var(--duration-base) var(--ease-standard);
+
+  mask-image: linear-gradient(to bottom, transparent 0%, black 25%, black 75%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 25%,
+    black 75%,
+    transparent 100%
+  );
+}
+
+.pds-cylinder-track {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  transform: translateY(calc(var(--pds-cylinder-h) * -0.5));
+}
+
+.pds-cylinder-row {
+  display: flex;
+  align-items: center;
+  gap: var(--dim-sss);
+  height: var(--pds-cylinder-h);
+  box-sizing: border-box;
+  padding: 0 var(--dim-ss);
+  background-color: var(--pds-card-bg);
+  color: color-mix(in srgb, var(--pds-surface-fg) 65%, transparent);
+  border: 1px solid var(--pds-container-border-color);
+  border-radius: var(--radius-lg);
+  font-family: var(--pds-font-sans);
+  font-weight: 300;
+  font-size: var(--type-body2-size);
+  line-height: var(--type-body2-lh);
+  cursor: pointer;
+  outline: none;
+
+  align-self: center;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard),
+    width var(--duration-fast) var(--ease-standard);
+}
+
+.pds-cylinder-row:focus-visible {
+  outline: 1px solid var(--color-ring);
+  outline-offset: -1px;
+}
+
+.pds-cylinder-row[data-position='above'],
+.pds-cylinder-row[data-position='below'] {
+  width: calc(100% - var(--dim-ss) * 2);
+  background-color: var(--pds-card-bg);
+  color: color-mix(in srgb, var(--pds-surface-fg) 65%, transparent);
+}
+.pds-cylinder-row[data-position='ghost-above'],
+.pds-cylinder-row[data-position='ghost-below'] {
+  width: calc(100% - var(--dim-ss) * 4);
+}
+
+.pds-cylinder-row[data-position='ghost-above'],
+.pds-cylinder-row[data-position='ghost-below'] {
+  background-color: var(--pds-card-bg);
+  color: color-mix(in srgb, var(--pds-surface-fg) 65%, transparent);
+}
+
+.pds-cylinder-row[data-position='middle'] {
+  width: 100%;
+  background-color: color-mix(in srgb, var(--pds-card-bg) 40%, var(--color-white-pure) 60%);
+  box-shadow: inset 2px 0 0 var(--color-primary);
+  color: var(--pds-surface-fg);
+  opacity: 1;
+}
+
+.pds-cylinder-row-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@keyframes pds-cylinder-panel-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

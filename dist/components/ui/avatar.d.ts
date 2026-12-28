@@ -7,6 +7,7 @@ declare const Avatar: React.ForwardRefExoticComponent<Omit<React.DetailedHTMLPro
     shape?: "circle" | "roundedSquare" | null | undefined;
     interactive?: "static" | "interactive" | null | undefined;
     state?: "default" | "error" | "loading" | null | undefined;
+    blurred?: boolean | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string> & React.RefAttributes<HTMLSpanElement>>;
 declare const AvatarImage: React.ForwardRefExoticComponent<Omit<React.DetailedHTMLProps<React.ImgHTMLAttributes<HTMLImageElement>, HTMLImageElement>, "ref"> & {
     src: string;

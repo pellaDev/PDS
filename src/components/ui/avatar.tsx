@@ -96,14 +96,16 @@ const avatarVariants = cva('pds-avatar relative flex shrink-0 overflow-hidden bg
 
       loading: '',
     },
+
+    blurred: { true: '', false: '' },
   },
-  defaultVariants: { size: 'default', shape: 'circle', interactive: 'static' },
+  defaultVariants: { size: 'default', shape: 'circle', interactive: 'static', blurred: false },
 });
 
 const Avatar = React.forwardRef<
   HTMLSpanElement,
   React.ComponentPropsWithoutRef<'span'> & VariantProps<typeof avatarVariants>
->(({ className, size, shape, interactive, state, ...props }, ref) => {
+>(({ className, size, shape, interactive, state, blurred, ...props }, ref) => {
   const stackShape = React.useContext(AvatarStackShapeContext);
   const resolvedShape = shape ?? stackShape;
 
@@ -118,9 +120,10 @@ const Avatar = React.forwardRef<
         data-shape={resolvedShape}
         data-interactive={interactive === 'interactive' ? true : undefined}
         data-state={state}
+        data-blurred={blurred === true ? true : undefined}
         {...(interactive === 'interactive' ? { role: 'button', tabIndex: 0 } : {})}
         className={cn(
-          avatarVariants({ size, shape: resolvedShape, interactive, state, className }),
+          avatarVariants({ size, shape: resolvedShape, interactive, state, blurred, className }),
         )}
         {...props}
       />

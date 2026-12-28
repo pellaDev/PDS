@@ -55,6 +55,13 @@
   object-fit: var(--pds-avatar-object-fit, cover);
 }
 
+.pds-avatar[data-blurred='true'] {
+  --pds-avatar-blur: var(--dim-sss);
+}
+.pds-avatar[data-blurred='true'] > * {
+  filter: blur(var(--pds-avatar-blur));
+}
+
 .pds-avatar [data-slot='avatar-icon'] svg {
   width: calc(var(--avatar-size) * 0.6);
   height: calc(var(--avatar-size) * 0.6);

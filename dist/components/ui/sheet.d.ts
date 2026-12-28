@@ -19,6 +19,9 @@ declare const SheetClose: React.ForwardRefExoticComponent<React.HTMLAttributes<H
     asChild?: boolean;
     children?: React.ReactNode;
 } & React.RefAttributes<HTMLButtonElement>>;
+declare const SheetEdgeTrigger: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLDivElement> & {
+    side?: "left" | "right";
+} & React.RefAttributes<HTMLDivElement>>;
 declare const SheetOverlay: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLDivElement> & React.RefAttributes<HTMLDivElement>>;
 declare const sheetVariants: (props?: ({
     size?: "default" | "large" | null | undefined;
@@ -40,4 +43,4 @@ declare const SheetFooter: {
 };
 declare const SheetTitle: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLHeadingElement> & React.RefAttributes<HTMLHeadingElement>>;
 declare const SheetDescription: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLParagraphElement> & React.RefAttributes<HTMLParagraphElement>>;
-export { Sheet, SheetPortal, SheetOverlay, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription, };
+export { Sheet, SheetPortal, SheetOverlay, SheetTrigger, SheetClose, SheetEdgeTrigger, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription, };

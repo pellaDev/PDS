@@ -65,11 +65,12 @@ const avatarVariants = cva("pds-avatar relative flex shrink-0 overflow-hidden bg
       default: "",
       error: "[color:var(--color-destructive-foreground)]",
       loading: ""
-    }
+    },
+    blurred: { true: "", false: "" }
   },
-  defaultVariants: { size: "default", shape: "circle", interactive: "static" }
+  defaultVariants: { size: "default", shape: "circle", interactive: "static", blurred: false }
 });
-const Avatar = React.forwardRef(({ className, size, shape, interactive, state, ...props }, ref) => {
+const Avatar = React.forwardRef(({ className, size, shape, interactive, state, blurred, ...props }, ref) => {
   const stackShape = React.useContext(AvatarStackShapeContext);
   const resolvedShape = shape ?? stackShape;
   const [imageLoadingStatus, setImageLoadingStatus] = React.useState("idle");
@@ -82,9 +83,10 @@ const Avatar = React.forwardRef(({ className, size, shape, interactive, state, .
       "data-shape": resolvedShape,
       "data-interactive": interactive === "interactive" ? true : void 0,
       "data-state": state,
+      "data-blurred": blurred === true ? true : void 0,
       ...interactive === "interactive" ? { role: "button", tabIndex: 0 } : {},
       className: cn(
-        avatarVariants({ size, shape: resolvedShape, interactive, state, className })
+        avatarVariants({ size, shape: resolvedShape, interactive, state, blurred, className })
       ),
       ...props
     }
