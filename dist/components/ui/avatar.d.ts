@@ -15,8 +15,9 @@ declare const AvatarImage: React.ForwardRefExoticComponent<Omit<React.DetailedHT
 declare const AvatarFallback: React.ForwardRefExoticComponent<Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLSpanElement>, HTMLSpanElement>, "ref"> & {
     delayMs?: number;
 } & React.RefAttributes<HTMLSpanElement>>;
+declare const AvatarIcon: React.ForwardRefExoticComponent<Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLSpanElement>, HTMLSpanElement>, "ref"> & React.RefAttributes<HTMLSpanElement>>;
 declare const AvatarStack: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLDivElement> & {
     shape?: "circle" | "roundedSquare";
     count?: number;
 } & React.RefAttributes<HTMLDivElement>>;
-export { Avatar, AvatarImage, AvatarFallback, AvatarStack };
+export { Avatar, AvatarImage, AvatarFallback, AvatarIcon, AvatarStack };

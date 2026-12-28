@@ -19,8 +19,8 @@ import './scrollbar.css';
 const MenubarRootContext = React.createContext<{
   activeMenuId: string | null;
   setActiveMenuId: (next: string | null | ((prev: string | null) => string | null)) => void;
-  lastOutsideCloseRef: React.RefObject<number>;
-}>({ activeMenuId: null, setActiveMenuId: () => {}, lastOutsideCloseRef: { current: 0 } });
+  lastOutsideCloseRef: React.RefObject<{ time: number; menuId: string } | null>;
+}>({ activeMenuId: null, setActiveMenuId: () => {}, lastOutsideCloseRef: { current: null } });
 const MenubarMenuContext = React.createContext<{
   id: string;
   triggerRef: React.RefObject<HTMLElement | null>;
@@ -74,7 +74,7 @@ const Menubar = React.forwardRef<
 >((props: { className?: string; children?: React.ReactNode } & Record<string, unknown>, ref) => {
   const { className, children, ...rest } = props;
   const [activeMenuId, setActiveMenuId] = React.useState<string | null>(null);
-  const lastOutsideCloseRef = React.useRef<number>(0);
+  const lastOutsideCloseRef = React.useRef<{ time: number; menuId: string } | null>(null);
   return (
     <MenubarRootContext.Provider value={{ activeMenuId, setActiveMenuId, lastOutsideCloseRef }}>
       <RovingFocusProvider options={{ orientation: 'horizontal', loop: true }}>
@@ -132,7 +132,8 @@ const MenubarTrigger = React.forwardRef<
       onFocus={rovingProps.onFocus}
       onKeyDown={handleKeyDown}
       onClick={() => {
-        if (Date.now() - root.lastOutsideCloseRef.current < 350) return;
+        const stamp = root.lastOutsideCloseRef.current;
+        if (stamp && stamp.menuId === menu.id && Date.now() - stamp.time < 350) return;
         root.setActiveMenuId((prev: string | null) => (prev === menu.id ? null : menu.id));
       }}
       className={classes}
@@ -312,7 +313,7 @@ const MenubarContent = React.forwardRef<
         const target = event.target as Node;
         if (contentRef.current?.contains(target)) return;
         if (menu.triggerRef.current?.contains(target)) return;
-        root.lastOutsideCloseRef.current = Date.now();
+        root.lastOutsideCloseRef.current = { time: Date.now(), menuId: menu.id };
         root.setActiveMenuId(null);
       };
       const onKeyDown = (event: KeyboardEvent) => {

@@ -14,10 +14,11 @@ declare function MenuTrigger({ className, asChild, children, ...rest }: {
     asChild?: boolean;
     children?: React.ReactNode;
 } & Record<string, unknown>): React.JSX.Element;
-declare function MenuContent({ className, sideOffset, align, children, ...rest }: {
+declare function MenuContent({ className, sideOffset, align, wide, children, ...rest }: {
     className?: string;
     sideOffset?: number;
     align?: 'start' | 'center' | 'end';
+    wide?: boolean;
     children?: React.ReactNode;
 } & Record<string, unknown>): React.JSX.Element | null;
 export type MenuItemFormat = 'label' | 'avatar-label-tags';

@@ -12,7 +12,7 @@ import "./menu-list.css";
 import "./menu.css";
 import "./scrollbar.css";
 const MenubarRootContext = React.createContext({ activeMenuId: null, setActiveMenuId: () => {
-}, lastOutsideCloseRef: { current: 0 } });
+}, lastOutsideCloseRef: { current: null } });
 const MenubarMenuContext = React.createContext({ id: "", triggerRef: { current: null } });
 const MenubarRadioGroupContext = React.createContext({});
 let menubarCounter = 0;
@@ -48,7 +48,7 @@ function MenubarPortal({ children }) {
 const Menubar = React.forwardRef((props, ref) => {
   const { className, children, ...rest } = props;
   const [activeMenuId, setActiveMenuId] = React.useState(null);
-  const lastOutsideCloseRef = React.useRef(0);
+  const lastOutsideCloseRef = React.useRef(null);
   return /* @__PURE__ */ jsx(MenubarRootContext.Provider, { value: { activeMenuId, setActiveMenuId, lastOutsideCloseRef }, children: /* @__PURE__ */ jsx(RovingFocusProvider, { options: { orientation: "horizontal", loop: true }, children: /* @__PURE__ */ jsx(
     "div",
     {
@@ -99,7 +99,8 @@ const MenubarTrigger = React.forwardRef((props, ref) => {
       onFocus: rovingProps.onFocus,
       onKeyDown: handleKeyDown,
       onClick: () => {
-        if (Date.now() - root.lastOutsideCloseRef.current < 350) return;
+        const stamp = root.lastOutsideCloseRef.current;
+        if (stamp && stamp.menuId === menu.id && Date.now() - stamp.time < 350) return;
         root.setActiveMenuId((prev) => prev === menu.id ? null : menu.id);
       },
       className: classes,
@@ -224,7 +225,7 @@ const MenubarContent = React.forwardRef(
         const target = event.target;
         if (contentRef.current?.contains(target)) return;
         if (menu.triggerRef.current?.contains(target)) return;
-        root.lastOutsideCloseRef.current = Date.now();
+        root.lastOutsideCloseRef.current = { time: Date.now(), menuId: menu.id };
         root.setActiveMenuId(null);
       };
       const onKeyDown = (event) => {

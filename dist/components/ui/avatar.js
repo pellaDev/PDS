@@ -144,6 +144,21 @@ const AvatarFallback = React.forwardRef(({ className, delayMs, ...props }, ref) 
   ) : null;
 });
 AvatarFallback.displayName = "AvatarFallback";
+const AvatarIcon = React.forwardRef(
+  ({ className, ...props }, ref) => /* @__PURE__ */ jsx(
+    "span",
+    {
+      ref,
+      "data-slot": "avatar-icon",
+      className: cn(
+        "flex h-full w-full items-center justify-center [border-radius:inherit]",
+        className
+      ),
+      ...props
+    }
+  )
+);
+AvatarIcon.displayName = "AvatarIcon";
 const AvatarStack = React.forwardRef(({ className, shape = "circle", count, children, ...props }, ref) => {
   const members = React.Children.toArray(children);
   const innerRef = React.useRef(null);
@@ -193,6 +208,7 @@ AvatarStack.displayName = "AvatarStack";
 export {
   Avatar,
   AvatarFallback,
+  AvatarIcon,
   AvatarImage,
   AvatarStack
 };

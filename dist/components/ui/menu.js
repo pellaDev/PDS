@@ -132,6 +132,7 @@ function MenuContent({
   className,
   sideOffset = 4,
   align = "start",
+  wide = false,
   children,
   ...rest
 }) {
@@ -177,6 +178,9 @@ function MenuContent({
     const aRight = anchor.right - originX0;
     const aBottom = anchor.bottom - originY0;
     const side = "bottom";
+    if (wide && mode === "dropdown" && anchor.width > 0) {
+      content.style.width = String(anchor.width) + "px";
+    }
     const width = content.offsetWidth;
     const height = content.offsetHeight;
     let top = side === "bottom" ? aBottom + sideOffset : aTop - sideOffset - height;
@@ -194,7 +198,7 @@ function MenuContent({
     content.style.left = String(left) + "px";
     content.style.setProperty(prefix + "-available-height", String(availableHeight) + "px");
     content.style.setProperty(prefix + "-transform-origin", originX + " " + originY);
-  }, [presence, mode, align, sideOffset, runtime.contextPoint, runtime.triggerRef]);
+  }, [presence, mode, align, sideOffset, wide, runtime.contextPoint, runtime.triggerRef]);
   React.useEffect(() => {
     if (presence !== "open") return;
     const onPointerDown = (event) => {
@@ -233,6 +237,7 @@ function MenuContent({
           "data-state": presence === "open" ? "open" : "closed",
           "data-side": "bottom",
           "data-orientation": "vertical",
+          "data-wide": wide || void 0,
           tabIndex: containerProps.tabIndex,
           onFocus: containerProps.onFocus,
           onMouseDown: containerProps.onMouseDown,

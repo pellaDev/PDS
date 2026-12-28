@@ -195,6 +195,21 @@ const AvatarFallback = React.forwardRef<
 });
 AvatarFallback.displayName = 'AvatarFallback';
 
+const AvatarIcon = React.forwardRef<HTMLSpanElement, React.ComponentPropsWithoutRef<'span'>>(
+  ({ className, ...props }, ref) => (
+    <span
+      ref={ref}
+      data-slot="avatar-icon"
+      className={cn(
+        'flex h-full w-full items-center justify-center [border-radius:inherit]',
+        className,
+      )}
+      {...props}
+    />
+  ),
+);
+AvatarIcon.displayName = 'AvatarIcon';
+
 const AvatarStack = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement> & {
@@ -253,4 +268,4 @@ const AvatarStack = React.forwardRef<
 });
 AvatarStack.displayName = 'AvatarStack';
 
-export { Avatar, AvatarImage, AvatarFallback, AvatarStack };
+export { Avatar, AvatarImage, AvatarFallback, AvatarIcon, AvatarStack };

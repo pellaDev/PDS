@@ -58,7 +58,7 @@ package**. This repository IS the published package (flat layout): `src/` is the
 
 ## Layout
 
-- `src/components/ui/` — 64 components: a shadcn/ui v4 registry subset plus PDS additions (chat, chat-input, chat-rich-bar, color-picker, device, draggable, hero, icon, layout, menu, mobile-navigation-menu, tag, template-sidebar, toast, toaster).
+- `src/components/ui/` — 65 components: a shadcn/ui v4 registry subset plus PDS additions (chat, chat-input, chat-rich-bar, color-picker, device, draggable, hero, icon, layout, menu, mobile-navigation-menu, tag, template-sidebar, toast, toaster).
 - `tokens.json` — token SSOT · `scripts/build-tokens.mjs` + `scripts/core-tokens.mjs` — generators
 - `src/config.tsx` — runtime configuration (brand colors, field style, font)
 - `dist/` — prebuilt ESM + CSS + .d.ts (build output)
@@ -145,6 +145,7 @@ Each row states the contract a consumer writes against: what you pass and what t
 | Masonry | `masonry` | Unequal-height tiles: the container splits itself into columns and the browser balances them, so the feed reads down one column and then the next — a tile keeps its natural height (never set one yourself) and never breaks across a column, and never gets the DOM reordered to even the columns out. `columns` is an intentional override that shadows the layer; without it the shared breakpoint collapses the feed to one column |
 | Hero | `hero` | The large card for one entity: swappable slots — head (media, title, tags) and foot (subheadline, cards, actions); the card composition as its box, an optional image as the element background layer under a fade; unfilled slots render nothing; the head row splits on a fixed media share — the media column takes `--pds-hero-media-share` (33% desktop, one block on the phone) and never grows into the text column |
 | Table | `table` | Structured tabular data |
+| Markdown | `markdown` | Renders .md files as React nodes (hand-written parser, no dependency): headings on the type scale, tables through Table, rules through Separator |
 | Accordion | `accordion` | Expandable sections; the root carries `openDirection="up"` for bottom-anchored lists - the panel opens above its trigger with the same quartet - and a title that cannot fit its row truncates with an ellipsis instead of wrapping the trigger open |
 | Collapsible | `collapsible` | Single expandable region |
 | Carousel | `carousel` | Paged, keyboard-accessible carousel |
@@ -285,6 +286,7 @@ export function Example() {
 ```
 
 - Row format `format="avatar-label-tags"` (avatar — label — tags) sizes the row avatar to the `xs` scale.
+- `wide` on `Menu.Content` (default `false`): the popup takes the trigger's exact horizontal width, pinned to the trigger start edge; without it, the popup sizes to its content (min-w `8rem`, host `className` width respected).
 ### Sidebar & mobile navigation
 
 Two shapes from one family: a bounded **desktop panel** (groups can collapse) and a

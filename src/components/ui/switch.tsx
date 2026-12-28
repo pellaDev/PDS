@@ -1,6 +1,7 @@
 import * as React from 'react';
 import './switch.css';
 import { cn } from '../../lib/utils';
+import { Label } from './label';
 
 export interface SwitchProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'> {
   label?: string;
@@ -13,7 +14,7 @@ export const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(function S
   ref,
 ) {
   return (
-    <label style={{ display: 'inline-flex' }} className={className}>
+    <Label style={{ display: 'inline-flex' }} className={className}>
       <span className="pds-toggle" data-disabled={disabled || undefined}>
         <input ref={ref} type="checkbox" disabled={disabled} {...props} />
         <span className="pds-toggle__switch" aria-hidden>
@@ -21,7 +22,7 @@ export const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(function S
         </span>
         {label ? <span className={cn('pds-toggle__label', labelClassName)}>{label}</span> : null}
       </span>
-    </label>
+    </Label>
   );
 });
 
@@ -41,7 +42,7 @@ export const SwitchIcon = React.forwardRef<HTMLInputElement, SwitchIconProps>(fu
   const off = iconOff ?? icon;
   const on = iconOn ?? icon;
   return (
-    <label style={{ display: 'inline-flex' }} className={className}>
+    <Label style={{ display: 'inline-flex' }} className={className}>
       <span className="pds-toggle pds-toggle--icon" data-disabled={disabled || undefined}>
         <input ref={ref} type="checkbox" disabled={disabled} {...props} />
         <span className="pds-toggle__switch" aria-hidden>
@@ -51,7 +52,7 @@ export const SwitchIcon = React.forwardRef<HTMLInputElement, SwitchIconProps>(fu
         </span>
         {label ? <span className={cn('pds-toggle__label', labelClassName)}>{label}</span> : null}
       </span>
-    </label>
+    </Label>
   );
 });
 

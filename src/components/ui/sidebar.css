@@ -105,7 +105,7 @@
 [data-side='right']
   [data-slot='sidebar-menu-item']:has([data-slot='sidebar-menu-action'])
   [data-slot='sidebar-menu-button'] {
-  padding-right: 0;
+  padding-right: calc(var(--spacing) * 2);
   padding-left: calc(var(--spacing) * 8);
 }
 [data-side='right'] [data-slot='sidebar-menu-action'] {
@@ -120,7 +120,7 @@
 [data-side='right']
   [data-slot='sidebar-menu-item']:has([data-slot='sidebar-menu-badge'])
   [data-slot='sidebar-menu-button'] {
-  padding-right: 0;
+  padding-right: calc(var(--spacing) * 2);
   padding-left: calc(var(--spacing) * 8);
 }
 [data-side='right']
@@ -128,7 +128,7 @@
     [data-slot='sidebar-menu-badge']
   )
   [data-slot='sidebar-menu-button'] {
-  padding-right: 0;
+  padding-right: calc(var(--spacing) * 2);
   padding-left: calc(var(--spacing) * 16);
 }
 [data-side='right']
