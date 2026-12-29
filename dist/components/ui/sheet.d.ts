@@ -21,12 +21,14 @@ declare const SheetClose: React.ForwardRefExoticComponent<React.HTMLAttributes<H
 } & React.RefAttributes<HTMLButtonElement>>;
 declare const SheetEdgeTrigger: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLDivElement> & {
     side?: "left" | "right";
+    height?: "full" | "tall" | "medium" | "short";
 } & React.RefAttributes<HTMLDivElement>>;
 declare const SheetOverlay: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLDivElement> & React.RefAttributes<HTMLDivElement>>;
 declare const sheetVariants: (props?: ({
-    size?: "default" | "large" | null | undefined;
+    size?: "large" | "default" | null | undefined;
     side?: "left" | "bottom" | "top" | "right" | null | undefined;
     inset?: boolean | null | undefined;
+    height?: "medium" | "short" | "full" | "tall" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 interface SheetContentProps extends React.ComponentPropsWithoutRef<'div'>, VariantProps<typeof sheetVariants> {
     coverage?: number;

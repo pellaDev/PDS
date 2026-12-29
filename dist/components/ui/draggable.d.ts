@@ -30,6 +30,7 @@ declare namespace Dropzone {
 }
 export interface DraggableProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onDragStart' | 'onDragEnd' | 'onDragOver' | 'onDragLeave'> {
     asChild?: boolean;
+    dragFromInteractive?: boolean;
     held?: boolean;
     disabled?: boolean;
     onDragStart?: (info: DraggableMoveInfo) => void;
@@ -38,7 +39,7 @@ export interface DraggableProps extends Omit<React.HTMLAttributes<HTMLDivElement
     onDragEnd?: (info: DraggableDropInfo) => void;
 }
 declare const draggableVariants: (props?: import("class-variance-authority/types").ClassProp | undefined) => string;
-declare function Draggable({ asChild, held, disabled, onDragStart, onDragOver, onDragLeave, onDragEnd, className, children, ...props }: DraggableProps): React.JSX.Element;
+declare function Draggable({ asChild, held, disabled, dragFromInteractive, onDragStart, onDragOver, onDragLeave, onDragEnd, className, children, ...props }: DraggableProps): React.JSX.Element;
 declare namespace Draggable {
     var displayName: string;
 }

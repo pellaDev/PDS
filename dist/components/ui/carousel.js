@@ -1,7 +1,7 @@
 import { jsx, jsxs } from "react/jsx-runtime";
 import * as React from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Icon } from "./icon";
 import { cn } from "../../lib/utils";
 import { Button } from "./button";
 const CarouselContext = React.createContext(null);
@@ -150,7 +150,7 @@ const CarouselPrevious = React.forwardRef(
         onClick: scrollPrev,
         ...props,
         children: [
-          /* @__PURE__ */ jsx(ArrowLeft, { className: "size-[var(--dim-mmmm)]" }),
+          /* @__PURE__ */ jsx(Icon, { name: "arrow-left", size: "mini" }),
           /* @__PURE__ */ jsx("span", { className: "sr-only", children: "Previous slide" })
         ]
       }
@@ -177,7 +177,7 @@ const CarouselNext = React.forwardRef(
         onClick: scrollNext,
         ...props,
         children: [
-          /* @__PURE__ */ jsx(ArrowRight, { className: "size-[var(--dim-mmmm)]" }),
+          /* @__PURE__ */ jsx(Icon, { name: "arrow-right", size: "mini" }),
           /* @__PURE__ */ jsx("span", { className: "sr-only", children: "Next slide" })
         ]
       }

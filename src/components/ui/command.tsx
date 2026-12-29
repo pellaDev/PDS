@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { Search } from 'lucide-react';
+import { Icon } from './icon';
 
 import { cn } from '../../lib/utils';
 import { usePdsConfig } from '../../config';
@@ -171,7 +171,7 @@ const CommandInput = React.forwardRef<
       className={cn(fieldVariants({ size, tone: fieldStyle }), 'pds-command__row', className)}
       cmdk-input-wrapper=""
     >
-      <Search className="pds-command__icon" aria-hidden />
+      <Icon name="search" size="mini" className="pds-command__icon" aria-hidden />
       <input
         ref={ref}
         type="text"

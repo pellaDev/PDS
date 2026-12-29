@@ -1,7 +1,7 @@
 "use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import * as React from "react";
-import { Search } from "lucide-react";
+import { Icon } from "./icon";
 import { cn } from "../../lib/utils";
 import { usePdsConfig } from "../../config";
 import { fieldVariants } from "./field";
@@ -112,7 +112,7 @@ const CommandInput = React.forwardRef(({ className, size = "sm", onValueChange, 
       className: cn(fieldVariants({ size, tone: fieldStyle }), "pds-command__row", className),
       "cmdk-input-wrapper": "",
       children: [
-        /* @__PURE__ */ jsx(Search, { className: "pds-command__icon", "aria-hidden": true }),
+        /* @__PURE__ */ jsx(Icon, { name: "search", size: "mini", className: "pds-command__icon", "aria-hidden": true }),
         /* @__PURE__ */ jsx(
           "input",
           {

@@ -1,7 +1,7 @@
 "use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import * as React from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { Icon } from "./icon";
 import { cva } from "class-variance-authority";
 import { cn } from "../../lib/utils";
 import "./cylinder.css";
@@ -235,8 +235,8 @@ function Cylinder({
               /* @__PURE__ */ jsx("span", { className: "pds-cylinder-label", children: currentLabel }),
               /* @__PURE__ */ jsx("span", { className: "pds-cylinder-dot", "aria-hidden": "true" }),
               /* @__PURE__ */ jsxs("span", { className: "pds-cylinder-indicator", "aria-hidden": "true", children: [
-                /* @__PURE__ */ jsx(ChevronUp, { className: "size-[var(--dim-mmmm)] shrink-0" }),
-                /* @__PURE__ */ jsx(ChevronDown, { className: "size-[var(--dim-mmmm)] shrink-0" })
+                /* @__PURE__ */ jsx(Icon, { name: "chevron-up", size: "mini", className: "shrink-0" }),
+                /* @__PURE__ */ jsx(Icon, { name: "chevron-down", size: "mini", className: "shrink-0" })
               ] })
             ]
           }
@@ -284,8 +284,8 @@ function Cylinder({
                     /* @__PURE__ */ jsx("span", { className: "pds-cylinder-row-label", children: option.label }),
                     /* @__PURE__ */ jsx("span", { className: "pds-cylinder-dot", "aria-hidden": "true" }),
                     isActive ? /* @__PURE__ */ jsxs("span", { className: "pds-cylinder-indicator", "aria-hidden": "true", children: [
-                      /* @__PURE__ */ jsx(ChevronUp, { className: "size-[var(--dim-mmmm)] shrink-0" }),
-                      /* @__PURE__ */ jsx(ChevronDown, { className: "size-[var(--dim-mmmm)] shrink-0" })
+                      /* @__PURE__ */ jsx(Icon, { name: "chevron-up", size: "mini", className: "shrink-0" }),
+                      /* @__PURE__ */ jsx(Icon, { name: "chevron-down", size: "mini", className: "shrink-0" })
                     ] }) : null
                   ]
                 },

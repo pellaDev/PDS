@@ -1,14 +1,14 @@
 'use client';
 
 import * as React from 'react';
-import { cva } from 'class-variance-authority';
-import { ChevronDownIcon, MenuIcon, XIcon } from 'lucide-react';
+import { cva, type VariantProps } from 'class-variance-authority';
+import { Icon } from './icon';
 
 import { Slot } from '../../lib/slot';
 import { cn } from '../../lib/utils';
 import { usePdsConfig } from '../../config';
 import tokens from '../../generated/tokens';
-import { Button } from './button';
+import { Button, buttonVariants } from './button';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './collapsible';
 import { Separator } from './separator';
 import {
@@ -28,7 +28,8 @@ const MobileNavigationMenu = Sheet;
 
 const MobileNavigationMenuTrigger = React.forwardRef<
   HTMLButtonElement,
-  React.ComponentPropsWithoutRef<typeof SheetTrigger>
+  React.ComponentPropsWithoutRef<typeof SheetTrigger> &
+    VariantProps<typeof buttonVariants> & { tooltip?: string; shape?: 'label' | 'icon' }
 >(({ className, children, ...props }, ref) => (
   <SheetTrigger asChild>
     <Button
@@ -40,7 +41,7 @@ const MobileNavigationMenuTrigger = React.forwardRef<
       className={cn('shrink-0', className)}
       {...props}
     >
-      {children ?? <MenuIcon aria-hidden />}
+      {children ?? <Icon name="menu" size="large" aria-hidden />}
     </Button>
   </SheetTrigger>
 ));
@@ -48,7 +49,8 @@ MobileNavigationMenuTrigger.displayName = SheetTrigger.displayName;
 
 const MobileNavigationMenuClose = React.forwardRef<
   HTMLButtonElement,
-  React.ComponentPropsWithoutRef<typeof SheetClose>
+  React.ComponentPropsWithoutRef<typeof SheetClose> &
+    VariantProps<typeof buttonVariants> & { tooltip?: string; shape?: 'label' | 'icon' }
 >(({ className, children, ...props }, ref) => (
   <SheetClose asChild>
     <Button
@@ -60,7 +62,7 @@ const MobileNavigationMenuClose = React.forwardRef<
       className={cn('ml-auto shrink-0', className)}
       {...props}
     >
-      {children ?? <XIcon aria-hidden />}
+      {children ?? <Icon name="x" size="large" aria-hidden />}
     </Button>
   </SheetClose>
 ));
@@ -220,7 +222,9 @@ const MobileNavigationMenuTree = React.forwardRef<
       >
         {icon}
         <span className="min-w-0 flex-1 truncate">{title}</span>
-        <ChevronDownIcon
+        <Icon
+          name="chevron-down"
+          size="small"
           className="ml-auto shrink-0 text-muted-foreground transition-transform duration-200"
           aria-hidden
         />

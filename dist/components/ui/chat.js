@@ -1,6 +1,6 @@
 import { jsx, jsxs } from "react/jsx-runtime";
 import * as React from "react";
-import { Check, ChevronDown, Copy } from "lucide-react";
+import { Icon } from "./icon";
 import { cn } from "../../lib/utils";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./collapsible";
 import { Separator } from "./separator";
@@ -36,7 +36,7 @@ function ChatMessage({
       variant: "link",
       "aria-label": copied ? "Copied" : "Copy message",
       onClick: copy,
-      children: copied ? /* @__PURE__ */ jsx(Check, {}) : /* @__PURE__ */ jsx(Copy, {})
+      children: copied ? /* @__PURE__ */ jsx(Icon, { name: "check", size: "mini" }) : /* @__PURE__ */ jsx(Icon, { name: "copy", size: "mini" })
     }
   );
   return /* @__PURE__ */ jsxs(
@@ -86,8 +86,10 @@ function ChatProcess({
           /* @__PURE__ */ jsx("span", { "data-slot": "chat-process-label", className: "pds-chat-process-label", children: label }),
           /* @__PURE__ */ jsx("span", { "data-slot": "chat-process-summary", className: "pds-chat-process-summary", children: summary }),
           /* @__PURE__ */ jsx(
-            ChevronDown,
+            Icon,
             {
+              name: "chevron-down",
+              size: "mini",
               "aria-hidden": "true",
               "data-slot": "chat-process-chevron",
               className: "pds-chat-process-chevron"

@@ -44,8 +44,14 @@ declare function SidebarGroupAction({ className, asChild, ...props }: React.Comp
     asChild?: boolean;
 }): React.JSX.Element;
 declare function SidebarGroupContent({ className, children, ...props }: React.ComponentProps<'div'>): React.JSX.Element;
-declare function SidebarMenu({ className, ...props }: React.ComponentProps<'ul'>): React.JSX.Element;
-declare function SidebarMenuItem({ className, ...props }: React.ComponentProps<'li'>): React.JSX.Element;
+type SidebarMenuReorderProps = {
+    reorderable?: boolean;
+    onReorder?: (draggedId: string, targetId: string) => void;
+};
+declare function SidebarMenu({ reorderable, onReorder, className, ...props }: React.ComponentProps<'ul'> & SidebarMenuReorderProps): React.JSX.Element;
+declare function SidebarMenuItem({ draggable, id, className, children, ...props }: React.ComponentProps<'li'> & {
+    draggable?: boolean;
+}): React.JSX.Element;
 declare const sidebarMenuButtonVariants: (props?: ({
     variant?: "outline" | "default" | null | undefined;
     size?: "default" | "sm" | "lg" | null | undefined;

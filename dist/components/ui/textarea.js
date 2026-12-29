@@ -167,7 +167,7 @@ const TextareaCode = React.forwardRef(
                   });
                 }
               },
-              children: /* @__PURE__ */ jsx(Icon, { name: "copy", size: 16 })
+              children: /* @__PURE__ */ jsx(Icon, { name: "copy", size: "mini" })
             }
           )
         ]

@@ -2,7 +2,7 @@
 import { jsx, jsxs } from "react/jsx-runtime";
 import * as React from "react";
 import { cva } from "class-variance-authority";
-import { ChevronDownIcon, MenuIcon, XIcon } from "lucide-react";
+import { Icon } from "./icon";
 import { Slot } from "../../lib/slot";
 import { cn } from "../../lib/utils";
 import { usePdsConfig } from "../../config";
@@ -32,7 +32,7 @@ const MobileNavigationMenuTrigger = React.forwardRef(({ className, children, ...
     "aria-label": "Open navigation menu",
     className: cn("shrink-0", className),
     ...props,
-    children: children ?? /* @__PURE__ */ jsx(MenuIcon, { "aria-hidden": true })
+    children: children ?? /* @__PURE__ */ jsx(Icon, { name: "menu", size: "large", "aria-hidden": true })
   }
 ) }));
 MobileNavigationMenuTrigger.displayName = SheetTrigger.displayName;
@@ -46,7 +46,7 @@ const MobileNavigationMenuClose = React.forwardRef(({ className, children, ...pr
     "aria-label": "Close navigation menu",
     className: cn("ml-auto shrink-0", className),
     ...props,
-    children: children ?? /* @__PURE__ */ jsx(XIcon, { "aria-hidden": true })
+    children: children ?? /* @__PURE__ */ jsx(Icon, { name: "x", size: "large", "aria-hidden": true })
   }
 ) }));
 MobileNavigationMenuClose.displayName = SheetClose.displayName;
@@ -168,8 +168,10 @@ const MobileNavigationMenuTree = React.forwardRef(({ className, children, title,
             icon,
             /* @__PURE__ */ jsx("span", { className: "min-w-0 flex-1 truncate", children: title }),
             /* @__PURE__ */ jsx(
-              ChevronDownIcon,
+              Icon,
               {
+                name: "chevron-down",
+                size: "small",
                 className: "ml-auto shrink-0 text-muted-foreground transition-transform duration-200",
                 "aria-hidden": true
               }

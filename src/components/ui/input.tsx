@@ -79,7 +79,10 @@ const InputSpin = React.forwardRef<HTMLDivElement, InputSpinProps>(
       <div
         ref={ref}
         {...props}
-        className={cn('relative inline-flex items-center w-48', spinSizeVariants({ size }))}
+        className={cn(
+          'pds-input-spin relative inline-flex items-center w-48',
+          spinSizeVariants({ size }),
+        )}
       >
         <input
           type="number"
@@ -95,7 +98,7 @@ const InputSpin = React.forwardRef<HTMLDivElement, InputSpinProps>(
           onClick={(event) => spinStep(event.currentTarget as HTMLElement, 1)}
           className="absolute right-0 top-0 h-1/2 w-[var(--dim-ll)] grid place-center cursor-pointer hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
         >
-          <Icon name="chevron-up" size={16} />
+          <Icon name="chevron-up" size="mini" />
         </button>
         <button
           type="button"
@@ -103,7 +106,7 @@ const InputSpin = React.forwardRef<HTMLDivElement, InputSpinProps>(
           onClick={(event) => spinStep(event.currentTarget as HTMLElement, -1)}
           className="absolute right-0 bottom-0 h-1/2 w-[var(--dim-ll)] grid place-center cursor-pointer hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
         >
-          <Icon name="chevron-down" size={16} />
+          <Icon name="chevron-down" size="mini" />
         </button>
       </div>
     );

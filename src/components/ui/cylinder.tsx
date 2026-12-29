@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { Icon } from './icon';
 import { cva, type VariantProps } from 'class-variance-authority';
 
 import { cn } from '../../lib/utils';
@@ -284,8 +284,8 @@ export function Cylinder({
         <span className="pds-cylinder-label">{currentLabel}</span>
         <span className="pds-cylinder-dot" aria-hidden="true" />
         <span className="pds-cylinder-indicator" aria-hidden="true">
-          <ChevronUp className="size-[var(--dim-mmmm)] shrink-0" />
-          <ChevronDown className="size-[var(--dim-mmmm)] shrink-0" />
+          <Icon name="chevron-up" size="mini" className="shrink-0" />
+          <Icon name="chevron-down" size="mini" className="shrink-0" />
         </span>
       </button>
       {effectiveOpen ? (
@@ -333,8 +333,8 @@ export function Cylinder({
                   <span className="pds-cylinder-dot" aria-hidden="true" />
                   {isActive ? (
                     <span className="pds-cylinder-indicator" aria-hidden="true">
-                      <ChevronUp className="size-[var(--dim-mmmm)] shrink-0" />
-                      <ChevronDown className="size-[var(--dim-mmmm)] shrink-0" />
+                      <Icon name="chevron-up" size="mini" className="shrink-0" />
+                      <Icon name="chevron-down" size="mini" className="shrink-0" />
                     </span>
                   ) : null}
                 </div>

@@ -2,7 +2,7 @@ import * as React from 'react';
 import { type VariantProps } from 'class-variance-authority';
 import './cylinder.css';
 declare const cylinderVariants: (props?: ({
-    size?: "small" | "mini" | null | undefined;
+    size?: "mini" | "small" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 type CylinderVariants = VariantProps<typeof cylinderVariants>;
 export type CylinderOption = {

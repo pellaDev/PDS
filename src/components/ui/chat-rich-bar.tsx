@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { ChevronDown } from 'lucide-react';
+import { Icon } from './icon';
 
 import { cn } from '../../lib/utils';
 import { Button } from './button';
@@ -77,7 +77,7 @@ function ChatRichBar({
             variant="passive"
             tooltip={triggerLabel}
           >
-            <ChevronDown aria-hidden="true" />
+            <Icon name="chevron-down" size="small" aria-hidden="true" />
           </Button>
         </CollapsibleTrigger>
       </div>

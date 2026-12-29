@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { createPortal } from 'react-dom';
-import { Check, ChevronRight, Circle } from 'lucide-react';
+import { Icon } from './icon';
 
 import { cn } from '../../lib/utils';
 import { Slot } from '../../lib/slot';
@@ -490,7 +490,7 @@ function MenuCheckboxItem({
     >
       <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
         <ItemIndicator active={checked === true}>
-          <Check className="size-[var(--dim-mmmm)]" />
+          <Icon name="check" size="mini" />
         </ItemIndicator>
       </span>
       {children}
@@ -573,7 +573,7 @@ function MenuRadioItem({
     >
       <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
         <ItemIndicator active={value !== undefined && value === group.value}>
-          <Circle className="fill-current size-2" />
+          <Icon name="circle" className="fill-current size-2" />
         </ItemIndicator>
       </span>
       {children}
@@ -684,7 +684,7 @@ function MenuSubTrigger({
       {...(rest as React.HTMLAttributes<HTMLDivElement>)}
     >
       {children}
-      <ChevronRight className="ml-auto size-[var(--dim-mmmm)]" />
+      <Icon name="chevron-right" size="mini" className="ml-auto" />
     </div>
   );
 }

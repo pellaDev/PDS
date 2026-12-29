@@ -2,7 +2,7 @@
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import * as React from "react";
 import { createPortal } from "react-dom";
-import { Check, ChevronRight, Circle } from "lucide-react";
+import { Icon } from "./icon";
 import { cn } from "../../lib/utils";
 import { Slot } from "../../lib/slot";
 import { useDevicePortal } from "../../hooks/use-mobile";
@@ -363,7 +363,7 @@ function MenuCheckboxItem({
       className: classes,
       ...rest,
       children: [
-        /* @__PURE__ */ jsx("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center", children: /* @__PURE__ */ jsx(ItemIndicator, { active: checked === true, children: /* @__PURE__ */ jsx(Check, { className: "size-[var(--dim-mmmm)]" }) }) }),
+        /* @__PURE__ */ jsx("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center", children: /* @__PURE__ */ jsx(ItemIndicator, { active: checked === true, children: /* @__PURE__ */ jsx(Icon, { name: "check", size: "mini" }) }) }),
         children
       ]
     }
@@ -422,7 +422,7 @@ function MenuRadioItem({
       className: classes,
       ...rest,
       children: [
-        /* @__PURE__ */ jsx("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center", children: /* @__PURE__ */ jsx(ItemIndicator, { active: value !== void 0 && value === group.value, children: /* @__PURE__ */ jsx(Circle, { className: "fill-current size-2" }) }) }),
+        /* @__PURE__ */ jsx("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center", children: /* @__PURE__ */ jsx(ItemIndicator, { active: value !== void 0 && value === group.value, children: /* @__PURE__ */ jsx(Icon, { name: "circle", className: "fill-current size-2" }) }) }),
         children
       ]
     }
@@ -513,7 +513,7 @@ function MenuSubTrigger({
       ...rest,
       children: [
         children,
-        /* @__PURE__ */ jsx(ChevronRight, { className: "ml-auto size-[var(--dim-mmmm)]" })
+        /* @__PURE__ */ jsx(Icon, { name: "chevron-right", size: "mini", className: "ml-auto" })
       ]
     }
   );

@@ -1,7 +1,7 @@
 "use client";
 import { jsx, jsxs } from "react/jsx-runtime";
 import * as React from "react";
-import { ChevronDown } from "lucide-react";
+import { Icon } from "./icon";
 import { cn } from "../../lib/utils";
 import {
   RovingFocusProvider,
@@ -261,7 +261,14 @@ const AccordionTrigger = React.forwardRef(
             ...rovingProps,
             children: [
               /* @__PURE__ */ jsx("span", { "data-slot": "accordion-title", className: "min-w-0 flex-1 truncate", children }),
-              /* @__PURE__ */ jsx(ChevronDown, { className: "size-[var(--dim-mmmm)] shrink-0 text-muted-foreground transition-transform duration-200" })
+              /* @__PURE__ */ jsx(
+                Icon,
+                {
+                  name: "chevron-down",
+                  size: "mini",
+                  className: "shrink-0 text-muted-foreground transition-transform duration-200"
+                }
+              )
             ]
           }
         )

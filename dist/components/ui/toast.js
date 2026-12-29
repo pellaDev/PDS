@@ -1,7 +1,7 @@
 import { jsx } from "react/jsx-runtime";
 import * as React from "react";
 import { cva } from "class-variance-authority";
-import { X } from "lucide-react";
+import { Icon } from "./icon";
 import { cn } from "../../lib/utils";
 import "./toast.css";
 function useControllableState(props) {
@@ -223,7 +223,7 @@ const ToastClose = React.forwardRef(
         "toast-close": "",
         ...props,
         onClick: handleClose,
-        children: children ?? /* @__PURE__ */ jsx(X, { className: "size-[var(--dim-mmmm)]" })
+        children: children ?? /* @__PURE__ */ jsx(Icon, { name: "x", size: "mini" })
       }
     );
   }

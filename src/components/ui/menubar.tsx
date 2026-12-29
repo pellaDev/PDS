@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { createPortal } from 'react-dom';
-import { Check, ChevronRight, Circle } from 'lucide-react';
+import { Icon } from './icon';
 
 import { cn } from '../../lib/utils';
 
@@ -182,7 +182,7 @@ const MenubarSubTrigger = React.forwardRef<
         {...(rest as React.HTMLAttributes<HTMLDivElement>)}
       >
         {children}
-        <ChevronRight className="ml-auto size-[var(--dim-mmmm)]" />
+        <Icon name="chevron-right" size="mini" className="ml-auto" />
       </div>
     );
   },
@@ -205,6 +205,7 @@ const MenubarSubContent = React.forwardRef<
     const trigger = sub.triggerRef.current;
     if (!content || !trigger) return;
     const rect = trigger.getBoundingClientRect();
+
     content.style.position = 'fixed';
     content.style.top =
       String(Math.min(rect.top, window.innerHeight - content.offsetHeight)) + 'px';
@@ -283,6 +284,8 @@ const MenubarContent = React.forwardRef<
       if (!content || !trigger) return;
       const rect = trigger.getBoundingClientRect();
       const side = 'bottom';
+
+      content.style.position = 'fixed';
       const width = content.offsetWidth;
       let top = rect.bottom + sideOffset;
       let left =
@@ -297,7 +300,6 @@ const MenubarContent = React.forwardRef<
       if (left + width > window.innerWidth) left = Math.max(0, window.innerWidth - width);
       const availableHeight = window.innerHeight - rect.bottom - sideOffset;
       const originX = align === 'start' ? 'left' : align === 'end' ? 'right' : 'center';
-      content.style.position = 'fixed';
       content.style.top = String(top) + 'px';
       content.style.left = String(left) + 'px';
       content.style.setProperty(
@@ -484,7 +486,7 @@ const MenubarCheckboxItem = React.forwardRef<
         {...(rest as React.HTMLAttributes<HTMLDivElement>)}
       >
         <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
-          {checked === true ? <Check className="size-[var(--dim-mmmm)]" /> : null}
+          {checked === true ? <Icon name="check" size="mini" /> : null}
         </span>
         {children}
       </div>
@@ -571,7 +573,7 @@ const MenubarRadioItem = React.forwardRef<
       >
         <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
           {value !== undefined && value === group.value ? (
-            <Circle className="size-[var(--dim-mmmm)] fill-current" />
+            <Icon name="circle" size="mini" className="fill-current" />
           ) : null}
         </span>
         {children}

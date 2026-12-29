@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { BatteryFull, Signal, Wifi } from 'lucide-react';
+import { Icon } from './icon';
 
 import { cn } from '../../lib/utils';
 import './device.css';
@@ -15,9 +15,9 @@ function DeviceStatusBar({
     <div data-slot="device-status-bar" className={cn(className)} {...props}>
       <span>{time}</span>
       <span className="flex items-center gap-1" aria-hidden>
-        <Signal />
-        <Wifi />
-        <BatteryFull />
+        <Icon name="signal" />
+        <Icon name="wifi" />
+        <Icon name="battery-full" />
       </span>
     </div>
   );

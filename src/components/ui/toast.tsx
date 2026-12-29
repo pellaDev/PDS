@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { X } from 'lucide-react';
+import { Icon } from './icon';
 
 import { cn } from '../../lib/utils';
 import './toast.css';
@@ -280,7 +280,7 @@ const ToastClose = React.forwardRef<HTMLButtonElement, React.ComponentPropsWitho
         {...props}
         onClick={handleClose}
       >
-        {children ?? <X className="size-[var(--dim-mmmm)]" />}
+        {children ?? <Icon name="x" size="mini" />}
       </button>
     );
   },

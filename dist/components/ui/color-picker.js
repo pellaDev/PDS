@@ -1,5 +1,5 @@
 import { jsx, jsxs } from "react/jsx-runtime";
-import { Check, RotateCcw, X } from "lucide-react";
+import { Icon } from "./icon";
 function normalizeHex(value) {
   let h = value.replace("#", "").trim();
   if (h.length === 3)
@@ -67,7 +67,7 @@ function ColorPicker({
               color: ok ? "var(--pds-color-check-pass, #218A38)" : "var(--pds-color-check-fail, #EE1F25)"
             },
             children: [
-              ok ? /* @__PURE__ */ jsx(Check, { size: 12 }) : /* @__PURE__ */ jsx(X, { size: 12 }),
+              ok ? /* @__PURE__ */ jsx(Icon, { name: "check", size: 12 }) : /* @__PURE__ */ jsx(Icon, { name: "x", size: 12 }),
               /* @__PURE__ */ jsx("span", { className: "[font-size:var(--type-caption-size)] [line-height:var(--type-caption-lh)]", children: worst.toFixed(2) })
             ]
           }
@@ -80,7 +80,7 @@ function ColorPicker({
             title: "Reset color to default",
             "aria-label": "Reset color to default",
             className: (checks ? "" : "ml-auto ") + "rounded p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
-            children: /* @__PURE__ */ jsx(RotateCcw, { size: 12 })
+            children: /* @__PURE__ */ jsx(Icon, { name: "rotate-ccw", size: 12 })
           }
         )
       ]

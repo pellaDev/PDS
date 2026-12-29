@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { cva, VariantProps } from 'class-variance-authority';
-import { ChevronDownIcon, PanelLeftIcon } from 'lucide-react';
+import { Icon } from './icon';
 
 import { Slot } from '../../lib/slot';
 import { useIsMobile } from '../../hooks/use-mobile';
@@ -13,6 +13,7 @@ import { Button } from './button';
 import { Input } from './input';
 import { Separator } from './separator';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from './sheet';
+import { Draggable, Dropzone } from './draggable';
 import { Skeleton } from './skeleton';
 import { Tooltip } from './tooltip';
 
@@ -250,7 +251,7 @@ function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<t
       }}
       {...props}
     >
-      <PanelLeftIcon />
+      <Icon name="panel-left" size="large" />
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   );
@@ -390,9 +391,11 @@ function SidebarGroup({
             )}
           >
             {label}
-            <ChevronDownIcon
+            <Icon
+              name="chevron-down"
+              size="mini"
               className={cn(
-                'text-(--state-sidebar-label) size-[var(--dim-mmmm)] shrink-0 transition-transform duration-200 ease-linear',
+                'text-(--state-sidebar-label) shrink-0 transition-transform duration-200 ease-linear',
                 !open && '-rotate-90',
               )}
             />
@@ -487,25 +490,99 @@ function SidebarGroupContent({ className, children, ...props }: React.ComponentP
   );
 }
 
-function SidebarMenu({ className, ...props }: React.ComponentProps<'ul'>) {
+type SidebarMenuReorderProps = {
+  reorderable?: boolean;
+  onReorder?: (draggedId: string, targetId: string) => void;
+};
+
+const SidebarMenuReorderContext = React.createContext<SidebarMenuReorderProps>({});
+
+function SidebarMenu({
+  reorderable = false,
+  onReorder,
+  className,
+  ...props
+}: React.ComponentProps<'ul'> & SidebarMenuReorderProps) {
   return (
-    <ul
-      data-slot="sidebar-menu"
-      data-sidebar="menu"
-      className={cn('flex w-full min-w-0 flex-col gap-1', className)}
-      {...props}
-    />
+    <SidebarMenuReorderContext.Provider value={{ reorderable, onReorder }}>
+      <ul
+        data-slot="sidebar-menu"
+        data-sidebar="menu"
+        data-reorderable={reorderable || undefined}
+        className={cn('flex w-full min-w-0 flex-col gap-1', className)}
+        {...props}
+      />
+    </SidebarMenuReorderContext.Provider>
   );
 }
 
-function SidebarMenuItem({ className, ...props }: React.ComponentProps<'li'>) {
+function SidebarMenuItem({
+  draggable = false,
+  id,
+  className,
+  children,
+  ...props
+}: React.ComponentProps<'li'> & {
+  draggable?: boolean;
+}) {
+  const { reorderable, onReorder } = React.useContext(SidebarMenuReorderContext);
+  const fallbackId = React.useId().replace(/:/g, '');
+  const itemId = id ?? fallbackId;
+
+  const dragActiveRef = React.useRef(false);
+
+  if (!draggable || !reorderable || !onReorder) {
+    return (
+      <li
+        data-slot="sidebar-menu-item"
+        data-sidebar="menu-item"
+        className={cn('group/menu-item relative', className)}
+        {...props}
+        id={id}
+      >
+        {children}
+      </li>
+    );
+  }
+
   return (
     <li
       data-slot="sidebar-menu-item"
       data-sidebar="menu-item"
       className={cn('group/menu-item relative', className)}
       {...props}
-    />
+      id={itemId}
+    >
+      <Dropzone
+        id={`slot-${itemId}`}
+        aria-label={`${itemId} position`}
+        onDropIn={(info) => {
+          if (info.item !== itemId) onReorder(info.item, itemId);
+        }}
+      >
+        <Draggable
+          id={itemId}
+          role="group"
+          aria-label={`Menu item ${itemId}`}
+          dragFromInteractive
+          onDragStart={() => {
+            dragActiveRef.current = true;
+          }}
+          onDragEnd={(info) => {
+            if (!info.dropped) dragActiveRef.current = false;
+          }}
+          onClickCapture={(event) => {
+            if (dragActiveRef.current) {
+              event.preventDefault();
+              event.stopPropagation();
+              dragActiveRef.current = false;
+            }
+          }}
+        >
+          {children}
+        </Draggable>
+      </Dropzone>
+    </li>
   );
 }
 

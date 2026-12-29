@@ -1,4 +1,4 @@
-import { Check, RotateCcw, X } from 'lucide-react';
+import { Icon } from './icon';
 
 function normalizeHex(value: string): string {
   let h = value.replace('#', '').trim();
@@ -94,7 +94,7 @@ export function ColorPicker({
               : 'var(--pds-color-check-fail, #EE1F25)',
           }}
         >
-          {ok ? <Check size={12} /> : <X size={12} />}
+          {ok ? <Icon name="check" size={12} /> : <Icon name="x" size={12} />}
           <span className="[font-size:var(--type-caption-size)] [line-height:var(--type-caption-lh)]">
             {worst.toFixed(2)}
           </span>
@@ -111,7 +111,7 @@ export function ColorPicker({
             'rounded p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground'
           }
         >
-          <RotateCcw size={12} />
+          <Icon name="rotate-ccw" size={12} />
         </button>
       )}
     </div>

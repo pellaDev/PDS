@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Check, ChevronDown, Copy } from 'lucide-react';
+import { Icon } from './icon';
 
 import { cn } from '../../lib/utils';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './collapsible';
@@ -46,7 +46,7 @@ function ChatMessage({
       aria-label={copied ? 'Copied' : 'Copy message'}
       onClick={copy}
     >
-      {copied ? <Check /> : <Copy />}
+      {copied ? <Icon name="check" size="mini" /> : <Icon name="copy" size="mini" />}
     </Button>
   );
   return (
@@ -130,7 +130,9 @@ function ChatProcess({
         <span data-slot="chat-process-summary" className="pds-chat-process-summary">
           {summary}
         </span>
-        <ChevronDown
+        <Icon
+          name="chevron-down"
+          size="mini"
           aria-hidden="true"
           data-slot="chat-process-chevron"
           className="pds-chat-process-chevron"

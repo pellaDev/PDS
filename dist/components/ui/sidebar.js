@@ -2,7 +2,7 @@
 import { jsx, jsxs } from "react/jsx-runtime";
 import * as React from "react";
 import { cva } from "class-variance-authority";
-import { ChevronDownIcon, PanelLeftIcon } from "lucide-react";
+import { Icon } from "./icon";
 import { Slot } from "../../lib/slot";
 import { useIsMobile } from "../../hooks/use-mobile";
 import { useOverflowSignal } from "../../hooks/use-overflow-signal";
@@ -12,6 +12,7 @@ import { Button } from "./button";
 import { Input } from "./input";
 import { Separator } from "./separator";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "./sheet";
+import { Draggable, Dropzone } from "./draggable";
 import { Skeleton } from "./skeleton";
 import { Tooltip } from "./tooltip";
 import "./sidebar.css";
@@ -205,7 +206,7 @@ function SidebarTrigger({ className, onClick, ...props }) {
       },
       ...props,
       children: [
-        /* @__PURE__ */ jsx(PanelLeftIcon, {}),
+        /* @__PURE__ */ jsx(Icon, { name: "panel-left", size: "large" }),
         /* @__PURE__ */ jsx("span", { className: "sr-only", children: "Toggle Sidebar" })
       ]
     }
@@ -340,10 +341,12 @@ function SidebarGroup({
             children: [
               label,
               /* @__PURE__ */ jsx(
-                ChevronDownIcon,
+                Icon,
                 {
+                  name: "chevron-down",
+                  size: "mini",
                   className: cn(
-                    "text-(--state-sidebar-label) size-[var(--dim-mmmm)] shrink-0 transition-transform duration-200 ease-linear",
+                    "text-(--state-sidebar-label) shrink-0 transition-transform duration-200 ease-linear",
                     !open && "-rotate-90"
                   )
                 }
@@ -435,25 +438,89 @@ function SidebarGroupContent({ className, children, ...props }) {
     }
   );
 }
-function SidebarMenu({ className, ...props }) {
-  return /* @__PURE__ */ jsx(
+const SidebarMenuReorderContext = React.createContext({});
+function SidebarMenu({
+  reorderable = false,
+  onReorder,
+  className,
+  ...props
+}) {
+  return /* @__PURE__ */ jsx(SidebarMenuReorderContext.Provider, { value: { reorderable, onReorder }, children: /* @__PURE__ */ jsx(
     "ul",
     {
       "data-slot": "sidebar-menu",
       "data-sidebar": "menu",
+      "data-reorderable": reorderable || void 0,
       className: cn("flex w-full min-w-0 flex-col gap-1", className),
       ...props
     }
-  );
+  ) });
 }
-function SidebarMenuItem({ className, ...props }) {
+function SidebarMenuItem({
+  draggable = false,
+  id,
+  className,
+  children,
+  ...props
+}) {
+  const { reorderable, onReorder } = React.useContext(SidebarMenuReorderContext);
+  const fallbackId = React.useId().replace(/:/g, "");
+  const itemId = id ?? fallbackId;
+  const dragActiveRef = React.useRef(false);
+  if (!draggable || !reorderable || !onReorder) {
+    return /* @__PURE__ */ jsx(
+      "li",
+      {
+        "data-slot": "sidebar-menu-item",
+        "data-sidebar": "menu-item",
+        className: cn("group/menu-item relative", className),
+        ...props,
+        id,
+        children
+      }
+    );
+  }
   return /* @__PURE__ */ jsx(
     "li",
     {
       "data-slot": "sidebar-menu-item",
       "data-sidebar": "menu-item",
       className: cn("group/menu-item relative", className),
-      ...props
+      ...props,
+      id: itemId,
+      children: /* @__PURE__ */ jsx(
+        Dropzone,
+        {
+          id: `slot-${itemId}`,
+          "aria-label": `${itemId} position`,
+          onDropIn: (info) => {
+            if (info.item !== itemId) onReorder(info.item, itemId);
+          },
+          children: /* @__PURE__ */ jsx(
+            Draggable,
+            {
+              id: itemId,
+              role: "group",
+              "aria-label": `Menu item ${itemId}`,
+              dragFromInteractive: true,
+              onDragStart: () => {
+                dragActiveRef.current = true;
+              },
+              onDragEnd: (info) => {
+                if (!info.dropped) dragActiveRef.current = false;
+              },
+              onClickCapture: (event) => {
+                if (dragActiveRef.current) {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  dragActiveRef.current = false;
+                }
+              },
+              children
+            }
+          )
+        }
+      )
     }
   );
 }

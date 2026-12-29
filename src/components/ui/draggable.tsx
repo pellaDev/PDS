@@ -177,6 +177,8 @@ export interface DraggableProps
   > {
   asChild?: boolean;
 
+  dragFromInteractive?: boolean;
+
   held?: boolean;
   disabled?: boolean;
 
@@ -197,6 +199,7 @@ function Draggable({
   asChild,
   held,
   disabled,
+  dragFromInteractive,
   onDragStart,
   onDragOver,
   onDragLeave,
@@ -372,7 +375,7 @@ function Draggable({
     if (event.button !== 0) return;
 
     const target = event.target as Element | null;
-    if (target?.closest('button, a, input, textarea, select')) return;
+    if (!dragFromInteractive && target?.closest('button, a, input, textarea, select')) return;
     const el = hostRef.current;
     if (!el) return;
     sessionRef.current = {

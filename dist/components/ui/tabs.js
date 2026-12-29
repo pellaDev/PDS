@@ -499,7 +499,7 @@ const TabsCardScroll = React.forwardRef(({ className, side = "left", ...props },
         Icon,
         {
           name: side === "left" ? "chevron-left" : "chevron-right",
-          size: 16,
+          size: "mini",
           strokeWidth: 3,
           className: "pointer-events-none"
         }

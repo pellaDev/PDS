@@ -111,32 +111,14 @@ function Calendar({
         },
         Chevron: ({ className, orientation, ...props }) => {
           if (orientation === 'left') {
-            return (
-              <Icon
-                name="chevron-left"
-                className={cn('size-[var(--dim-mmmm)]', className)}
-                {...props}
-              />
-            );
+            return <Icon name="chevron-left" size="mini" className={className} {...props} />;
           }
 
           if (orientation === 'right') {
-            return (
-              <Icon
-                name="chevron-right"
-                className={cn('size-[var(--dim-mmmm)]', className)}
-                {...props}
-              />
-            );
+            return <Icon name="chevron-right" size="mini" className={className} {...props} />;
           }
 
-          return (
-            <Icon
-              name="chevron-down"
-              className={cn('size-[var(--dim-mmmm)]', className)}
-              {...props}
-            />
-          );
+          return <Icon name="chevron-down" size="mini" className={className} {...props} />;
         },
         DayButton: CalendarDayButton,
         WeekNumber: ({ children, ...props }) => {

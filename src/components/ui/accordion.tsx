@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { ChevronDown } from 'lucide-react';
+import { Icon } from './icon';
 
 import { cn } from '../../lib/utils';
 import {
@@ -349,7 +349,11 @@ const AccordionTrigger = React.forwardRef<HTMLButtonElement, AccordionTriggerPro
           <span data-slot="accordion-title" className="min-w-0 flex-1 truncate">
             {children}
           </span>
-          <ChevronDown className="size-[var(--dim-mmmm)] shrink-0 text-muted-foreground transition-transform duration-200" />
+          <Icon
+            name="chevron-down"
+            size="mini"
+            className="shrink-0 text-muted-foreground transition-transform duration-200"
+          />
         </CollapsibleTrigger>
       </h3>
     );

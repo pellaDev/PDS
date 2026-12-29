@@ -1,7 +1,7 @@
 import { jsx, jsxs } from "react/jsx-runtime";
 import * as React from "react";
 import { cva } from "class-variance-authority";
-import { X } from "lucide-react";
+import { Icon } from "./icon";
 import { cn } from "../../lib/utils";
 import { usePdsConfig } from "../../config";
 import { useIsMobile } from "../../hooks/use-mobile";
@@ -45,7 +45,7 @@ function Tag({ className, variant, onDismiss, children, ...props }) {
             "aria-label": "Remove tag",
             onClick: onDismiss,
             className: "ml-1 inline-flex shrink-0 items-center justify-center rounded-full opacity-60 transition-opacity hover:opacity-100",
-            children: /* @__PURE__ */ jsx(X, { size: 12, strokeWidth: 2.5 })
+            children: /* @__PURE__ */ jsx(Icon, { name: "x", size: 12, strokeWidth: 2.5 })
           }
         ) : null
       ]
@@ -79,7 +79,7 @@ function TagToggle({ className, variant, defaultOn = true, children }) {
         "aria-label": "Disable tag",
         onClick: () => setOn(false),
         className: "ml-1 inline-flex shrink-0 items-center justify-center rounded-full opacity-60 transition-opacity hover:opacity-100",
-        children: /* @__PURE__ */ jsx(X, { size: 12, strokeWidth: 2.5 })
+        children: /* @__PURE__ */ jsx(Icon, { name: "x", size: 12, strokeWidth: 2.5 })
       }
     )
   ] });

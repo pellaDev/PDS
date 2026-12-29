@@ -1,7 +1,7 @@
 import { jsx, jsxs } from "react/jsx-runtime";
 import * as React from "react";
 import { OTPInput, OTPInputContext } from "input-otp";
-import { Minus } from "lucide-react";
+import { Icon } from "./icon";
 import { cn } from "../../lib/utils";
 import "./input-otp.css";
 const InputOTP = React.forwardRef(({ className, containerClassName, ...props }, ref) => /* @__PURE__ */ jsx(
@@ -37,7 +37,7 @@ const InputOTPSlot = React.forwardRef(({ index, className, ...props }, ref) => {
   );
 });
 InputOTPSlot.displayName = "InputOTPSlot";
-const InputOTPSeparator = React.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx("div", { ref, className: cn("pds-otp-separator", className), ...props, children: /* @__PURE__ */ jsx(Minus, {}) }));
+const InputOTPSeparator = React.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx("div", { ref, className: cn("pds-otp-separator", className), ...props, children: /* @__PURE__ */ jsx(Icon, { name: "minus" }) }));
 InputOTPSeparator.displayName = "InputOTPSeparator";
 export {
   InputOTP,

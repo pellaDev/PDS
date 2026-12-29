@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { OTPInput, OTPInputContext } from 'input-otp';
-import { Minus } from 'lucide-react';
+import { Icon } from './icon';
 
 import { cn } from '../../lib/utils';
 import './input-otp.css';
@@ -59,7 +59,7 @@ const InputOTPSeparator = React.forwardRef<
   React.ComponentPropsWithoutRef<'div'>
 >(({ className, ...props }, ref) => (
   <div ref={ref} className={cn('pds-otp-separator', className)} {...props}>
-    <Minus />
+    <Icon name="minus" />
   </div>
 ));
 InputOTPSeparator.displayName = 'InputOTPSeparator';

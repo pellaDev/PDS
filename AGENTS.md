@@ -58,7 +58,7 @@ package**. This repository IS the published package (flat layout): `src/` is the
 
 ## Layout
 
-- `src/components/ui/` — 67 components: a shadcn/ui v4 registry subset plus PDS additions (brand-icons, chat, chat-input, chat-rich-bar, color-picker, device, draggable, hero, icon, layout, menu, mobile-navigation-menu, tag, template-sidebar, toast, toaster).
+- `src/components/ui/` — 66 components: a shadcn/ui v4 registry subset plus PDS additions (brand-icons, chat, chat-input, chat-rich-bar, color-picker, device, draggable, hero, icon, layout, menu, mobile-navigation-menu, tag, template-sidebar, toast, toaster).
 - `tokens.json` — token SSOT · `scripts/build-tokens.mjs` + `scripts/core-tokens.mjs` — generators
 - `src/config.tsx` — runtime configuration (brand colors, field style, font)
 - `dist/` — prebuilt ESM + CSS + .d.ts (build output)
@@ -128,7 +128,6 @@ Each row states the contract a consumer writes against: what you pass and what t
 | Menu | `menu` | Unified dropdown + context menu (switched by `mode`) |
 | Cylinder | `cylinder` | Three-row cycling selector - mini 24px / small 32px (large 40px on mobile), wheel, drag and keyboard cycling, click a row to select and close |
 | Menubar | `menubar` | Desktop application menubar |
-| NavigationMenu | `navigation-menu` | Primary nav with hover flyouts |
 | Breadcrumb | `breadcrumb` | Hierarchical location links |
 | Pagination | `pagination` | Numbered pagination cells |
 | Tabs | `tabs` | Switch between related content views |

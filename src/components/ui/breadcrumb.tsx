@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { ChevronRight, MoreHorizontal } from 'lucide-react';
+import { Icon } from './icon';
 
 import { Slot } from '../../lib/slot';
 import { cn } from '../../lib/utils';
@@ -72,7 +72,7 @@ const BreadcrumbSeparator = ({ children, className, ...props }: React.ComponentP
     className={cn('[&>svg]:w-3.5 [&>svg]:h-3.5', className)}
     {...props}
   >
-    {children ?? <ChevronRight />}
+    {children ?? <Icon name="chevron-right" />}
   </li>
 );
 BreadcrumbSeparator.displayName = 'BreadcrumbSeparator';
@@ -84,7 +84,7 @@ const BreadcrumbEllipsis = ({ className, ...props }: React.ComponentProps<'span'
     className={cn('flex h-9 w-9 items-center justify-center', className)}
     {...props}
   >
-    <MoreHorizontal className="size-[var(--dim-mmmm)]" />
+    <Icon name="more-horizontal" size="mini" />
     <span className="sr-only">More</span>
   </span>
 );

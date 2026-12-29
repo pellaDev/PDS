@@ -84,13 +84,13 @@ const DrawerContent = React.forwardRef<
       <ModalContent
         ref={ref}
         className={cn(
-          'pds-drawer-panel fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto flex-col rounded-t-[10px] border [border-color:var(--pds-container-border-color)] bg-background',
+          'pds-drawer-panel fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto flex-col gap-[var(--dim-s)] px-[var(--dim-mm)] py-[var(--dim-m)] rounded-t-[10px] border [border-color:var(--pds-container-border-color)] bg-background',
           className,
         )}
         onPointerDown={onPanelPointerDown}
         {...props}
       >
-        <div className="mx-auto mt-4 h-2 w-[100px] rounded-full bg-muted" /> {}
+        <div className="mx-auto h-2 w-[100px] rounded-full bg-muted" /> {}
         {children}
       </ModalContent>
     </DrawerPortal>

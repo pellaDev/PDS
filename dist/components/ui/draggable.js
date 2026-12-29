@@ -99,6 +99,7 @@ function Draggable({
   asChild,
   held,
   disabled,
+  dragFromInteractive,
   onDragStart,
   onDragOver,
   onDragLeave,
@@ -249,7 +250,7 @@ function Draggable({
     if (sessionRef.current) return;
     if (event.button !== 0) return;
     const target = event.target;
-    if (target?.closest("button, a, input, textarea, select")) return;
+    if (!dragFromInteractive && target?.closest("button, a, input, textarea, select")) return;
     const el = hostRef.current;
     if (!el) return;
     sessionRef.current = {

@@ -2,7 +2,7 @@
 import { jsx, jsxs } from "react/jsx-runtime";
 import * as React from "react";
 import { cva } from "class-variance-authority";
-import { X } from "lucide-react";
+import { Icon } from "./icon";
 import { cn } from "../../lib/utils";
 import { useDevicePortal, useIsMobile } from "../../hooks/use-mobile";
 import { useSwipeDismiss } from "../../hooks/use-swipe-dismiss";
@@ -35,7 +35,7 @@ function SheetPortal({
 }
 const SheetTrigger = ModalTrigger;
 const SheetClose = ModalClose;
-const SheetEdgeTrigger = React.forwardRef(({ side = "right", className, ...props }, ref) => {
+const SheetEdgeTrigger = React.forwardRef(({ side = "right", height = "full", className, ...props }, ref) => {
   const { isOpen, open } = useModalContext();
   const isMobile = useIsMobile();
   const portalContainer = useDevicePortal();
@@ -52,7 +52,8 @@ const SheetEdgeTrigger = React.forwardRef(({ side = "right", className, ...props
       "data-pds-sheet-edge": "true",
       "aria-label": props["aria-label"] ?? `Open sheet from the ${side} edge`,
       className: cn(
-        "fixed inset-y-0 z-50 w-[var(--touch-min)] touch-pan-y group outline-none",
+        "fixed z-50 w-[var(--touch-min)] touch-pan-y group outline-none",
+        height === "full" ? "inset-y-0" : height === "tall" ? "[top:10%] [bottom:10%]" : height === "medium" ? "[top:20%] [bottom:20%]" : "[top:30%] [bottom:30%]",
         edgeClass,
         className
       ),
@@ -70,7 +71,8 @@ const SheetEdgeTrigger = React.forwardRef(({ side = "right", className, ...props
           "aria-hidden": "true",
           "data-pds-sheet-edge-bar": "true",
           className: cn(
-            "absolute inset-y-0 w-[var(--dim-ss)] bg-foreground opacity-40 transition-opacity group-active:opacity-70",
+            "absolute inset-y-0 w-[var(--dim-sss)] bg-foreground opacity-40 transition-opacity group-active:opacity-70",
+            side === "left" ? "rounded-e-lg" : "rounded-s-lg",
             edgeClass
           )
         }
@@ -107,31 +109,41 @@ const sheetVariants = cva(
         left: "left-0 [width:var(--sheet-panel-width)] [max-width:var(--sheet-panel-cap)] border-r data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left",
         right: "right-0 [width:var(--sheet-panel-width)] [max-width:var(--sheet-panel-cap)] border-l data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right"
       },
-      inset: { true: "", false: "" }
+      inset: { true: "", false: "" },
+      height: { full: "", tall: "", medium: "", short: "" }
     },
     defaultVariants: {
       side: "right",
       size: "default",
-      inset: false
+      inset: false,
+      height: "full"
     },
     compoundVariants: [
-      { side: "left", inset: false, class: "inset-y-0 h-full" },
-      { side: "right", inset: false, class: "inset-y-0 h-full" },
+      { side: "left", inset: false, height: "full", class: "inset-y-0 h-full" },
+      { side: "right", inset: false, height: "full", class: "inset-y-0 h-full" },
       {
         side: "left",
         inset: true,
+        height: "full",
         class: "h-auto [top:var(--sheet-inset-top,0)] [bottom:var(--sheet-inset-bottom,0)] rounded-e-lg"
       },
       {
         side: "right",
         inset: true,
+        height: "full",
         class: "h-auto [top:var(--sheet-inset-top,0)] [bottom:var(--sheet-inset-bottom,0)] rounded-s-lg"
-      }
+      },
+      { side: "left", height: "tall", class: "h-auto [top:10%] [bottom:10%] rounded-e-lg" },
+      { side: "right", height: "tall", class: "h-auto [top:10%] [bottom:10%] rounded-s-lg" },
+      { side: "left", height: "medium", class: "h-auto [top:20%] [bottom:20%] rounded-e-lg" },
+      { side: "right", height: "medium", class: "h-auto [top:20%] [bottom:20%] rounded-s-lg" },
+      { side: "left", height: "short", class: "h-auto [top:30%] [bottom:30%] rounded-e-lg" },
+      { side: "right", height: "short", class: "h-auto [top:30%] [bottom:30%] rounded-s-lg" }
     ]
   }
 );
 const SheetContent = React.forwardRef(
-  ({ side = "right", size, inset, coverage, style, className, children, ...props }, ref) => {
+  ({ side = "right", size, inset, height, coverage, style, className, children, ...props }, ref) => {
     const closeRef = React.useRef(null);
     const onPanelPointerDown = useSwipeDismiss({
       side: side ?? "right",
@@ -144,7 +156,7 @@ const SheetContent = React.forwardRef(
         {
           ref,
           "data-size": size,
-          className: cn(sheetVariants({ side, size, inset: inset === true }), className),
+          className: cn(sheetVariants({ side, size, inset: inset === true, height }), className),
           style: coverage == null ? style : {
             ...style,
             "--sheet-width": coverage + "%",
@@ -159,7 +171,7 @@ const SheetContent = React.forwardRef(
                 ref: closeRef,
                 className: "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-secondary",
                 children: [
-                  /* @__PURE__ */ jsx(X, { className: "size-[var(--dim-mmmm)]" }),
+                  /* @__PURE__ */ jsx(Icon, { name: "x", size: "mini" }),
                   /* @__PURE__ */ jsx("span", { className: "sr-only", children: "Close" })
                 ]
               }

@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { X } from 'lucide-react';
+import { Icon } from './icon';
 
 import { cn } from '../../lib/utils';
 import { usePdsConfig } from '../../config';
@@ -60,7 +60,7 @@ function Tag({ className, variant, onDismiss, children, ...props }: TagProps) {
           onClick={onDismiss}
           className="ml-1 inline-flex shrink-0 items-center justify-center rounded-full opacity-60 transition-opacity hover:opacity-100"
         >
-          <X size={12} strokeWidth={2.5} />
+          <Icon name="x" size={12} strokeWidth={2.5} />
         </button>
       ) : null}
     </span>
@@ -102,7 +102,7 @@ function TagToggle({ className, variant, defaultOn = true, children }: TagToggle
         onClick={() => setOn(false)}
         className="ml-1 inline-flex shrink-0 items-center justify-center rounded-full opacity-60 transition-opacity hover:opacity-100"
       >
-        <X size={12} strokeWidth={2.5} />
+        <Icon name="x" size={12} strokeWidth={2.5} />
       </button>
     </span>
   );

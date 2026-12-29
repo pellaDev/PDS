@@ -1,6 +1,6 @@
 "use client";
 import { jsx } from "react/jsx-runtime";
-import { GripVertical } from "lucide-react";
+import { Icon } from "./icon";
 import * as ResizablePrimitive from "react-resizable-panels";
 import { cn } from "../../lib/utils";
 import "./resizable.css";
@@ -27,7 +27,7 @@ const ResizableHandle = ({
       className
     ),
     ...props,
-    children: withHandle && /* @__PURE__ */ jsx("div", { className: "z-10 flex h-4 w-3 items-center justify-center rounded-sm border bg-border", children: /* @__PURE__ */ jsx(GripVertical, { className: "h-2.5 w-2.5" }) })
+    children: withHandle && /* @__PURE__ */ jsx("div", { className: "z-10 flex h-4 w-3 items-center justify-center rounded-sm border bg-border", children: /* @__PURE__ */ jsx(Icon, { name: "grip-vertical", className: "h-2.5 w-2.5" }) })
   }
 );
 export {

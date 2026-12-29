@@ -105,33 +105,12 @@ function Calendar({
         },
         Chevron: ({ className: className2, orientation, ...props2 }) => {
           if (orientation === "left") {
-            return /* @__PURE__ */ jsx(
-              Icon,
-              {
-                name: "chevron-left",
-                className: cn("size-[var(--dim-mmmm)]", className2),
-                ...props2
-              }
-            );
+            return /* @__PURE__ */ jsx(Icon, { name: "chevron-left", size: "mini", className: className2, ...props2 });
           }
           if (orientation === "right") {
-            return /* @__PURE__ */ jsx(
-              Icon,
-              {
-                name: "chevron-right",
-                className: cn("size-[var(--dim-mmmm)]", className2),
-                ...props2
-              }
-            );
+            return /* @__PURE__ */ jsx(Icon, { name: "chevron-right", size: "mini", className: className2, ...props2 });
           }
-          return /* @__PURE__ */ jsx(
-            Icon,
-            {
-              name: "chevron-down",
-              className: cn("size-[var(--dim-mmmm)]", className2),
-              ...props2
-            }
-          );
+          return /* @__PURE__ */ jsx(Icon, { name: "chevron-down", size: "mini", className: className2, ...props2 });
         },
         DayButton: CalendarDayButton,
         WeekNumber: ({ children, ...props2 }) => {

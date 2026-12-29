@@ -195,7 +195,7 @@ const TextareaCode = React.forwardRef<HTMLDivElement, TextareaCodeProps>(
             }
           }}
         >
-          <Icon name="copy" size={16} />
+          <Icon name="copy" size="mini" />
         </Button>
       </div>
     );

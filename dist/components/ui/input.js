@@ -63,7 +63,10 @@ const InputSpin = React.forwardRef(
       {
         ref,
         ...props,
-        className: cn("relative inline-flex items-center w-48", spinSizeVariants({ size })),
+        className: cn(
+          "pds-input-spin relative inline-flex items-center w-48",
+          spinSizeVariants({ size })
+        ),
         children: [
           /* @__PURE__ */ jsx(
             "input",
@@ -83,7 +86,7 @@ const InputSpin = React.forwardRef(
               "aria-label": "Raise value",
               onClick: (event) => spinStep(event.currentTarget, 1),
               className: "absolute right-0 top-0 h-1/2 w-[var(--dim-ll)] grid place-center cursor-pointer hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
-              children: /* @__PURE__ */ jsx(Icon, { name: "chevron-up", size: 16 })
+              children: /* @__PURE__ */ jsx(Icon, { name: "chevron-up", size: "mini" })
             }
           ),
           /* @__PURE__ */ jsx(
@@ -93,7 +96,7 @@ const InputSpin = React.forwardRef(
               "aria-label": "Lower value",
               onClick: (event) => spinStep(event.currentTarget, -1),
               className: "absolute right-0 bottom-0 h-1/2 w-[var(--dim-ll)] grid place-center cursor-pointer hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
-              children: /* @__PURE__ */ jsx(Icon, { name: "chevron-down", size: 16 })
+              children: /* @__PURE__ */ jsx(Icon, { name: "chevron-down", size: "mini" })
             }
           )
         ]

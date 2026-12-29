@@ -1,6 +1,6 @@
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import * as React from "react";
-import { ChevronDown } from "lucide-react";
+import { Icon } from "./icon";
 import { cn } from "../../lib/utils";
 import { usePdsConfig } from "../../config";
 import { Button } from "./button";
@@ -61,7 +61,7 @@ function ChatInputTopbar({
               "aria-controls": panelId,
               "aria-label": triggerLabel,
               onClick: toggle,
-              children: /* @__PURE__ */ jsx(ChevronDown, {})
+              children: /* @__PURE__ */ jsx(Icon, { name: "chevron-down", size: "mini" })
             }
           ) : null
         ] }),

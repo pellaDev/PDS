@@ -1,7 +1,7 @@
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import * as React from "react";
 import { createPortal } from "react-dom";
-import { Check, ChevronRight, Circle } from "lucide-react";
+import { Icon } from "./icon";
 import { cn } from "../../lib/utils";
 import {
   RovingFocusProvider,
@@ -135,7 +135,7 @@ const MenubarSubTrigger = React.forwardRef(
         ...rest,
         children: [
           children,
-          /* @__PURE__ */ jsx(ChevronRight, { className: "ml-auto size-[var(--dim-mmmm)]" })
+          /* @__PURE__ */ jsx(Icon, { name: "chevron-right", size: "mini", className: "ml-auto" })
         ]
       }
     );
@@ -201,6 +201,7 @@ const MenubarContent = React.forwardRef(
       if (!content || !trigger) return;
       const rect = trigger.getBoundingClientRect();
       const side = "bottom";
+      content.style.position = "fixed";
       const width = content.offsetWidth;
       let top = rect.bottom + sideOffset;
       let left = align === "start" ? rect.left + alignOffset : align === "end" ? rect.right - width + alignOffset : rect.left + (rect.width - width) / 2;
@@ -210,7 +211,6 @@ const MenubarContent = React.forwardRef(
       if (left + width > window.innerWidth) left = Math.max(0, window.innerWidth - width);
       const availableHeight = window.innerHeight - rect.bottom - sideOffset;
       const originX = align === "start" ? "left" : align === "end" ? "right" : "center";
-      content.style.position = "fixed";
       content.style.top = String(top) + "px";
       content.style.left = String(left) + "px";
       content.style.setProperty(
@@ -351,7 +351,7 @@ const MenubarCheckboxItem = React.forwardRef(
         className: classes,
         ...rest,
         children: [
-          /* @__PURE__ */ jsx("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center", children: checked === true ? /* @__PURE__ */ jsx(Check, { className: "size-[var(--dim-mmmm)]" }) : null }),
+          /* @__PURE__ */ jsx("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center", children: checked === true ? /* @__PURE__ */ jsx(Icon, { name: "check", size: "mini" }) : null }),
           children
         ]
       }
@@ -411,7 +411,7 @@ const MenubarRadioItem = React.forwardRef(
         className: classes,
         ...rest,
         children: [
-          /* @__PURE__ */ jsx("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center", children: value !== void 0 && value === group.value ? /* @__PURE__ */ jsx(Circle, { className: "size-[var(--dim-mmmm)] fill-current" }) : null }),
+          /* @__PURE__ */ jsx("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center", children: value !== void 0 && value === group.value ? /* @__PURE__ */ jsx(Icon, { name: "circle", size: "mini", className: "fill-current" }) : null }),
           children
         ]
       }

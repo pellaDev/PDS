@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { type VariantProps } from 'class-variance-authority';
 import { Collapsible } from './collapsible';
 import { Separator } from './separator';
 import { Sheet, SheetContent } from './sheet';
@@ -8,11 +9,25 @@ declare const MobileNavigationMenu: typeof Sheet;
 declare const MobileNavigationMenuTrigger: React.ForwardRefExoticComponent<Omit<React.HTMLAttributes<HTMLElement> & {
     asChild?: boolean;
     children?: React.ReactNode;
-} & React.RefAttributes<HTMLElement>, "ref"> & React.RefAttributes<HTMLButtonElement>>;
+} & React.RefAttributes<HTMLElement>, "ref"> & VariantProps<(props?: ({
+    size?: "mini" | "small" | "large" | "special" | null | undefined;
+    shape?: "label" | "icon" | null | undefined;
+    variant?: "link" | "default" | "destructive" | "passive" | null | undefined;
+} & import("class-variance-authority/types").ClassProp) | undefined) => string> & {
+    tooltip?: string;
+    shape?: "label" | "icon";
+} & React.RefAttributes<HTMLButtonElement>>;
 declare const MobileNavigationMenuClose: React.ForwardRefExoticComponent<Omit<React.HTMLAttributes<HTMLButtonElement> & {
     asChild?: boolean;
     children?: React.ReactNode;
-} & React.RefAttributes<HTMLButtonElement>, "ref"> & React.RefAttributes<HTMLButtonElement>>;
+} & React.RefAttributes<HTMLButtonElement>, "ref"> & VariantProps<(props?: ({
+    size?: "mini" | "small" | "large" | "special" | null | undefined;
+    shape?: "label" | "icon" | null | undefined;
+    variant?: "link" | "default" | "destructive" | "passive" | null | undefined;
+} & import("class-variance-authority/types").ClassProp) | undefined) => string> & {
+    tooltip?: string;
+    shape?: "label" | "icon";
+} & React.RefAttributes<HTMLButtonElement>>;
 declare const MobileNavigationMenuOverlay: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLDivElement> & React.RefAttributes<HTMLDivElement>>;
 interface MobileNavigationMenuPanelProps extends Omit<React.ComponentPropsWithoutRef<typeof SheetContent>, 'side' | 'size' | 'inset' | 'coverage'> {
     side?: 'left' | 'right' | null;

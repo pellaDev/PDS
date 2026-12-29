@@ -1,6 +1,6 @@
 import { jsx, jsxs } from "react/jsx-runtime";
 import * as React from "react";
-import { BatteryFull, Signal, Wifi } from "lucide-react";
+import { Icon } from "./icon";
 import { cn } from "../../lib/utils";
 import "./device.css";
 import { DeviceDepthContext, DevicePortalContext } from "../../hooks/use-mobile";
@@ -12,9 +12,9 @@ function DeviceStatusBar({
   return /* @__PURE__ */ jsxs("div", { "data-slot": "device-status-bar", className: cn(className), ...props, children: [
     /* @__PURE__ */ jsx("span", { children: time }),
     /* @__PURE__ */ jsxs("span", { className: "flex items-center gap-1", "aria-hidden": true, children: [
-      /* @__PURE__ */ jsx(Signal, {}),
-      /* @__PURE__ */ jsx(Wifi, {}),
-      /* @__PURE__ */ jsx(BatteryFull, {})
+      /* @__PURE__ */ jsx(Icon, { name: "signal" }),
+      /* @__PURE__ */ jsx(Icon, { name: "wifi" }),
+      /* @__PURE__ */ jsx(Icon, { name: "battery-full" })
     ] })
   ] });
 }

@@ -14,8 +14,8 @@ const buttonVariants = cva(
     variants: {
       size: {
         mini: "size-[var(--dim-mm)] p-[var(--space-regularMini)] [--pds-control-min:auto] [&_svg]:size-[var(--dim-mmmm)]",
-        small: "[height:var(--dim-llll)] [padding-inline:var(--dim-s)] [&_svg]:size-[var(--dim-mmmm)]",
-        large: "[height:var(--dim-lll)] [padding-inline:var(--dim-mm)] [&_svg]:size-[var(--dim-mmmm)]",
+        small: "[height:var(--dim-llll)] [padding-inline:var(--dim-s)] [&_svg]:size-[var(--dim-mmm)]",
+        large: "[height:var(--dim-lll)] [padding-inline:var(--dim-mm)] [&_svg]:size-[var(--dim-mm)]",
         special: "flex-col size-[var(--dim-xxl)] min-h-[var(--dim-xxl)] gap-1.5 overflow-hidden p-3 [&_svg]:size-[var(--dim-mmm)]"
       },
       shape: {

@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { ChevronDown } from 'lucide-react';
+import { Icon } from './icon';
 
 import { cn } from '../../lib/utils';
 import { usePdsConfig } from '../../config';
@@ -83,7 +83,7 @@ function ChatInputTopbar({
             aria-label={triggerLabel}
             onClick={toggle}
           >
-            <ChevronDown />
+            <Icon name="chevron-down" size="mini" />
           </Button>
         ) : null}
       </div>

@@ -1,5 +1,5 @@
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
-import { ChevronDown } from "lucide-react";
+import { Icon } from "./icon";
 import { cn } from "../../lib/utils";
 import { Button } from "./button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./collapsible";
@@ -45,7 +45,7 @@ function ChatRichBar({
               shape: "icon",
               variant: "passive",
               tooltip: triggerLabel,
-              children: /* @__PURE__ */ jsx(ChevronDown, { "aria-hidden": "true" })
+              children: /* @__PURE__ */ jsx(Icon, { name: "chevron-down", size: "small", "aria-hidden": "true" })
             }
           ) })
         ] }),

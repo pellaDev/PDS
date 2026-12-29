@@ -1,6 +1,6 @@
 import { jsx, jsxs } from "react/jsx-runtime";
 import * as React from "react";
-import { ChevronRight, MoreHorizontal } from "lucide-react";
+import { Icon } from "./icon";
 import { Slot } from "../../lib/slot";
 import { cn } from "../../lib/utils";
 const Breadcrumb = React.forwardRef(({ ...props }, ref) => /* @__PURE__ */ jsx("nav", { ref, "aria-label": "breadcrumb", ...props }));
@@ -56,7 +56,7 @@ const BreadcrumbSeparator = ({ children, className, ...props }) => /* @__PURE__ 
     "aria-hidden": "true",
     className: cn("[&>svg]:w-3.5 [&>svg]:h-3.5", className),
     ...props,
-    children: children ?? /* @__PURE__ */ jsx(ChevronRight, {})
+    children: children ?? /* @__PURE__ */ jsx(Icon, { name: "chevron-right" })
   }
 );
 BreadcrumbSeparator.displayName = "BreadcrumbSeparator";
@@ -68,7 +68,7 @@ const BreadcrumbEllipsis = ({ className, ...props }) => /* @__PURE__ */ jsxs(
     className: cn("flex h-9 w-9 items-center justify-center", className),
     ...props,
     children: [
-      /* @__PURE__ */ jsx(MoreHorizontal, { className: "size-[var(--dim-mmmm)]" }),
+      /* @__PURE__ */ jsx(Icon, { name: "more-horizontal", size: "mini" }),
       /* @__PURE__ */ jsx("span", { className: "sr-only", children: "More" })
     ]
   }
