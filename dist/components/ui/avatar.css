@@ -13,6 +13,16 @@
   background-color: var(--elevate-2);
 }
 
+.pds-avatar[data-slot='avatar'][data-selected='true']::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  background-color: var(--state-track-idle);
+}
+
 .pds-avatar[data-slot='avatar'][data-state='error']::after,
 .pds-avatar[data-slot='avatar'][data-state='loading']::after {
   content: '';

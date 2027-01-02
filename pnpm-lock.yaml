@@ -35,7 +35,7 @@ importers:
         version: 9.14.0(react@19.1.0)
       react-hook-form:
         specifier: ^7.66.0
-        version: 7.94.0(@types/react@19.3.4)(react@19.1.0)
+        version: 7.95.0(@types/react@19.3.4)(react@19.1.0)
       react-resizable-panels:
         specifier: ^2.1.9
         version: 2.1.9(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
@@ -762,8 +762,8 @@ packages:
   embla-carousel@8.6.0:
     resolution: {integrity: sha512-SjWyZBHJPbqxHOzckOfo8lHisEaJWmwd23XppYFYVh10bU66/Pn5tkVkbkCMZVdbUE5eTCI2nD8OyIP4Z+uwkA==}
 
-  enhanced-resolve@5.27.3:
-    resolution: {integrity: sha512-2NjfiEb9rnQdwYRribMsOKy+XV7pCs4tMw3Irqmdfw6re4dHxGdTkrbdXH54kdkOy2SOPN191ORPDpWN4K9zQQ==}
+  enhanced-resolve@5.28.0:
+    resolution: {integrity: sha512-EgtAtmN3lRLQKxte2iXkH9Bfs/cvmd/t/gaCwwKEGVpJA9dBjeat0EjwmLmnVaVEamuCu69AZjah5ICmOxB6Ag==}
     engines: {node: '>=10.13.0'}
 
   esbuild@0.28.2:
@@ -1009,8 +1009,8 @@ packages:
     peerDependencies:
       react: ^19.1.0
 
-  react-hook-form@7.94.0:
-    resolution: {integrity: sha512-ebG11u+E3Lu652Gvm5aoX6UjUnbXttjXfdUWMPYnrw8qzEnYHvicgruSyX0ITOxhKABm6Mzaswbe568ZUzDvEA==}
+  react-hook-form@7.95.0:
+    resolution: {integrity: sha512-IAEz5JKqMNIyQqKdfLA2JyFaexohidRfV20u2V0alO8UJ54j1KecIoe6BhAeyoVcbk2aWW9E65gktkerRmDeXg==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
       '@types/react': '*'
@@ -1404,7 +1404,7 @@ snapshots:
       '@parcel/watcher': 2.6.0
       '@tailwindcss/node': 4.3.5
       '@tailwindcss/oxide': 4.3.5
-      enhanced-resolve: 5.27.3
+      enhanced-resolve: 5.28.0
       mri: 1.2.0
       picocolors: 1.1.1
       tailwindcss: 4.3.5
@@ -1412,7 +1412,7 @@ snapshots:
   '@tailwindcss/node@4.3.5':
     dependencies:
       '@jridgewell/remapping': 2.3.5
-      enhanced-resolve: 5.27.3
+      enhanced-resolve: 5.28.0
       jiti: 2.7.0
       lightningcss: 1.33.0
       magic-string: 1.5.4
@@ -1611,7 +1611,7 @@ snapshots:
 
   embla-carousel@8.6.0: {}
 
-  enhanced-resolve@5.27.3:
+  enhanced-resolve@5.28.0:
     dependencies:
       graceful-fs: 4.2.12
       tapable: 2.3.6
@@ -1825,7 +1825,7 @@ snapshots:
       react: 19.1.0
       scheduler: 0.26.0
 
-  react-hook-form@7.94.0(@types/react@19.3.4)(react@19.1.0):
+  react-hook-form@7.95.0(@types/react@19.3.4)(react@19.1.0):
     dependencies:
       react: 19.1.0
     optionalDependencies:

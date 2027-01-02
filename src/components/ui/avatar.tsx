@@ -10,6 +10,10 @@ const AvatarStackShapeContext = React.createContext<'circle' | 'roundedSquare' |
   undefined,
 );
 
+const AvatarStackInteractiveContext = React.createContext<'static' | 'interactive' | undefined>(
+  undefined,
+);
+
 type AvatarImageLoadingStatus = 'idle' | 'loading' | 'loaded' | 'error';
 
 interface AvatarImageContextValue {
@@ -98,16 +102,26 @@ const avatarVariants = cva('pds-avatar relative flex shrink-0 overflow-hidden bg
     },
 
     blurred: { true: '', false: '' },
+
+    selected: { true: '', false: '' },
   },
-  defaultVariants: { size: 'default', shape: 'circle', interactive: 'static', blurred: false },
+  defaultVariants: {
+    size: 'default',
+    shape: 'circle',
+    interactive: 'static',
+    blurred: false,
+    selected: false,
+  },
 });
 
 const Avatar = React.forwardRef<
   HTMLSpanElement,
   React.ComponentPropsWithoutRef<'span'> & VariantProps<typeof avatarVariants>
->(({ className, size, shape, interactive, state, blurred, ...props }, ref) => {
+>(({ className, size, shape, interactive, state, blurred, selected, ...props }, ref) => {
   const stackShape = React.useContext(AvatarStackShapeContext);
+  const stackInteractive = React.useContext(AvatarStackInteractiveContext);
   const resolvedShape = shape ?? stackShape;
+  const resolvedInteractive = interactive ?? stackInteractive;
 
   const [imageLoadingStatus, setImageLoadingStatus] =
     React.useState<AvatarImageLoadingStatus>('idle');
@@ -118,12 +132,21 @@ const Avatar = React.forwardRef<
         data-slot="avatar"
         data-size={size}
         data-shape={resolvedShape}
-        data-interactive={interactive === 'interactive' ? true : undefined}
+        data-interactive={resolvedInteractive === 'interactive' ? true : undefined}
         data-state={state}
         data-blurred={blurred === true ? true : undefined}
-        {...(interactive === 'interactive' ? { role: 'button', tabIndex: 0 } : {})}
+        data-selected={selected === true ? true : undefined}
+        {...(resolvedInteractive === 'interactive' ? { role: 'button', tabIndex: 0 } : {})}
         className={cn(
-          avatarVariants({ size, shape: resolvedShape, interactive, state, blurred, className }),
+          avatarVariants({
+            size,
+            shape: resolvedShape,
+            interactive: resolvedInteractive,
+            state,
+            blurred,
+            selected,
+            className,
+          }),
         )}
         {...props}
       />
@@ -219,8 +242,10 @@ const AvatarStack = React.forwardRef<
     shape?: 'circle' | 'roundedSquare';
 
     count?: number;
+
+    interactive?: 'static' | 'interactive';
   }
->(({ className, shape = 'circle', count, children, ...props }, ref) => {
+>(({ className, shape = 'circle', count, interactive, children, ...props }, ref) => {
   const members = React.Children.toArray(children);
   const innerRef = React.useRef<HTMLDivElement | null>(null);
   const setRef = (node: HTMLDivElement | null) => {
@@ -259,12 +284,14 @@ const AvatarStack = React.forwardRef<
       {...props}
     >
       <AvatarStackShapeContext.Provider value={shape}>
-        {shown}
-        {overflow > 0 ? (
-          <Avatar shape={shape} aria-label={`+${overflow} more`}>
-            <AvatarFallback>{`+${overflow}`}</AvatarFallback>
-          </Avatar>
-        ) : null}
+        <AvatarStackInteractiveContext.Provider value={interactive}>
+          {shown}
+          {overflow > 0 ? (
+            <Avatar shape={shape} aria-label={`+${overflow} more`}>
+              <AvatarFallback>{`+${overflow}`}</AvatarFallback>
+            </Avatar>
+          ) : null}
+        </AvatarStackInteractiveContext.Provider>
       </AvatarStackShapeContext.Provider>
     </div>
   );

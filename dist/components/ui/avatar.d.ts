@@ -8,6 +8,7 @@ declare const Avatar: React.ForwardRefExoticComponent<Omit<React.DetailedHTMLPro
     interactive?: "static" | "interactive" | null | undefined;
     state?: "default" | "error" | "loading" | null | undefined;
     blurred?: boolean | null | undefined;
+    selected?: boolean | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string> & React.RefAttributes<HTMLSpanElement>>;
 declare const AvatarImage: React.ForwardRefExoticComponent<Omit<React.DetailedHTMLProps<React.ImgHTMLAttributes<HTMLImageElement>, HTMLImageElement>, "ref"> & {
     src: string;
@@ -20,5 +21,6 @@ declare const AvatarIcon: React.ForwardRefExoticComponent<Omit<React.DetailedHTM
 declare const AvatarStack: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLDivElement> & {
     shape?: "circle" | "roundedSquare";
     count?: number;
+    interactive?: "static" | "interactive";
 } & React.RefAttributes<HTMLDivElement>>;
 export { Avatar, AvatarImage, AvatarFallback, AvatarIcon, AvatarStack };

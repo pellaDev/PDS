@@ -304,11 +304,18 @@ function MenuContent({
         runtime.triggerRef.current?.focus();
       }
     };
+
+    const onBlur = () => {
+      runtime.lastOutsideCloseRef.current = Date.now();
+      runtime.setOpen(false);
+    };
     document.addEventListener('pointerdown', onPointerDown);
     document.addEventListener('keydown', onKeyDown);
+    window.addEventListener('blur', onBlur);
     return () => {
       document.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('blur', onBlur);
     };
   }, [presence, runtime.setOpen, runtime.triggerRef]);
 
